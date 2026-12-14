@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Prompt", "Sarabun", sans-serif;
+  --font-sans: "Sarabun", "IBM Plex Sans Thai", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --color-nssc-purple: #742B90;
+  --color-nssc-purple-dark: #531D69;
+  --color-nssc-purple-soft: #F6EFF9;
+  --color-nssc-purple-border: #E6D2F0;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #1F2937;
+    background-color: #ffffff;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display, .font-heading {
+    font-family: var(--font-display);
+  }
+}
+
+.tt-cell {
+  transition: all 0.2s ease;
+}
+
+.tt-cell:hover {
+  transform: scale(1.02);
+  z-index: 10;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
