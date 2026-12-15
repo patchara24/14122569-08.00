@@ -48,6 +48,7 @@ export function buildPureHtmlShellDocument(
       color: #1F2937;
       background-color: #ffffff;
       scroll-behavior: smooth;
+      line-height: 1.6;
     }
     body {
       margin: 0;
@@ -56,6 +57,12 @@ export function buildPureHtmlShellDocument(
     }
     h1, h2, h3, h4, .font-display, .font-heading {
       font-family: 'Prompt', 'Sarabun', sans-serif;
+    }
+    h1 {
+      line-height: 1.3;
+    }
+    h2, h3, h4 {
+      line-height: 1.38;
     }
     .tabular-nums {
       font-variant-numeric: tabular-nums;

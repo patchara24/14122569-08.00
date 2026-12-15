@@ -227,8 +227,8 @@ export function renderGoogleSitesMenuStructureDiagramHtml(catalog, selectedKey =
       return `<article class="flex flex-col rounded-xl border p-3.5 shadow-2xs ${grp.colorClass}">
         <div class="mb-2.5 flex items-center justify-between gap-2 border-b border-black/10 pb-2">
           <div class="min-w-0">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-[#742B90]">สาขาที่ ${idx + 1} · ${escapeHtml(grp.badge)}</div>
-            <h3 class="mt-0.5 truncate text-xs font-bold text-black">${escapeHtml(grp.title)}</h3>
+            <div class="km-hero-eyebrow text-[10px] text-[#742B90]">สาขาที่ ${idx + 1} · ${escapeHtml(grp.badge)}</div>
+            <h3 class="km-h3 mt-0.5 truncate text-xs">${escapeHtml(grp.title)}</h3>
           </div>
           <span class="shrink-0 rounded-md bg-white px-2 py-0.5 font-mono text-[11px] font-bold text-[#431853] ring-1 ring-black/10">${grp.items.length} หน้า</span>
         </div>
@@ -237,12 +237,12 @@ export function renderGoogleSitesMenuStructureDiagramHtml(catalog, selectedKey =
     })
     .join('');
 
-  return `<section class="rounded-2xl border-[1.5px] border-[#B98CCA] bg-white p-5 shadow-[0_4px_20px_-2px_rgba(116,43,144,0.08)] space-y-5">
-    <div class="flex flex-col justify-between gap-3 border-b border-zinc-200 pb-4 lg:flex-row lg:items-center">
+  return `<section class="km-card">
+    <div class="km-card-head-soft flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
       <div>
-        <div class="text-xs font-bold text-[#742B90]">VISUAL SITEMAP · แผนภาพโครงสร้างเมนูและการแยกหน้า Google Sites</div>
-        <h2 class="mt-1 text-lg font-bold text-black">รูปภาพโครงสร้างเมนูและหน้าเนื้อหา (คลิกแต่ละกล่องเพื่อดู/คัดลอกโค้ดทันที)</h2>
-        <p class="mt-0.5 text-xs text-zinc-600">แสดงโครงสร้างทั้ง ${totalMenus} หน้า (${pageCount} หน้าหลัก/ข้อมูลครู/Drive + ${topicCount} หัวข้อ KM) แบ่งเป็นส่วน "เมนูนำทาง" และ "เนื้อหาเฉพาะหน้า" ไม่ต้องเขียนพารามิเตอร์เอง</p>
+        <div class="km-hero-eyebrow text-[#742B90]">VISUAL SITEMAP · แผนภาพโครงสร้างเมนูและการแยกหน้า Google Sites</div>
+        <h2 class="km-h2 mt-1">รูปภาพโครงสร้างเมนูและหน้าเนื้อหา (คลิกแต่ละกล่องเพื่อดู/คัดลอกโค้ดทันที)</h2>
+        <p class="km-prose mt-0.5 text-xs">แสดงโครงสร้างทั้ง ${totalMenus} หน้า (${pageCount} หน้าหลัก/ข้อมูลครู/Drive + ${topicCount} หัวข้อ KM) แบ่งเป็นส่วน "เมนูนำทาง" และ "เนื้อหาเฉพาะหน้า" ไม่ต้องเขียนพารามิเตอร์เอง</p>
       </div>
       <div class="flex flex-wrap items-center gap-2 shrink-0 text-xs font-semibold">
         <span class="rounded-lg bg-[#F7F1FA] px-3 py-1.5 text-[#742B90] border border-[#D5B9E1]">1) โค้ดเมนูนำทาง (1 ชุด)</span>
@@ -250,6 +250,8 @@ export function renderGoogleSitesMenuStructureDiagramHtml(catalog, selectedKey =
         <span class="rounded-lg bg-emerald-50 px-3 py-1.5 text-emerald-800 border border-emerald-200">2) โค้ดเนื้อหาแยกหน้า (${totalMenus} หน้า)</span>
       </div>
     </div>
+
+    <div class="km-card-body space-y-5">
 
     <!-- SVG Architecture Diagram -->
     <div class="overflow-x-auto rounded-xl border border-[#E7D8EF] bg-[#FAF6FB] p-3">
@@ -312,6 +314,7 @@ export function renderGoogleSitesMenuStructureDiagramHtml(catalog, selectedKey =
     <!-- Interactive Sitemap Cards -->
     <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
       ${branchCardsHtml}
+    </div>
     </div>
   </section>`;
 }
@@ -384,7 +387,7 @@ export function generatePureHtmlMenuWidget(state, options = {}) {
       width: 100%;
       background: #ffffff;
       border: 1.5px solid #B98CCA;
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
       box-shadow: 0 4px 18px -2px rgba(116, 43, 144, 0.1);
     }
@@ -393,13 +396,13 @@ export function generatePureHtmlMenuWidget(state, options = {}) {
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px 16px;
-      background: linear-gradient(90deg, #531D69 0%, #742B90 55%, #9A5DAE 100%);
+      padding: 13px 18px;
+      background: linear-gradient(95deg, #431853 0%, #672482 52%, #814297 100%);
       color: #ffffff;
     }
     .km-menu-brand {
       font-family: 'Prompt', 'Sarabun', sans-serif;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
       margin: 0;
       line-height: 1.3;
@@ -426,7 +429,7 @@ export function generatePureHtmlMenuWidget(state, options = {}) {
       color: #431853;
       border-radius: 10px;
       padding: 7px 12px;
-      font-family: inherit;
+      font-family: 'Prompt', 'Sarabun', sans-serif;
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
@@ -467,10 +470,11 @@ export function generatePureHtmlMenuWidget(state, options = {}) {
       width: 100%;
       appearance: none;
       border: 0;
-      background: #F4ECF7;
+      border-bottom: 1px solid #E7D8EF;
+      background: #FAF6FB;
       color: #431853;
       padding: 9px 12px;
-      font-family: inherit;
+      font-family: 'Prompt', 'Sarabun', sans-serif;
       font-size: 12.5px;
       font-weight: 700;
       text-align: left;

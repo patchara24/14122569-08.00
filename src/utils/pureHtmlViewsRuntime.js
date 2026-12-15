@@ -700,15 +700,15 @@ export function buildPureHtmlViewsRuntimeJs() {
         sortedCats.map(function (cat, idx) {
           var domTopics = (state.topics || []).filter(function (t) { return t.domainId === cat.id; });
           var iconName = getCategoryIcon(cat.id, idx);
-          return '<div class="overflow-hidden rounded-2xl border border-[#D5B9E1] bg-white shadow-sm">' +
-            '<div class="flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-[#742B90] to-[#9A5DAE] px-4 py-3 text-white">' +
-              '<h2 class="m-0 flex min-w-0 items-center gap-2 text-sm font-bold">' + svgIcon(iconName, 'h-4 w-4 shrink-0 text-[#FDE68A]') + '<span class="truncate">' + esc(cat.title) + '</span></h2>' +
+          return '<div class="km-card">' +
+            '<div class="km-card-head">' +
+              '<h2 class="km-h2-white flex min-w-0 items-center gap-2">' + svgIcon(iconName, 'h-4 w-4 shrink-0 text-[#FDE68A]') + '<span class="truncate">' + esc(cat.title) + '</span></h2>' +
               '<div class="flex items-center gap-2 text-[11px] font-bold">' +
                 '<span class="rounded-md border border-white/25 bg-white/15 px-2 py-0.5 text-[#FDE68A]">' + esc(cat.indicatorsLabel) + '</span>' +
                 '<span class="rounded-md bg-white px-2 py-0.5 text-[#431853] tabular-nums">' + domTopics.length + ' เมนู</span>' +
               '</div>' +
             '</div>' +
-            '<div class="grid gap-2.5 p-3 sm:grid-cols-2 lg:grid-cols-4">' +
+            '<div class="km-card-body grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">' +
               (domTopics.length === 0
                 ? '<div class="col-span-full py-4 text-center text-xs text-zinc-500">ยังไม่มีเมนูย่อยในหมวดนี้</div>'
                 : domTopics.map(function (t) {
@@ -734,22 +734,22 @@ export function buildPureHtmlViewsRuntimeJs() {
       '</section>';
 
       var pdfStripHtml = pdfDocs.length === 0 ? '' :
-        '<section class="overflow-hidden rounded-2xl border border-[#D5B9E1] bg-white shadow-sm">' +
-          '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E7D8EF] bg-[#FAF6FB] px-4 py-3">' +
-            '<h2 class="m-0 flex items-center gap-2 text-sm font-bold text-[#431853]">' + svgIcon('file-text', 'h-4 w-4 text-[#742B90]') + '<span>เอกสารต้นฉบับจริง (ไฟล์ PDF ต้นฉบับ · ภาคเรียนที่ 2/2569)</span></h2>' +
-            '<button type="button" data-open-topic="d3-tsar" class="inline-flex items-center gap-1 rounded-lg border border-[#D5B9E1] bg-white px-3 py-1 text-xs font-semibold text-[#742B90] hover:bg-[#F4ECF7]"><span>เปิดคลังเอกสาร PDF ทั้งหมด</span>' + svgIcon('arrow-right', 'h-3.5 w-3.5') + '</button>' +
+        '<section class="km-card">' +
+          '<div class="km-card-head-soft">' +
+            '<h2 class="km-h2 flex items-center gap-2">' + svgIcon('file-text', 'h-4 w-4 text-[#742B90]') + '<span>เอกสารต้นฉบับจริง (ไฟล์ PDF ต้นฉบับ · ภาคเรียนที่ 2/2569)</span></h2>' +
+            '<button type="button" data-open-topic="d3-tsar" class="km-btn-secondary"><span>เปิดคลังเอกสาร PDF ทั้งหมด</span>' + svgIcon('arrow-right', 'h-3.5 w-3.5') + '</button>' +
           '</div>' +
-          '<div class="grid gap-3 p-3 sm:grid-cols-2 lg:grid-cols-4">' +
+          '<div class="km-card-body grid gap-3 sm:grid-cols-2 lg:grid-cols-4">' +
             pdfDocs.map(function (doc) {
               var isLessonPlan = doc.id === 'pdf-plan-s22107' || doc.id === 'pdf-plan-s23105';
               var detailAttr = isLessonPlan
                 ? ('data-open-lesson-subject="' + (doc.id === 'pdf-plan-s23105' ? 'S23105' : 'S22107') + '"')
                 : ('data-open-syllabus="' + (doc.id === 'pdf-syllabus-s23105' ? 'S23105' : 'S22107') + '"');
-              return '<article class="flex flex-col justify-between rounded-xl border border-[#E7D8EF] bg-[#FAF6FB]/60 p-3.5">' +
+              return '<article class="km-subcard flex flex-col justify-between p-3.5">' +
                 '<div>' +
                   '<div class="flex items-center justify-between gap-2 text-[11px] font-bold text-[#742B90]"><span>' + esc(doc.subjectCode) + '</span><span class="rounded border border-[#D5B9E1] bg-white px-1.5 py-0.5 tabular-nums">' + esc(doc.pageCount) + ' หน้า</span></div>' +
-                  '<h3 class="mt-1 text-xs font-bold leading-snug text-[#2A0F35]">' + esc(doc.title) + '</h3>' +
-                  '<p class="mt-1 text-[11px] leading-relaxed text-zinc-600">' + esc(doc.summary) + '</p>' +
+                  '<h3 class="km-h3 mt-1 text-xs leading-snug text-[#2A0F35]">' + esc(doc.title) + '</h3>' +
+                  '<p class="km-prose mt-1 text-[11px] leading-relaxed text-zinc-600">' + esc(doc.summary) + '</p>' +
                 '</div>' +
                 '<div class="mt-3 flex items-center justify-between border-t border-[#E7D8EF] pt-2.5 text-[11px] font-semibold">' +
                   '<a href="' + esc(safeUrl(doc.url)) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[#742B90] hover:underline"><span>เปิดอ่าน PDF</span>' + svgIcon('external-link', 'h-3 w-3') + '</a>' +
@@ -762,16 +762,16 @@ export function buildPureHtmlViewsRuntimeJs() {
 
       var rootDriveUrl = activityConfig2FolderUrl || getDriveFolderUrl((state.sync && state.sync.driveFolderId) || ACTIVITY_ROOT_FOLDER_ID);
 
-      host.innerHTML = '<div class="space-y-6">' +
+      host.innerHTML = '<div class="km-page">' +
         '<h1 class="sr-only">หน้าแรก · ระบบจัดการความรู้ (KM) ' + esc(p.fullName) + ' · ' + esc(p.schoolName) + '</h1>' +
-        '<section class="overflow-hidden rounded-2xl border-[1.5px] border-[#B98CCA] bg-white shadow-[0_4px_20px_-2px_rgba(116,43,144,0.08)]">' +
+        '<section class="km-hero">' +
           '<div class="relative aspect-[2170/725] w-full overflow-hidden bg-[#5B2072]">' +
             (bannerUrl
               ? '<img src="' + esc(bannerUrl) + '" alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-md" />' +
                 '<img src="' + esc(bannerUrl) + '" alt="แบนเนอร์ระบบจัดการความรู้ Teacher KMS ' + esc(p.fullName) + ' โรงเรียนนครสวรรค์" class="relative z-10 h-full w-full object-cover object-center" />'
               : '<div class="flex h-full items-center justify-center text-white font-display text-xl font-bold px-6 text-center">ระบบจัดการความรู้ Teacher KMS · ' + esc(p.fullName) + '</div>') +
           '</div>' +
-          '<div class="grid grid-cols-1 gap-2 border-t border-[#D5B9E1] bg-[#FAF6FB] p-2 sm:grid-cols-2 lg:grid-cols-4">' +
+          '<div class="km-hero-foot grid grid-cols-1 gap-2 p-2.5 sm:grid-cols-2 lg:grid-cols-4">' +
             '<button type="button" data-nav="profile-personal" class="group flex items-center gap-2.5 rounded-xl border border-purple-200 bg-purple-50/90 px-3 py-2 text-left transition hover:border-purple-300 hover:bg-purple-100/80">' +
               '<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#742B90] to-[#A855F7] text-white shadow-xs transition-transform group-hover:scale-105">' + svgIcon('user', 'h-4 w-4') + '</span>' +
               '<span class="min-w-0 flex-1 block"><span class="block truncate text-xs font-bold leading-tight text-[#3B0764]">' + esc(p.fullName) + '</span><span class="mt-0.5 block truncate text-[11px] font-medium leading-tight text-purple-800/85">ครูผู้สอน · ' + esc(subjectGroupShort) + '</span></span>' +
@@ -791,29 +791,29 @@ export function buildPureHtmlViewsRuntimeJs() {
           '</div>' +
         '</section>' +
 
-        '<section class="grid gap-6 lg:grid-cols-12">' +
-          '<div class="overflow-hidden rounded-2xl border border-[#D5B9E1] bg-white shadow-sm lg:col-span-7">' +
-            '<div class="flex items-center justify-between gap-2 bg-gradient-to-r from-[#742B90] to-[#9A5DAE] px-4 py-3 text-white">' +
-              '<h2 class="m-0 flex items-center gap-2 text-sm font-bold">' + svgIcon('calendar', 'h-4 w-4 text-[#FDE68A]') + '<span>ตารางสอน ภาคเรียนที่ 2 ปีการศึกษา 2569</span></h2>' +
-              '<button type="button" data-nav="home-schedule" class="shrink-0 whitespace-nowrap rounded-lg bg-white/15 px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-white/25">ดูทั้งหมด</button>' +
+        '<section class="grid gap-5 lg:grid-cols-12">' +
+          '<div class="km-card lg:col-span-7">' +
+            '<div class="km-card-head">' +
+              '<h2 class="km-h2-white flex items-center gap-2">' + svgIcon('calendar', 'h-4 w-4 text-[#FDE68A]') + '<span>ตารางสอน ภาคเรียนที่ 2 ปีการศึกษา 2569</span></h2>' +
+              '<button type="button" data-nav="home-schedule" class="km-btn-hero-ghost px-2.5 py-1">ดูทั้งหมด</button>' +
             '</div>' +
-            '<div class="overflow-x-auto p-3">' + briefScheduleHtml + '</div>' +
+            '<div class="km-card-body overflow-x-auto">' + briefScheduleHtml + '</div>' +
           '</div>' +
-          '<div class="overflow-hidden rounded-2xl border border-[#D5B9E1] bg-white shadow-sm lg:col-span-5">' +
-            '<div class="flex items-center justify-between gap-2 bg-gradient-to-r from-[#742B90] to-[#9A5DAE] px-4 py-3 text-white">' +
-              '<h2 class="m-0 flex items-center gap-2 text-sm font-bold">' + svgIcon('clipboard-list', 'h-4 w-4 text-[#FDE68A]') + '<span>ภาระงานครูประจำสัปดาห์ (' + summary.totalTeachingHours + ' ชม./สัปดาห์)</span></h2>' +
-              '<button type="button" data-nav="home-workload" class="shrink-0 whitespace-nowrap rounded-lg bg-white/15 px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-white/25">ดูทั้งหมด</button>' +
+          '<div class="km-card lg:col-span-5">' +
+            '<div class="km-card-head">' +
+              '<h2 class="km-h2-white flex items-center gap-2">' + svgIcon('clipboard-list', 'h-4 w-4 text-[#FDE68A]') + '<span>ภาระงานครูประจำสัปดาห์ (' + summary.totalTeachingHours + ' ชม./สัปดาห์)</span></h2>' +
+              '<button type="button" data-nav="home-workload" class="km-btn-hero-ghost px-2.5 py-1">ดูทั้งหมด</button>' +
             '</div>' +
-            '<div class="space-y-2.5 p-3">' + workloadListHtml + '</div>' +
+            '<div class="km-card-body space-y-2.5">' + workloadListHtml + '</div>' +
           '</div>' +
         '</section>' +
 
         domainSectionHtml +
         pdfStripHtml +
 
-        '<section class="overflow-hidden rounded-2xl border border-[#D5B9E1] bg-white shadow-sm">' +
-          '<div class="flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-[#742B90] to-[#9A5DAE] px-4 py-3 text-white">' +
-            '<h2 class="m-0 flex items-center gap-2 text-sm font-bold">' +
+        '<section class="km-card">' +
+          '<div class="km-card-head">' +
+            '<h2 class="km-h2-white flex items-center gap-2">' +
               svgIcon('camera', 'h-4 w-4 text-[#FDE68A]') +
               '<span>ภาพกิจกรรมและหลักฐานประกอบการเรียนรู้</span>' +
               '<span id="home-albums-count-badge" class="rounded-md border border-white/30 bg-white/15 px-2 py-0.5 text-[11px] font-bold text-[#FDE68A] tabular-nums">' +
@@ -821,12 +821,12 @@ export function buildPureHtmlViewsRuntimeJs() {
               '</span>' +
             '</h2>' +
             '<div class="flex flex-wrap items-center gap-1.5">' +
-              '<button type="button" id="home-randomize-albums-btn" class="inline-flex items-center gap-1 rounded-lg bg-white/15 px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-white/25">' + svgIcon('sparkles', 'h-3.5 w-3.5 text-[#FDE68A]') + '<span>สุ่มหน้าปก</span></button>' +
-              '<button type="button" id="home-sync-albums-btn" class="inline-flex items-center gap-1 rounded-lg bg-white/15 px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-white/25">' + svgIcon('refresh-cw', 'h-3.5 w-3.5 text-[#FDE68A]' + (isSyncingAlbums ? ' animate-spin' : '')) + '<span>ซิงค์ Drive</span></button>' +
-              '<a id="home-open-drive-btn" href="' + esc(rootDriveUrl) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-white/20 px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-white/30"><span>เปิด Google Drive</span>' + svgIcon('external-link', 'h-3.5 w-3.5') + '</a>' +
+              '<button type="button" id="home-randomize-albums-btn" class="km-btn-hero-ghost px-2.5 py-1">' + svgIcon('sparkles', 'h-3.5 w-3.5 text-[#FDE68A]') + '<span>สุ่มหน้าปก</span></button>' +
+              '<button type="button" id="home-sync-albums-btn" class="km-btn-hero-ghost px-2.5 py-1">' + svgIcon('refresh-cw', 'h-3.5 w-3.5 text-[#FDE68A]' + (isSyncingAlbums ? ' animate-spin' : '')) + '<span>ซิงค์ Drive</span></button>' +
+              '<a id="home-open-drive-btn" href="' + esc(rootDriveUrl) + '" target="_blank" rel="noopener noreferrer" class="km-btn-hero-gold px-2.5 py-1"><span>เปิด Google Drive</span>' + svgIcon('external-link', 'h-3.5 w-3.5') + '</a>' +
             '</div>' +
           '</div>' +
-          '<div id="activityGalleryGrid" class="grid grid-cols-2 gap-3 p-3 sm:grid-cols-3 md:grid-cols-4"></div>' +
+          '<div id="activityGalleryGrid" class="km-card-body grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4"></div>' +
         '</section>' +
       '</div>';
 
@@ -995,25 +995,25 @@ export function buildPureHtmlViewsRuntimeJs() {
         { step: '04', title: 'เกิดหลักฐานเชิงประจักษ์ (Evidence)', desc: 'คลังเอกสาร PDF และ Google Drive พร้อมการประเมิน ว9/2564', icon: 'shield-check' }
       ];
 
-      host.innerHTML = '<div class="space-y-5">' +
-        '<section class="overflow-hidden rounded-2xl border-[1.5px] border-[#B98CCA] bg-white shadow-[0_4px_20px_-2px_rgba(116,43,144,0.08)]">' +
-          '<div class="bg-gradient-to-r from-[#531D69] via-[#742B90] to-[#9A5DAE] px-5 py-4 text-white">' +
+      host.innerHTML = '<div class="km-page">' +
+        '<section class="km-hero">' +
+          '<div class="km-hero-head">' +
             '<div class="flex flex-col justify-between gap-3 md:flex-row md:items-center">' +
               '<div class="flex items-center gap-3">' +
                 schoolLogoHtml('h-11 w-11 shrink-0 rounded-full bg-white p-0.5 shadow-sm') +
                 '<div>' +
-                  '<div class="text-xs font-medium text-purple-100">' + esc(p.schoolName) + ' · ' + esc(p.affiliation) + '</div>' +
-                  '<h1 class="font-display text-lg font-bold tracking-tight text-white sm:text-2xl">ระบบแฟ้มงานครูและ Dashboard ผลงานรายบุคคล</h1>' +
-                  '<p class="text-xs text-[#FDE68A]">Integrated Teacher Portfolio : เชื่อมโยงงาน 12 หมวด สู่การพัฒนาคุณภาพผู้เรียนอย่างเป็นระบบ</p>' +
+                  '<div class="km-hero-eyebrow text-purple-100">' + esc(p.schoolName) + ' · ' + esc(p.affiliation) + '</div>' +
+                  '<h1 class="km-hero-title">ระบบแฟ้มงานครูและ Dashboard ผลงานรายบุคคล</h1>' +
+                  '<p class="km-hero-sub text-xs text-[#FDE68A]">Integrated Teacher Portfolio : เชื่อมโยงงาน 12 หมวด สู่การพัฒนาคุณภาพผู้เรียนอย่างเป็นระบบ</p>' +
                 '</div>' +
               '</div>' +
               '<div class="flex flex-wrap items-center gap-2 shrink-0">' +
-                '<button type="button" data-nav="profile-personal" class="whitespace-nowrap rounded-lg border border-white/25 bg-white/15 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/25">ประวัติครูผู้สอน</button>' +
-                '<a href="' + esc(driveUrl) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#FBBF24] px-3.5 py-2 text-xs font-bold text-[#2A0F35] transition hover:bg-[#F59E0B]">' + svgIcon('folder-open', 'h-3.5 w-3.5') + '<span>Google Drive</span></a>' +
+                '<button type="button" data-nav="profile-personal" class="km-btn-hero-ghost">ประวัติครูผู้สอน</button>' +
+                '<a href="' + esc(driveUrl) + '" target="_blank" rel="noopener noreferrer" class="km-btn-hero-gold">' + svgIcon('folder-open', 'h-3.5 w-3.5') + '<span>Google Drive</span></a>' +
               '</div>' +
             '</div>' +
           '</div>' +
-          '<div class="flex flex-col justify-between gap-4 border-t border-[#E7D8EF] bg-[#FAF6FB] px-5 py-3.5 sm:flex-row sm:items-center">' +
+          '<div class="km-hero-foot flex flex-col justify-between gap-4 sm:flex-row sm:items-center">' +
             '<div class="flex items-center gap-3.5">' +
               (av ? '<img src="' + esc(av) + '" alt="' + esc(p.fullName) + '" referrerpolicy="no-referrer" class="h-14 w-14 shrink-0 rounded-xl border border-[#B98CCA] object-cover object-top bg-white" />' : '<div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-[#B98CCA] bg-white text-[#742B90]">' + svgIcon('user', 'h-6 w-6') + '</div>') +
               '<div>' +
@@ -1023,21 +1023,21 @@ export function buildPureHtmlViewsRuntimeJs() {
               '</div>' +
             '</div>' +
             '<div class="flex flex-wrap items-center gap-4 text-xs tabular-nums">' +
-              '<div class="border-l border-[#D5B9E1] pl-3"><div class="text-[11px] text-zinc-500">หมวดงานในระบบ</div><div class="font-bold text-[#742B90]">' + summary.totalModules + ' หมวดงาน</div></div>' +
-              '<div class="border-l border-[#D5B9E1] pl-3"><div class="text-[11px] text-zinc-500">ความก้าวหน้าหลักฐาน</div><div class="font-bold text-[#742B90]">' + summary.completedEvidence + '/' + summary.totalEvidence + ' รายการ (' + summary.overallProgressPercent + '%)</div></div>' +
-              '<div class="border-l border-[#D5B9E1] pl-3"><div class="text-[11px] text-zinc-500">ผลตรวจแผนฯ 2 วิชา</div><div class="font-bold text-emerald-700">29 / 30 (ดีมาก)</div></div>' +
+              '<div class="border-l border-[#D5B9E1] pl-3"><div class="km-meta-label">หมวดงานในระบบ</div><div class="km-meta-value text-xs font-bold text-[#742B90]">' + summary.totalModules + ' หมวดงาน</div></div>' +
+              '<div class="border-l border-[#D5B9E1] pl-3"><div class="km-meta-label">ความก้าวหน้าหลักฐาน</div><div class="km-meta-value text-xs font-bold text-[#742B90]">' + summary.completedEvidence + '/' + summary.totalEvidence + ' รายการ (' + summary.overallProgressPercent + '%)</div></div>' +
+              '<div class="border-l border-[#D5B9E1] pl-3"><div class="km-meta-label">ผลตรวจแผนฯ 2 วิชา</div><div class="km-meta-value text-xs font-bold text-emerald-700">29 / 30 (ดีมาก)</div></div>' +
             '</div>' +
           '</div>' +
         '</section>' +
 
         '<div class="grid gap-5 lg:grid-cols-12">' +
-          '<section class="overflow-hidden rounded-2xl border border-[#D5B9E1] bg-white lg:col-span-8">' +
-            '<div class="flex flex-col justify-between gap-3 bg-gradient-to-r from-[#742B90] to-[#9A5DAE] px-4 py-3 text-white sm:flex-row sm:items-center">' +
-              '<div class="flex items-center gap-2">' + svgIcon('layers', 'h-4 w-4 shrink-0 text-[#FDE68A]') + '<h2 class="font-display text-sm font-bold">ภาพรวมระบบ (Integrated Model) : 12 หมวดงานสู่ผลลัพธ์ผู้เรียน</h2></div>' +
+          '<section class="km-card lg:col-span-8">' +
+            '<div class="km-card-head">' +
+              '<div class="flex items-center gap-2">' + svgIcon('layers', 'h-4 w-4 shrink-0 text-[#FDE68A]') + '<h2 class="km-h2-white">ภาพรวมระบบ (Integrated Model) : 12 หมวดงานสู่ผลลัพธ์ผู้เรียน</h2></div>' +
               '<span class="text-xs font-medium text-purple-100 tabular-nums">แสดง ' + visibleMods.length + ' / ' + summary.totalModules + ' หมวด</span>' +
             '</div>' +
             renderPdcaCycleDiagram(activeDashboardPhase) +
-            '<div class="p-4">' +
+            '<div class="km-card-body">' +
               '<div class="mb-3 flex flex-wrap items-center justify-between gap-2">' +
                 '<span class="text-xs font-bold text-[#2A0F35]">แฟ้มงานครูทั้ง 12 หมวด (คลิกเพื่อเปิดรายละเอียดและหลักฐาน)</span>' +
                 '<div class="flex flex-wrap items-center gap-1 rounded-lg bg-[#F6EFF9] p-1">' +
@@ -1053,9 +1053,9 @@ export function buildPureHtmlViewsRuntimeJs() {
           '</section>' +
 
           '<aside class="space-y-4 lg:col-span-4">' +
-            '<section class="overflow-hidden rounded-2xl border border-[#D5B9E1] bg-white">' +
-              '<div class="flex items-center gap-2 bg-gradient-to-r from-[#742B90] to-[#9A5DAE] px-4 py-2.5 text-white">' + svgIcon('layout-dashboard', 'h-4 w-4 shrink-0 text-[#FDE68A]') + '<h2 class="font-display text-sm font-bold">Dashboard สรุปผลการดำเนินงาน</h2></div>' +
-              '<div class="grid items-center gap-3 p-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">' +
+            '<section class="km-card">' +
+              '<div class="km-card-head justify-start">' + svgIcon('layout-dashboard', 'h-4 w-4 shrink-0 text-[#FDE68A]') + '<h2 class="km-h2-white">Dashboard สรุปผลการดำเนินงาน</h2></div>' +
+              '<div class="km-card-body grid items-center gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">' +
                 '<div>' + renderGaugeSvg(summary.overallProgressPercent) + '<div class="mt-1 text-center text-[11px] text-zinc-500 tabular-nums">หลักฐานครบถ้วน ' + summary.completedEvidence + '/' + summary.totalEvidence + ' รายการ</div></div>' +
                 '<div class="divide-y divide-[#F1E6F7] text-xs tabular-nums">' +
                   '<div class="flex items-center justify-between py-1.5"><span class="font-medium text-emerald-700">ดำเนินการแล้ว</span><span class="font-bold text-[#2A0F35]">' + summary.completedModules + ' หมวด</span></div>' +
@@ -1066,9 +1066,9 @@ export function buildPureHtmlViewsRuntimeJs() {
               '</div>' +
             '</section>' +
 
-            '<section class="overflow-hidden rounded-2xl border border-[#D5B9E1] bg-white">' +
-              '<div class="flex items-center gap-2 bg-gradient-to-r from-[#742B90] to-[#9A5DAE] px-4 py-2.5 text-white">' + svgIcon('award', 'h-4 w-4 shrink-0 text-[#FDE68A]') + '<h2 class="font-display text-sm font-bold">ตัวชี้วัดตาม PA (3 ด้าน)</h2></div>' +
-              '<div class="space-y-2.5 p-3.5">' +
+            '<section class="km-card">' +
+              '<div class="km-card-head justify-start">' + svgIcon('award', 'h-4 w-4 shrink-0 text-[#FDE68A]') + '<h2 class="km-h2-white">ตัวชี้วัดตาม PA (3 ด้าน)</h2></div>' +
+              '<div class="km-card-body space-y-2.5">' +
                 summary.paDimensions.map(function (dim) {
                   return '<button type="button" data-open-topic="' + esc(dim.firstTopicId) + '" class="block w-full rounded-xl border border-[#E7D8EF] bg-[#FAF6FB]/50 p-3 text-left transition-colors hover:border-[#742B90] hover:bg-[#F6EFF9]">' +
                     '<span class="flex items-center justify-between gap-2"><span class="text-xs font-bold text-[#2A0F35]">' + esc(dim.label) + '</span><span class="font-mono text-xs font-bold text-[#742B90] tabular-nums">' + dim.percent + '%</span></span>' +
@@ -1079,9 +1079,9 @@ export function buildPureHtmlViewsRuntimeJs() {
               '</div>' +
             '</section>' +
 
-            '<section class="overflow-hidden rounded-2xl border border-[#D5B9E1] bg-white">' +
-              '<div class="flex items-center gap-2 bg-gradient-to-r from-[#742B90] to-[#9A5DAE] px-4 py-2.5 text-white">' + svgIcon('student-works', 'h-4 w-4 shrink-0 text-[#FDE68A]') + '<h2 class="font-display text-sm font-bold">ผลลัพธ์ผู้เรียนและงานสอน (Outcome)</h2></div>' +
-              '<div class="grid grid-cols-1 gap-2.5 p-3.5 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">' +
+            '<section class="km-card">' +
+              '<div class="km-card-head justify-start">' + svgIcon('student-works', 'h-4 w-4 shrink-0 text-[#FDE68A]') + '<h2 class="km-h2-white">ผลลัพธ์ผู้เรียนและงานสอน (Outcome)</h2></div>' +
+              '<div class="km-card-body grid grid-cols-1 gap-2.5 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">' +
                 summary.outcomes.map(function (o) {
                   return '<button type="button" data-open-topic="' + esc(o.targetTopicId) + '" class="rounded-xl border border-[#E7D8EF] bg-[#FAF6FB]/60 p-3 text-left transition-colors hover:border-[#742B90] hover:bg-[#F6EFF9]">' +
                     '<span class="block text-[11px] font-semibold text-zinc-600">' + esc(o.label) + '</span>' +
@@ -1092,9 +1092,9 @@ export function buildPureHtmlViewsRuntimeJs() {
               '</div>' +
             '</section>' +
 
-            '<section class="overflow-hidden rounded-2xl border border-[#D5B9E1] bg-white">' +
-              '<div class="flex items-center gap-2 bg-gradient-to-r from-[#742B90] to-[#9A5DAE] px-4 py-2.5 text-white">' + svgIcon('file-text', 'h-4 w-4 shrink-0 text-[#FDE68A]') + '<h2 class="font-display text-sm font-bold">รายงานและเอกสารสำคัญ</h2></div>' +
-              '<div class="grid grid-cols-2 gap-2 p-3.5 sm:grid-cols-3">' +
+            '<section class="km-card">' +
+              '<div class="km-card-head justify-start">' + svgIcon('file-text', 'h-4 w-4 shrink-0 text-[#FDE68A]') + '<h2 class="km-h2-white">รายงานและเอกสารสำคัญ</h2></div>' +
+              '<div class="km-card-body grid grid-cols-2 gap-2 sm:grid-cols-3">' +
                 summary.reportShortcuts.map(function (rep) {
                   if (rep.kind === 'pdf' && rep.pdfUrl) {
                     return '<a href="' + esc(safeUrl(rep.pdfUrl)) + '" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center rounded-xl border border-[#D5B9E1] bg-white p-2.5 text-center transition-colors hover:border-[#742B90] hover:bg-[#F6EFF9]">' +
@@ -1114,13 +1114,13 @@ export function buildPureHtmlViewsRuntimeJs() {
           '</aside>' +
         '</div>' +
 
-        '<section class="overflow-hidden rounded-2xl border border-[#D5B9E1] bg-[#FAF6FB]">' +
-          '<div class="flex items-center gap-2 bg-gradient-to-r from-[#742B90] to-[#9A5DAE] px-4 py-2.5 text-white">' + svgIcon('sparkles', 'h-4 w-4 shrink-0 text-[#FDE68A]') + '<h2 class="font-display text-sm font-bold">ผลที่เกิดขึ้นอย่างเป็นระบบ</h2></div>' +
-          '<div class="grid grid-cols-1 gap-3 p-3.5 sm:grid-cols-2 lg:grid-cols-4">' +
+        '<section class="km-card bg-[#FAF6FB]">' +
+          '<div class="km-card-head justify-start">' + svgIcon('sparkles', 'h-4 w-4 shrink-0 text-[#FDE68A]') + '<h2 class="km-h2-white">ผลที่เกิดขึ้นอย่างเป็นระบบ</h2></div>' +
+          '<div class="km-card-body grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">' +
             systemicSteps.map(function (st) {
               return '<div class="flex items-start gap-3 rounded-xl border border-[#D5B9E1] bg-white p-3.5">' +
                 '<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F6EFF9] text-[#742B90]">' + svgIcon(st.icon, 'h-4 w-4') + '</span>' +
-                '<div class="min-w-0"><div class="text-xs font-bold text-[#2A0F35]"><span class="mr-1 font-mono text-[#742B90] tabular-nums">' + st.step + '.</span>' + esc(st.title) + '</div><p class="mt-0.5 text-[11px] leading-relaxed text-zinc-600">' + esc(st.desc) + '</p></div>' +
+                '<div class="min-w-0"><h3 class="km-h3 text-xs text-[#2A0F35]"><span class="mr-1 font-mono text-[#742B90] tabular-nums">' + st.step + '.</span>' + esc(st.title) + '</h3><p class="km-prose mt-0.5 text-[11px] leading-relaxed text-zinc-600">' + esc(st.desc) + '</p></div>' +
               '</div>';
             }).join('') +
           '</div>' +
@@ -1176,10 +1176,10 @@ export function buildPureHtmlViewsRuntimeJs() {
         '</tr>';
       }).join('');
       return '<div class="mb-2 flex items-center justify-end">' + summary + '</div>' +
-        '<div class="overflow-x-auto rounded-xl border border-[#E7D8EF]"><table class="w-full min-w-[680px] text-left text-xs">' +
+        '<div class="km-table-wrap"><table class="km-table min-w-[680px]">' +
           '<caption class="sr-only">รายการหลักฐานและเอกสารอ้างอิง</caption>' +
-          '<thead><tr class="bg-[#742B90] text-white"><th scope="col" class="px-3.5 py-2.5">ที่</th><th scope="col" class="px-3.5 py-2.5">รายการหลักฐาน</th><th scope="col" class="px-3.5 py-2.5">หมวดแฟ้มงาน</th><th scope="col" class="px-3.5 py-2.5">ประเภท</th><th scope="col" class="px-3.5 py-2.5">วันที่</th><th scope="col" class="px-3.5 py-2.5 text-right">เชื่อมโยง</th></tr></thead>' +
-          '<tbody class="divide-y divide-[#E7D8EF] bg-white">' + rowsHtml + '</tbody>' +
+          '<thead><tr><th scope="col">ที่</th><th scope="col">รายการหลักฐาน</th><th scope="col">หมวดแฟ้มงาน</th><th scope="col">ประเภท</th><th scope="col">วันที่</th><th scope="col" class="text-right">เชื่อมโยง</th></tr></thead>' +
+          '<tbody>' + rowsHtml + '</tbody>' +
         '</table></div>';
     }
 
@@ -1191,21 +1191,22 @@ export function buildPureHtmlViewsRuntimeJs() {
       var teacherCtxLabel = standingLabel ? ('บริบทและข้อมูลครู (' + standingLabel + ')') : 'บริบทและข้อมูลครูผู้สอน';
       var paImpactLabel = standingLabel ? ('เชื่อมโยงเกณฑ์ PA ว9/2564 (' + standingLabel + ')') : 'เชื่อมโยงเกณฑ์ PA ว9/2564';
 
-      var bannerHtml = '<section class="overflow-hidden rounded-2xl border border-[#D5B9E1] bg-gradient-to-r from-[#FDFBFE] via-[#FAF5FC] to-[#F3E9FA] px-4 py-3.5 shadow-xs space-y-3">' +
-        '<div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">' +
+      var bannerHtml = '<section class="km-hero">' +
+        '<div class="km-card-head-soft flex-col items-stretch gap-3 lg:flex-row lg:items-center">' +
           '<div class="flex items-center gap-3">' +
             schoolLogoHtml('h-11 w-11 rounded-xl p-1 ring-1 ring-[#D5B9E1]') +
             '<div class="min-w-0"><div class="font-display text-sm font-bold text-[#2A0F35] sm:text-base">' + esc(p.schoolName) + '</div><div class="truncate text-[11px] font-medium text-[#742B90]">' + esc(p.affiliation) + '</div></div>' +
           '</div>' +
           '<div class="flex flex-wrap items-center justify-start gap-1.5 lg:justify-end shrink-0">' +
-            '<button type="button" data-d2-subview="overview" class="cursor-pointer rounded-xl px-3 py-1.5 text-xs font-semibold transition ' + (d2SubView === 'overview' ? 'bg-[#742B90] text-white shadow-xs' : 'border border-[#D5B9E1] bg-white text-[#2A0F35] hover:bg-[#F4ECF7]') + '">ภาพรวม (Integrated Flow)</button>' +
-            '<button type="button" data-d2-subview="portfolio" class="cursor-pointer rounded-xl px-3 py-1.5 text-xs font-semibold transition ' + (d2SubView === 'portfolio' ? 'bg-[#742B90] text-white shadow-xs' : 'border border-[#D5B9E1] bg-white text-[#2A0F35] hover:bg-[#F4ECF7]') + '">แฟ้มงานทั้งหมด (' + metrics.totalMenus + ')</button>' +
-            '<button type="button" data-d2-subview="evidence" class="cursor-pointer rounded-xl px-3 py-1.5 text-xs font-semibold transition ' + (d2SubView === 'evidence' ? 'bg-[#742B90] text-white shadow-xs' : 'border border-[#D5B9E1] bg-white text-[#2A0F35] hover:bg-[#F4ECF7]') + '">คลังหลักฐาน (' + metrics.totalEvidenceRows + ')</button>' +
+            '<button type="button" data-d2-subview="overview" class="' + (d2SubView === 'overview' ? 'km-btn-primary' : 'km-btn-secondary') + '">ภาพรวม (Integrated Flow)</button>' +
+            '<button type="button" data-d2-subview="portfolio" class="' + (d2SubView === 'portfolio' ? 'km-btn-primary' : 'km-btn-secondary') + '">แฟ้มงานทั้งหมด (' + metrics.totalMenus + ')</button>' +
+            '<button type="button" data-d2-subview="evidence" class="' + (d2SubView === 'evidence' ? 'km-btn-primary' : 'km-btn-secondary') + '">คลังหลักฐาน (' + metrics.totalEvidenceRows + ')</button>' +
           '</div>' +
         '</div>' +
-        '<div class="border-t border-[#E7D8EF] pt-3 text-center">' +
-          '<div class="inline-block rounded-2xl bg-gradient-to-r from-[#5B2072] via-[#742B90] to-[#9333EA] px-5 py-1.5 text-white shadow-sm sm:px-7"><h1 class="font-display text-sm font-bold tracking-tight sm:text-lg">แผนผังระบบแฟ้มงานครูและ Dashboard ผลงานรายบุคคล</h1></div>' +
-          '<div class="mt-2"><span class="inline-block rounded-md border border-[#D5B9E1] bg-white/95 px-3.5 py-0.5 text-[11px] font-semibold text-[#431853]">Integrated Teacher Portfolio System · ส22107 เศรษฐศาสตร์ 2 · ส23105 ศาสนาฯ 6 · ภาคเรียนที่ 2/2569</span></div>' +
+        '<div class="km-hero-head text-center">' +
+          '<div class="km-hero-eyebrow justify-center">INTEGRATED TEACHER PORTFOLIO · ภาคเรียนที่ 2/2569</div>' +
+          '<h1 class="km-hero-title">แผนผังระบบแฟ้มงานครูและ Dashboard ผลงานรายบุคคล</h1>' +
+          '<p class="km-hero-sub text-xs text-[#FDE68A]">Integrated Teacher Portfolio System · ส22107 เศรษฐศาสตร์ 2 · ส23105 ศาสนาฯ 6</p>' +
         '</div>' +
       '</section>';
 
@@ -1213,17 +1214,18 @@ export function buildPureHtmlViewsRuntimeJs() {
       if (d2SubView === 'portfolio') {
         var fTopics = allTopics.filter(function (t) { return d2PortfolioStatus === 'all' || t.status === d2PortfolioStatus; });
         var stList = ['all', 'ครบถ้วน', 'กำลังดำเนินการ', 'รอตรวจสอบ'];
-        bodyHtml = '<div class="space-y-4 rounded-2xl border border-[#D5B9E1] bg-white p-4 shadow-xs sm:p-6">' +
-          '<div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E7D8EF] pb-4">' +
-            '<div><div class="text-xs font-bold text-[#742B90]">E-PORTFOLIO · ระบบแฟ้มงานครู</div><h2 class="mt-0.5 text-xl font-bold text-[#2A0F35]">หัวข้องานทั้งหมด (' + fTopics.length + ' รายการ)</h2></div>' +
+        bodyHtml = '<div class="km-card">' +
+          '<div class="km-card-head-soft">' +
+            '<div><div class="km-hero-eyebrow text-[#742B90]">E-PORTFOLIO · ระบบแฟ้มงานครู</div><h2 class="km-h2 mt-0.5">หัวข้องานทั้งหมด (' + fTopics.length + ' รายการ)</h2></div>' +
             '<div class="flex flex-wrap items-center gap-1.5">' +
               stList.map(function (st) {
                 var act = d2PortfolioStatus === st;
-                return '<button type="button" data-d2-portfolio-status="' + esc(st) + '" class="cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold ' + (act ? 'bg-[#742B90] text-white' : 'border border-[#D5B9E1] bg-[#FAF6FB] text-[#2A0F35] hover:bg-[#F4ECF7]') + '">' + esc(st === 'all' ? 'ทั้งหมด' : st) + '</button>';
+                return '<button type="button" data-d2-portfolio-status="' + esc(st) + '" class="' + (act ? 'km-btn-primary' : 'km-btn-secondary') + '">' + esc(st === 'all' ? 'ทั้งหมด' : st) + '</button>';
               }).join('') +
-              '<button type="button" data-d2-subview="overview" class="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#D5B9E1] bg-white px-3 py-1.5 text-xs font-semibold text-[#742B90] hover:bg-[#FAF6FB]">' + svgIcon('arrow-left', 'h-3.5 w-3.5') + '<span>กลับภาพรวม</span></button>' +
+              '<button type="button" data-d2-subview="overview" class="km-btn-secondary">' + svgIcon('arrow-left', 'h-3.5 w-3.5') + '<span>กลับภาพรวม</span></button>' +
             '</div>' +
           '</div>' +
+          '<div class="km-card-body">' +
           (fTopics.length === 0
             ? '<div class="py-12 text-center text-sm text-zinc-500">ไม่พบหมวดงานในสถานะที่เลือก</div>'
             : '<div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">' + fTopics.map(function (t) {
@@ -1234,23 +1236,24 @@ export function buildPureHtmlViewsRuntimeJs() {
                   '<span class="mt-3 flex w-full items-center justify-between border-t border-[#E7D8EF] pt-2.5 text-[11px] font-semibold text-[#742B90]"><span class="truncate tabular-nums">' + (t.evidenceRows || []).length + ' หลักฐาน · ' + esc(t.indicatorCode) + '</span><span class="shrink-0">เปิดดู →</span></span>' +
                 '</button>';
               }).join('') + '</div>') +
+          '</div>' +
         '</div>';
       } else if (d2SubView === 'evidence') {
         var allR = flattenEvidenceRows();
         var fTypes = ['all'];
         allR.forEach(function (r) { if (r.ev.fileType && fTypes.indexOf(r.ev.fileType) < 0) fTypes.push(r.ev.fileType); });
-        bodyHtml = '<div class="space-y-4 rounded-2xl border border-[#D5B9E1] bg-white p-4 shadow-xs sm:p-6">' +
-          '<div class="flex flex-col justify-between gap-3 border-b border-[#E7D8EF] pb-4 sm:flex-row sm:items-end">' +
-            '<div><div class="text-xs font-bold text-[#742B90]">EVIDENCE BANK · หลักฐานเชิงประจักษ์</div><h2 class="mt-0.5 text-xl font-bold text-[#2A0F35]">คลังหลักฐานและเอกสารอ้างอิง (' + allR.length + ' รายการ)</h2></div>' +
+        bodyHtml = '<div class="km-card">' +
+          '<div class="km-card-head-soft sm:items-end">' +
+            '<div><div class="km-hero-eyebrow text-[#742B90]">EVIDENCE BANK · หลักฐานเชิงประจักษ์</div><h2 class="km-h2 mt-0.5">คลังหลักฐานและเอกสารอ้างอิง (' + allR.length + ' รายการ)</h2></div>' +
             '<div class="flex flex-wrap items-center gap-2">' +
-              '<input id="d2-ev-search-input" type="search" aria-label="ค้นหาชื่อเอกสาร หรือหมวดแฟ้มงาน" value="' + esc(d2EvSearch) + '" placeholder="ค้นหาชื่อเอกสาร หรือหมวด..." class="rounded-lg border border-[#D5B9E1] bg-[#FAF6FB] px-3 py-1.5 text-xs text-zinc-900 focus:border-[#742B90] focus:outline-none" />' +
-              '<select id="d2-ev-type-select" aria-label="กรองตามประเภทไฟล์" class="rounded-lg border border-[#D5B9E1] bg-white px-2.5 py-1.5 text-xs text-zinc-900 focus:border-[#742B90] focus:outline-none">' +
+              '<input id="d2-ev-search-input" type="search" aria-label="ค้นหาชื่อเอกสาร หรือหมวดแฟ้มงาน" value="' + esc(d2EvSearch) + '" placeholder="ค้นหาชื่อเอกสาร หรือหมวด..." class="km-input mt-0 w-auto py-1.5 text-xs" />' +
+              '<select id="d2-ev-type-select" aria-label="กรองตามประเภทไฟล์" class="km-input mt-0 w-auto py-1.5 text-xs">' +
                 fTypes.map(function (ft) { return '<option value="' + esc(ft) + '" ' + (d2EvType === ft ? 'selected' : '') + '>' + esc(ft === 'all' ? 'ทุกประเภทไฟล์' : ft) + '</option>'; }).join('') +
               '</select>' +
-              '<button type="button" data-d2-subview="overview" class="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#D5B9E1] bg-white px-3 py-1.5 text-xs font-semibold text-[#742B90] hover:bg-[#FAF6FB]">' + svgIcon('arrow-left', 'h-3.5 w-3.5') + '<span>กลับภาพรวม</span></button>' +
+              '<button type="button" data-d2-subview="overview" class="km-btn-secondary">' + svgIcon('arrow-left', 'h-3.5 w-3.5') + '<span>กลับภาพรวม</span></button>' +
             '</div>' +
           '</div>' +
-          '<div id="d2-ev-results-host">' + renderD2EvidenceTableHtml() + '</div>' +
+          '<div id="d2-ev-results-host" class="km-card-body">' + renderD2EvidenceTableHtml() + '</div>' +
         '</div>';
       } else {
         var matchedStep = INTEGRATED_FLOW_STEPS.find(function (s) { return s.num === d2FlowStep; });
@@ -1283,13 +1286,13 @@ export function buildPureHtmlViewsRuntimeJs() {
           { id: 'd3-tsar', code: '4 PDF', label: 'คลังเอกสารต้นฉบับ', sub: 'รวม 163 หน้า' }
         ];
 
-        bodyHtml = '<div class="space-y-3">' +
-          '<section class="rounded-2xl border border-[#D5B9E1] bg-white p-3.5 shadow-xs">' +
-            '<div class="mb-3 flex flex-wrap items-center justify-between gap-2">' +
-              '<h2 class="m-0 inline-flex items-center gap-1.5 rounded-md bg-gradient-to-r from-[#5B2072] to-[#814297] px-3.5 py-1 text-xs font-bold text-white">' + svgIcon('layers', 'h-3.5 w-3.5 text-[#FDE68A]') + '<span>กระบวนการพัฒนางานแบบบูรณาการ (Integrated Flow)</span></h2>' +
-              (d2FlowStep > 0 ? '<button type="button" data-d2-flow="0" class="cursor-pointer rounded-lg border border-[#D5B9E1] bg-[#FAF6FB] px-2.5 py-1 text-[11px] font-semibold text-[#742B90] hover:bg-[#F4ECF7]">แสดงครบทุกหัวข้อ</button>' : '<span class="text-[11px] font-medium text-zinc-500">คลิกขั้นตอนเพื่อกรองหัวข้องานที่เกี่ยวข้อง</span>') +
+        bodyHtml = '<div class="space-y-4">' +
+          '<section class="km-card">' +
+            '<div class="km-card-head">' +
+              '<h2 class="km-h2-white inline-flex items-center gap-1.5">' + svgIcon('layers', 'h-4 w-4 text-[#FDE68A]') + '<span>กระบวนการพัฒนางานแบบบูรณาการ (Integrated Flow)</span></h2>' +
+              (d2FlowStep > 0 ? '<button type="button" data-d2-flow="0" class="km-btn-hero-ghost px-2.5 py-1">แสดงครบทุกหัวข้อ</button>' : '<span class="text-[11px] font-medium text-purple-100">คลิกขั้นตอนเพื่อกรองหัวข้องานที่เกี่ยวข้อง</span>') +
             '</div>' +
-            '<div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">' +
+            '<div class="km-card-body grid gap-2 sm:grid-cols-2 lg:grid-cols-5">' +
               INTEGRATED_FLOW_STEPS.map(function (st) {
                 var act = d2FlowStep === st.num;
                 return '<button type="button" data-d2-flow="' + st.num + '" aria-pressed="' + act + '" class="relative flex cursor-pointer flex-col items-center rounded-xl border p-2.5 text-center transition ' + st.cardTone + (act ? ' ring-2 ring-[#742B90] shadow-sm' : ' hover:shadow-xs') + '">' +
@@ -1302,9 +1305,9 @@ export function buildPureHtmlViewsRuntimeJs() {
           '</section>' +
 
           '<section class="grid gap-3 xl:grid-cols-12">' +
-            '<div class="min-w-0 rounded-2xl border border-sky-200 bg-white p-3 shadow-xs xl:col-span-3">' +
-              '<h2 class="m-0 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0369A1] to-[#0284C7] px-3 py-2 text-xs font-bold text-white">' + svgIcon('book-open', 'h-4 w-4 shrink-0 text-[#FDE68A]') + '<span>INPUT : ปัจจัยนำเข้า</span></h2>' +
-              '<div class="mt-2.5 space-y-1.5">' +
+            '<div class="km-card min-w-0 xl:col-span-3">' +
+              '<div class="flex items-center gap-1.5 bg-gradient-to-r from-[#0369A1] to-[#0284C7] px-4 py-2.5 text-white"><h2 class="km-h2-white flex items-center gap-1.5">' + svgIcon('book-open', 'h-4 w-4 shrink-0 text-[#FDE68A]') + '<span>INPUT : ปัจจัยนำเข้า</span></h2></div>' +
+              '<div class="km-card-body space-y-1.5 p-3">' +
                 inputItems.map(function (inIt) {
                   var attr = inIt.topicId ? ('data-open-topic="' + esc(inIt.topicId) + '"') : ('data-nav="' + esc(inIt.nav || 'profile-personal') + '"');
                   return '<button type="button" ' + attr + ' class="flex w-full cursor-pointer items-center gap-2 rounded-lg border border-sky-100 bg-sky-50/50 px-2.5 py-2 text-left text-xs font-medium text-zinc-800 hover:border-sky-300 hover:bg-sky-50"><span class="shrink-0 text-emerald-600">' + svgIcon('check', 'h-3.5 w-3.5') + '</span><span class="truncate">' + esc(inIt.label) + '</span></button>';
@@ -1312,12 +1315,12 @@ export function buildPureHtmlViewsRuntimeJs() {
               '</div>' +
             '</div>' +
 
-            '<div class="min-w-0 rounded-2xl border border-[#D5B9E1] bg-white p-3 shadow-xs xl:col-span-6">' +
-              '<div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">' +
-                '<h2 class="m-0 inline-flex items-center gap-1.5 rounded-md bg-gradient-to-r from-[#5B2072] to-[#814297] px-3.5 py-1 text-xs font-bold text-white">' + svgIcon('folder-open', 'h-3.5 w-3.5 text-[#FDE68A]') + '<span>แฟ้มงานครู ' + allTopics.length + ' หัวข้อ</span></h2>' +
-                '<button type="button" data-d2-subview="portfolio" class="cursor-pointer text-[11px] font-bold text-[#742B90] hover:underline">ดูแบบรายการทั้งหมด →</button>' +
+            '<div class="km-card min-w-0 xl:col-span-6">' +
+              '<div class="km-card-head">' +
+                '<h2 class="km-h2-white inline-flex items-center gap-1.5">' + svgIcon('folder-open', 'h-4 w-4 text-[#FDE68A]') + '<span>แฟ้มงานครู ' + allTopics.length + ' หัวข้อ</span></h2>' +
+                '<button type="button" data-d2-subview="portfolio" class="km-btn-hero-ghost px-2.5 py-1">ดูแบบรายการทั้งหมด →</button>' +
               '</div>' +
-              '<div class="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">' +
+              '<div class="km-card-body grid grid-cols-2 gap-2 p-3 sm:grid-cols-3 md:grid-cols-4">' +
                 allTopics.map(function (t, idx) {
                   var pal = CARD_ACCENT_PALETTES[idx % CARD_ACCENT_PALETTES.length];
                   var dim = hlIds && hlIds.indexOf(t.id) < 0;
@@ -1332,43 +1335,43 @@ export function buildPureHtmlViewsRuntimeJs() {
               '</div>' +
             '</div>' +
 
-            '<div class="min-w-0 rounded-2xl border border-indigo-200 bg-white p-3 shadow-xs xl:col-span-3">' +
-              '<h2 class="m-0 flex items-center justify-between gap-1 rounded-xl bg-gradient-to-r from-[#4338CA] to-[#6366F1] px-3 py-2 text-xs font-bold text-white"><span class="flex items-center gap-1.5 truncate">' + svgIcon('file-text', 'h-4 w-4 shrink-0 text-[#FDE68A]') + '<span>EVIDENCE : หลักฐาน</span></span><span class="rounded-md bg-white/20 px-1.5 py-0.5 text-[10px] tabular-nums">' + metrics.totalEvidenceRows + '</span></h2>' +
-              '<div class="mt-2.5 space-y-1.5">' +
+            '<div class="km-card min-w-0 xl:col-span-3">' +
+              '<div class="flex items-center justify-between gap-1 bg-gradient-to-r from-[#4338CA] to-[#6366F1] px-4 py-2.5 text-white"><h2 class="km-h2-white flex items-center gap-1.5 truncate">' + svgIcon('file-text', 'h-4 w-4 shrink-0 text-[#FDE68A]') + '<span>EVIDENCE : หลักฐาน</span></h2><span class="rounded-md bg-white/20 px-1.5 py-0.5 text-[10px] font-bold tabular-nums">' + metrics.totalEvidenceRows + '</span></div>' +
+              '<div class="km-card-body space-y-1.5 p-3">' +
                 evSummary.map(function (evc) {
                   return '<button type="button" data-open-topic="' + esc(evc.topicId) + '" class="flex w-full cursor-pointer items-center gap-2 rounded-lg border border-indigo-100 bg-indigo-50/45 px-2.5 py-1.5 text-left text-xs font-medium text-zinc-800 hover:border-indigo-300 hover:bg-indigo-50"><span class="shrink-0 text-emerald-600">' + svgIcon('check', 'h-3.5 w-3.5') + '</span><span class="flex-1 truncate">' + esc(evc.label) + '</span></button>';
                 }).join('') +
-                '<button type="button" data-d2-subview="evidence" class="mt-1 flex w-full cursor-pointer items-center justify-center gap-1 rounded-lg bg-[#F4ECF7] px-2.5 py-1.5 text-[11px] font-bold text-[#742B90] hover:bg-[#E7D8EF]">' + svgIcon('search', 'h-3 w-3') + '<span>เปิดคลังหลักฐานทั้งหมด (' + metrics.totalEvidenceRows + ')</span></button>' +
+                '<button type="button" data-d2-subview="evidence" class="km-btn-secondary mt-1 w-full">' + svgIcon('search', 'h-3 w-3') + '<span>เปิดคลังหลักฐานทั้งหมด (' + metrics.totalEvidenceRows + ')</span></button>' +
               '</div>' +
             '</div>' +
           '</section>' +
 
-          '<section class="rounded-2xl border border-[#D5B9E1] bg-white p-3.5 shadow-xs">' +
-            '<div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">' +
-              '<h2 class="m-0 inline-flex items-center gap-1.5 text-xs font-bold text-[#742B90]">' + svgIcon('file-text', 'h-4 w-4') + '<span>เอกสารต้นฉบับ PDF ประจำภาคเรียนที่ 2/2569 (' + pdfDocs.length + ' ไฟล์ · ' + totalPdfPages + ' หน้า)</span></h2>' +
-              '<button type="button" data-open-topic="d3-tsar" class="cursor-pointer text-[11px] font-bold text-[#742B90] hover:underline">เปิดอ่านทั้งหมด →</button>' +
+          '<section class="km-card">' +
+            '<div class="km-card-head-soft">' +
+              '<h2 class="km-h2 inline-flex items-center gap-1.5">' + svgIcon('file-text', 'h-4 w-4 text-[#742B90]') + '<span>เอกสารต้นฉบับ PDF ประจำภาคเรียนที่ 2/2569 (' + pdfDocs.length + ' ไฟล์ · ' + totalPdfPages + ' หน้า)</span></h2>' +
+              '<button type="button" data-open-topic="d3-tsar" class="km-btn-secondary">เปิดอ่านทั้งหมด →</button>' +
             '</div>' +
-            '<div class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">' +
+            '<div class="km-card-body grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">' +
               pdfDocs.map(function (pd) {
-                return '<a href="' + esc(safeUrl(pd.url)) + '" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-[#E7D8EF] bg-[#FAF6FB]/75 p-3 text-left transition hover:border-[#742B90] hover:bg-white"><div class="flex items-center justify-between text-[11px] font-bold text-[#742B90]"><span>' + esc(pd.subjectCode) + '</span><span class="tabular-nums">' + esc(pd.pageCount) + ' หน้า</span></div><div class="mt-1 line-clamp-2 text-xs font-bold text-[#2A0F35]">' + esc(pd.title) + '</div></a>';
+                return '<a href="' + esc(safeUrl(pd.url)) + '" target="_blank" rel="noopener noreferrer" class="km-subcard p-3 text-left transition hover:border-[#742B90] hover:bg-white"><div class="flex items-center justify-between text-[11px] font-bold text-[#742B90]"><span>' + esc(pd.subjectCode) + '</span><span class="tabular-nums">' + esc(pd.pageCount) + ' หน้า</span></div><div class="mt-1 line-clamp-2 text-xs font-bold text-[#2A0F35]">' + esc(pd.title) + '</div></a>';
               }).join('') +
             '</div>' +
           '</section>' +
 
           '<section class="grid gap-3 md:grid-cols-3">' +
-            '<div class="min-w-0 rounded-2xl border border-blue-200 bg-white p-3 shadow-xs"><h2 class="m-0 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#6D28D9] to-[#7C3AED] px-3 py-2 text-xs font-bold text-white">' + svgIcon('file-text', 'h-4 w-4 shrink-0 text-[#FDE68A]') + '<span>OUTPUT : ผลผลิตจริง</span></h2><ul class="mt-2.5 space-y-1.5 text-xs text-zinc-800">' +
+            '<div class="km-card min-w-0"><div class="flex items-center gap-1.5 bg-gradient-to-r from-[#6D28D9] to-[#7C3AED] px-4 py-2.5 text-white"><h2 class="km-h2-white flex items-center gap-1.5">' + svgIcon('file-text', 'h-4 w-4 shrink-0 text-[#FDE68A]') + '<span>OUTPUT : ผลผลิตจริง</span></h2></div><ul class="km-card-body space-y-1.5 p-3 text-xs text-zinc-800">' +
               '<li><button type="button" data-open-topic="d1-lesson-plan" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-[#FAF6FB]"><span class="shrink-0 text-emerald-600">' + svgIcon('check', 'h-3.5 w-3.5') + '</span><span>แผนฯ ส22107 (8 หน่วย) &amp; ส23105 (10 แผนฯ)</span></button></li>' +
               '<li><button type="button" data-open-topic="d1-media" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-[#FAF6FB]"><span class="shrink-0 text-emerald-600">' + svgIcon('check', 'h-3.5 w-3.5') + '</span><span>ใบงาน 1.1–5.4 &amp; Co-5STEPs Jigsaw</span></button></li>' +
               '<li><button type="button" data-open-topic="d2-student-works" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-[#FAF6FB]"><span class="shrink-0 text-emerald-600">' + svgIcon('check', 'h-3.5 w-3.5') + '</span><span>ภาระงาน ส22107 (4) &amp; ส23105 (3)</span></button></li>' +
               '<li><button type="button" data-open-topic="d3-tsar" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-[#FAF6FB]"><span class="shrink-0 text-emerald-600">' + svgIcon('check', 'h-3.5 w-3.5') + '</span><span>คลังเอกสาร PDF ต้นฉบับ (4 ไฟล์ · 163 หน้า)</span></button></li>' +
             '</ul></div>' +
-            '<div class="min-w-0 rounded-2xl border border-emerald-200 bg-white p-3 shadow-xs"><h2 class="m-0 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#059669] to-[#10B981] px-3 py-2 text-xs font-bold text-white">' + svgIcon('shield-check', 'h-4 w-4 shrink-0 text-[#FDE68A]') + '<span>OUTCOME : ผลลัพธ์</span></h2><ul class="mt-2.5 space-y-1.5 text-xs text-zinc-800">' +
+            '<div class="km-card min-w-0"><div class="flex items-center gap-1.5 bg-gradient-to-r from-[#059669] to-[#10B981] px-4 py-2.5 text-white"><h2 class="km-h2-white flex items-center gap-1.5">' + svgIcon('shield-check', 'h-4 w-4 shrink-0 text-[#FDE68A]') + '<span>OUTCOME : ผลลัพธ์</span></h2></div><ul class="km-card-body space-y-1.5 p-3 text-xs text-zinc-800">' +
               '<li><button type="button" data-open-topic="d1-supervision" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-emerald-50"><span class="shrink-0 text-emerald-600">' + svgIcon('check', 'h-3.5 w-3.5') + '</span><span>ผลตรวจแผนฯ ส22107 &amp; ส23105: 29/30 (ดีมาก)</span></button></li>' +
               '<li><button type="button" data-open-topic="d2-competency" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-emerald-50"><span class="shrink-0 text-emerald-600">' + svgIcon('check', 'h-3.5 w-3.5') + '</span><span>พัฒนาสมรรถนะ 5 ข้อในคาบ 2/2569</span></button></li>' +
               '<li><button type="button" data-open-topic="d2-character" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-emerald-50"><span class="shrink-0 text-emerald-600">' + svgIcon('check', 'h-3.5 w-3.5') + '</span><span>คุณลักษณะ 9 ข้อ (เกณฑ์ประเมิน 10 คะแนน)</span></button></li>' +
               '<li><button type="button" data-open-topic="d1-research" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-emerald-50"><span class="shrink-0 text-emerald-600">' + svgIcon('check', 'h-3.5 w-3.5') + '</span><span>เตรียมการวิจัยในชั้นเรียน (CAR 2/2569)</span></button></li>' +
             '</ul></div>' +
-            '<div class="min-w-0 rounded-2xl border border-purple-200 bg-white p-3 shadow-xs"><h2 class="m-0 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#742B90] to-[#9333EA] px-3 py-2 text-xs font-bold text-white">' + svgIcon('award', 'h-4 w-4 shrink-0 text-[#FDE68A]') + '<span>IMPACT : ความเชื่อมโยง</span></h2><ul class="mt-2.5 space-y-1.5 text-xs text-zinc-800">' +
+            '<div class="km-card min-w-0"><div class="flex items-center gap-1.5 bg-gradient-to-r from-[#742B90] to-[#9333EA] px-4 py-2.5 text-white"><h2 class="km-h2-white flex items-center gap-1.5">' + svgIcon('award', 'h-4 w-4 shrink-0 text-[#FDE68A]') + '<span>IMPACT : ความเชื่อมโยง</span></h2></div><ul class="km-card-body space-y-1.5 p-3 text-xs text-zinc-800">' +
               '<li><button type="button" data-open-topic="syllabus-s22107-s23105" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-[#FAF6FB]"><span class="shrink-0 text-emerald-600">' + svgIcon('check', 'h-3.5 w-3.5') + '</span><span>วัดผล K:P:A = 60:20:20 ครบ 2 วิชา</span></button></li>' +
               '<li><button type="button" data-open-topic="d4-curriculum" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-[#FAF6FB]"><span class="shrink-0 text-emerald-600">' + svgIcon('check', 'h-3.5 w-3.5') + '</span><span>เทียบเคียงหลักสูตรฯ 2551 &amp; สู่สากล</span></button></li>' +
               '<li><button type="button" data-open-topic="d3-plc" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-[#FAF6FB]"><span class="shrink-0 text-emerald-600">' + svgIcon('check', 'h-3.5 w-3.5') + '</span><span>PLC กลุ่มสาระฯ วันศุกร์ คาบ 5</span></button></li>' +
@@ -1376,9 +1379,9 @@ export function buildPureHtmlViewsRuntimeJs() {
             '</ul></div>' +
           '</section>' +
 
-          '<section class="overflow-hidden rounded-2xl border border-[#D5B9E1] bg-white shadow-xs">' +
-            '<div class="flex items-center justify-center gap-2 bg-gradient-to-r from-[#1E3A8A] via-[#5B2072] to-[#742B90] px-4 py-2.5 text-white">' + svgIcon('layout-dashboard', 'h-4 w-4 text-[#FDE68A]') + '<h2 class="font-display text-sm font-bold">Dashboard ผลงานครู</h2></div>' +
-            '<div class="grid gap-4 p-4 lg:grid-cols-2">' +
+          '<section class="km-card">' +
+            '<div class="km-card-head justify-center">' + svgIcon('layout-dashboard', 'h-4 w-4 text-[#FDE68A]') + '<h2 class="km-h2-white">Dashboard ผลงานครู</h2></div>' +
+            '<div class="km-card-body grid gap-4 lg:grid-cols-2">' +
               '<div class="space-y-4">' +
                 '<div class="flex items-center gap-3">' +
                   '<div class="relative flex h-24 w-24 shrink-0 items-center justify-center">' +
@@ -1391,7 +1394,7 @@ export function buildPureHtmlViewsRuntimeJs() {
                   '</div>' +
                 '</div>' +
                 '<div class="border-t border-[#E7D8EF] pt-3">' +
-                  '<h3 class="mb-2 rounded-md bg-gradient-to-r from-[#5B2072] to-[#814297] py-1 text-center text-xs font-bold text-white">สรุปข้อมูลจริง (Verified Metrics)</h3>' +
+                  '<h3 class="km-h3 mb-2 rounded-md bg-gradient-to-r from-[#5B2072] to-[#814297] py-1 text-center text-xs text-white">สรุปข้อมูลจริง (Verified Metrics)</h3>' +
                   '<div class="grid grid-cols-3 gap-2">' +
                     metrics.outcomeCards.map(function (oc) {
                       return '<button type="button" data-open-topic="' + esc(oc.topicId) + '" class="cursor-pointer rounded-xl border p-2 text-center transition hover:shadow-xs ' + oc.tone + '"><span class="block text-base leading-none" aria-hidden="true">' + oc.emoji + '</span><span class="mt-1 block text-[10px] font-bold leading-tight">' + esc(oc.title) + '</span><span class="mt-0.5 block font-display text-xs font-bold tabular-nums ' + oc.valColor + '">' + esc(oc.value) + '</span></button>';
@@ -1401,7 +1404,7 @@ export function buildPureHtmlViewsRuntimeJs() {
               '</div>' +
               '<div class="space-y-4">' +
                 '<div>' +
-                  '<h3 class="mb-2.5 rounded-md bg-gradient-to-r from-[#5B2072] to-[#814297] py-1 text-center text-xs font-bold text-white">ความครบถ้วนตามกลุ่มงาน</h3>' +
+                  '<h3 class="km-h3 mb-2.5 rounded-md bg-gradient-to-r from-[#5B2072] to-[#814297] py-1 text-center text-xs text-white">ความครบถ้วนตามกลุ่มงาน</h3>' +
                   '<div class="space-y-2.5">' +
                     metrics.paDomains.map(function (pa) {
                       return '<button type="button" data-open-topic="' + esc(pa.firstTopicId) + '" class="group block w-full cursor-pointer text-left"><span class="flex items-center justify-between gap-2 text-xs font-semibold text-zinc-800"><span class="truncate group-hover:text-[#742B90]">' + esc(pa.label) + '</span><span class="shrink-0 font-mono font-bold text-[#742B90] tabular-nums">' + pa.percent + '%</span></span><span class="mt-1 block h-2.5 w-full overflow-hidden rounded-full bg-zinc-100"><span class="block h-full rounded-full bg-gradient-to-r ' + pa.color + '" style="width:' + pa.percent + '%"></span></span></button>';
@@ -1409,7 +1412,7 @@ export function buildPureHtmlViewsRuntimeJs() {
                   '</div>' +
                 '</div>' +
                 '<div class="border-t border-[#E7D8EF] pt-3">' +
-                  '<h3 class="mb-2.5 rounded-md bg-gradient-to-r from-[#5B2072] to-[#814297] py-1 text-center text-xs font-bold text-white">เอกสารสำคัญในภาคเรียน 2/2569</h3>' +
+                  '<h3 class="km-h3 mb-2.5 rounded-md bg-gradient-to-r from-[#5B2072] to-[#814297] py-1 text-center text-xs text-white">เอกสารสำคัญในภาคเรียน 2/2569</h3>' +
                   '<div class="grid grid-cols-2 gap-2 sm:grid-cols-4">' +
                     impDocs.map(function (rep) {
                       return '<button type="button" data-open-topic="' + esc(rep.id) + '" class="flex cursor-pointer flex-col items-center rounded-xl border border-[#E7D8EF] bg-[#FAF6FB] p-2 text-center transition hover:border-[#742B90] hover:bg-white"><span class="rounded-md bg-[#742B90] px-2 py-0.5 font-mono text-[10px] font-bold text-[#FDE68A]">' + esc(rep.code) + '</span><span class="mt-1.5 text-[11px] font-bold leading-tight text-[#2A0F35]">' + esc(rep.label) + '</span><span class="text-[10px] text-zinc-500">' + esc(rep.sub) + '</span></button>';
@@ -1420,24 +1423,24 @@ export function buildPureHtmlViewsRuntimeJs() {
             '</div>' +
           '</section>' +
 
-          '<section class="rounded-2xl border border-[#D5B9E1] bg-white p-3.5 shadow-xs">' +
-            '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E7D8EF] pb-2.5">' +
-              '<h2 class="m-0 flex items-center gap-2 text-xs font-bold text-[#742B90]">' + svgIcon('calendar', 'h-4 w-4') + '<span>สรุปภาระงานและตารางสอน · ภาคเรียนที่ 2/2569 (' + metrics.totalTeachingHours + ' ชม./สัปดาห์)</span></h2>' +
+          '<section class="km-card">' +
+            '<div class="km-card-head-soft">' +
+              '<h2 class="km-h2 flex items-center gap-2">' + svgIcon('calendar', 'h-4 w-4 text-[#742B90]') + '<span>สรุปภาระงานและตารางสอน · ภาคเรียนที่ 2/2569 (' + metrics.totalTeachingHours + ' ชม./สัปดาห์)</span></h2>' +
               '<div class="flex gap-2">' +
-                '<button type="button" data-nav="home-schedule" class="cursor-pointer rounded-lg border border-[#D5B9E1] bg-[#FAF6FB] px-2.5 py-1 text-[11px] font-bold text-[#742B90] hover:bg-[#F4ECF7]">เปิดตารางสอน</button>' +
-                '<button type="button" data-nav="home-workload" class="cursor-pointer rounded-lg border border-[#D5B9E1] bg-[#FAF6FB] px-2.5 py-1 text-[11px] font-bold text-[#742B90] hover:bg-[#F4ECF7]">เปิดภาระงาน</button>' +
+                '<button type="button" data-nav="home-schedule" class="km-btn-secondary">เปิดตารางสอน</button>' +
+                '<button type="button" data-nav="home-workload" class="km-btn-secondary">เปิดภาระงาน</button>' +
               '</div>' +
             '</div>' +
-            '<div class="mt-2.5 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">' +
+            '<div class="km-card-body grid gap-2 sm:grid-cols-2 lg:grid-cols-4">' +
               (state.workload || []).map(function (w) {
                 return '<button type="button" data-nav="home-workload" class="cursor-pointer rounded-xl border border-[#E7D8EF] bg-[#FAF6FB]/75 p-2.5 text-left transition hover:border-[#814297]"><span class="flex items-center justify-between gap-2"><span class="truncate text-[11px] font-bold text-[#742B90]">' + esc(w.category) + '</span><span class="shrink-0 rounded-md bg-white px-1.5 py-0.5 font-mono text-[11px] font-bold text-[#2A0F35] tabular-nums">' + esc(w.hoursPerWeek) + ' ชม.</span></span><span class="mt-1 block line-clamp-2 text-[11px] font-medium text-zinc-700">' + esc(w.taskTitle) + '</span></button>';
               }).join('') +
             '</div>' +
           '</section>' +
 
-          '<section class="rounded-2xl border border-[#D5B9E1] bg-white p-3 shadow-xs">' +
-            '<div class="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">' +
-              '<h2 class="m-0 inline-flex shrink-0 items-center gap-2 rounded-xl bg-gradient-to-r from-[#5B2072] to-[#814297] px-4 py-2 text-white">' + svgIcon('refresh-cw', 'h-4 w-4 text-[#FDE68A]') + '<span class="font-display text-xs font-bold sm:text-sm">วงจรพัฒนาต่อเนื่อง (Integrated PDCA)</span></h2>' +
+          '<section class="km-card">' +
+            '<div class="km-card-body flex flex-col gap-2.5 p-3 lg:flex-row lg:items-center lg:justify-between">' +
+              '<h2 class="km-h2-white inline-flex shrink-0 items-center gap-2 rounded-xl bg-gradient-to-r from-[#5B2072] to-[#814297] px-4 py-2">' + svgIcon('refresh-cw', 'h-4 w-4 text-[#FDE68A]') + '<span>วงจรพัฒนาต่อเนื่อง (Integrated PDCA)</span></h2>' +
               '<div class="grid flex-1 grid-cols-2 gap-2 sm:grid-cols-4">' +
                 PDCA_FOOTER_CYCLES.map(function (cy) {
                   var act = d2FlowStep === cy.step;
@@ -1452,7 +1455,7 @@ export function buildPureHtmlViewsRuntimeJs() {
         '</div>';
       }
 
-      host.innerHTML = '<div class="space-y-3 pb-2">' + bannerHtml + bodyHtml + '</div>';
+      host.innerHTML = '<div class="km-page pb-2">' + bannerHtml + bodyHtml + '</div>';
 
       host.querySelectorAll('[data-d2-subview]').forEach(function (btn) {
         btn.onclick = function () {
@@ -1505,9 +1508,9 @@ export function buildPureHtmlViewsRuntimeJs() {
       var days = ['จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์'];
       var refUrl = safeUrl(state.scheduleReferenceUrl);
 
-      var refHtml = refUrl ? '<div id="sch-ref-card" class="rounded-xl border border-zinc-200 bg-white p-4">' +
-        '<div class="mb-3 flex items-center justify-between"><span class="text-sm font-semibold text-black">ภาพตารางสอนต้นฉบับ (ภาคเรียนที่ 2 ปีการศึกษา 2569)</span></div>' +
-        '<img src="' + esc(refUrl) + '" alt="ตารางสอน ภาคเรียนที่ 2 ปีการศึกษา 2569" referrerpolicy="no-referrer" data-sch-ref-img="true" class="max-h-[460px] w-full rounded-lg border border-zinc-200 object-contain bg-zinc-50" />' +
+      var refHtml = refUrl ? '<div id="sch-ref-card" class="km-card">' +
+        '<div class="km-card-head-soft"><h2 class="km-h2">ภาพตารางสอนต้นฉบับ (ภาคเรียนที่ 2 ปีการศึกษา 2569)</h2></div>' +
+        '<div class="km-card-body"><img src="' + esc(refUrl) + '" alt="ตารางสอน ภาคเรียนที่ 2 ปีการศึกษา 2569" referrerpolicy="no-referrer" data-sch-ref-img="true" class="max-h-[460px] w-full rounded-lg border border-zinc-200 object-contain bg-zinc-50" /></div>' +
       '</div>' : '';
 
       var rowsHtml = days.map(function (day) {
@@ -1537,41 +1540,45 @@ export function buildPureHtmlViewsRuntimeJs() {
       ];
 
       var modalHtml = editingSlot ? '<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true" aria-labelledby="sch-modal-title">' +
-        '<form id="sch-cell-form" class="w-full max-w-md space-y-4 rounded-xl border border-zinc-200 bg-white p-6 shadow-xl">' +
-          '<h2 id="sch-modal-title" class="text-base font-bold text-black">แก้ไขตารางสอน · วัน' + esc(editingSlot.day) + ' คาบที่ ' + esc(editingSlot.period) + '</h2>' +
-          '<div class="grid grid-cols-2 gap-3"><div><label for="sch-code" class="block text-xs font-medium text-zinc-700">รหัสวิชา</label><input id="sch-code" type="text" value="' + esc(editingSlot.subjectCode) + '" class="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black" required /></div><div><label for="sch-room" class="block text-xs font-medium text-zinc-700">ห้องเรียน</label><input id="sch-room" type="text" value="' + esc(editingSlot.room) + '" class="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black" /></div></div>' +
-          '<div><label for="sch-name" class="block text-xs font-medium text-zinc-700">ชื่อรายวิชา / กิจกรรม</label><input id="sch-name" type="text" value="' + esc(editingSlot.subjectName) + '" class="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black" required /></div>' +
-          '<div class="grid grid-cols-2 gap-3"><div><label for="sch-class" class="block text-xs font-medium text-zinc-700">ชั้นเรียน</label><input id="sch-class" type="text" value="' + esc(editingSlot.classroom) + '" class="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black" /></div><div class="flex items-end pb-2"><label for="sch-activity" class="flex items-center gap-2 text-xs font-medium text-black"><input id="sch-activity" type="checkbox" ' + (editingSlot.isActivity ? 'checked' : '') + ' class="h-4 w-4 accent-[#742B90]" /> คาบกิจกรรม / PLC</label></div></div>' +
-          '<div class="flex items-center justify-between pt-2">' +
-            (editingSlot.subjectCode ? '<button type="button" id="sch-clear-cell" class="text-xs font-semibold text-red-600 hover:underline">ลบคาบนี้</button>' : '<span></span>') +
-            '<div class="flex gap-2"><button type="button" id="sch-cancel-cell" class="rounded-lg border border-zinc-300 px-4 py-2 text-xs font-medium text-black">ยกเลิก</button><button type="submit" class="rounded-lg bg-[#742B90] px-4 py-2 text-xs font-semibold text-white">บันทึก</button></div>' +
+        '<form id="sch-cell-form" class="km-card w-full max-w-md shadow-xl">' +
+          '<div class="km-card-head-soft"><h2 id="sch-modal-title" class="km-h2">แก้ไขตารางสอน · วัน' + esc(editingSlot.day) + ' คาบที่ ' + esc(editingSlot.period) + '</h2></div>' +
+          '<div class="km-card-body space-y-4">' +
+            '<div class="grid grid-cols-2 gap-3"><div><label for="sch-code" class="km-label">รหัสวิชา</label><input id="sch-code" type="text" value="' + esc(editingSlot.subjectCode) + '" class="km-input" required /></div><div><label for="sch-room" class="km-label">ห้องเรียน</label><input id="sch-room" type="text" value="' + esc(editingSlot.room) + '" class="km-input" /></div></div>' +
+            '<div><label for="sch-name" class="km-label">ชื่อรายวิชา / กิจกรรม</label><input id="sch-name" type="text" value="' + esc(editingSlot.subjectName) + '" class="km-input" required /></div>' +
+            '<div class="grid grid-cols-2 gap-3"><div><label for="sch-class" class="km-label">ชั้นเรียน</label><input id="sch-class" type="text" value="' + esc(editingSlot.classroom) + '" class="km-input" /></div><div class="flex items-end pb-2"><label for="sch-activity" class="flex items-center gap-2 text-xs font-medium text-black"><input id="sch-activity" type="checkbox" ' + (editingSlot.isActivity ? 'checked' : '') + ' class="h-4 w-4 accent-[#742B90]" /> คาบกิจกรรม / PLC</label></div></div>' +
+            '<div class="flex items-center justify-between pt-2">' +
+              (editingSlot.subjectCode ? '<button type="button" id="sch-clear-cell" class="text-xs font-semibold text-red-600 hover:underline">ลบคาบนี้</button>' : '<span></span>') +
+              '<div class="flex gap-2"><button type="button" id="sch-cancel-cell" class="km-btn-secondary">ยกเลิก</button><button type="submit" class="km-btn-primary">บันทึก</button></div>' +
+            '</div>' +
           '</div>' +
         '</form></div>' : '';
 
-      host.innerHTML = '<div class="space-y-6">' +
-        '<div class="flex flex-col justify-between gap-4 border-b border-zinc-200 pb-4 sm:flex-row sm:items-end">' +
-          '<div><div class="text-xs font-semibold text-[#742B90]">PROFILE · ตารางสอนภาคเรียนที่ 2 ปีการศึกษา 2569 · จำนวนคาบสอน 17 คาบ</div>' +
-          '<h1 class="mt-1 text-2xl font-bold text-black">ตารางสอน ' + esc(state.profile.fullName) + '</h1>' +
-          '<p class="mt-1 text-sm text-zinc-600">' + esc(state.profile.subjectGroup) + (isEmbedMode ? '' : ' · คลิกที่ช่องคาบเรียนใดก็ได้เพื่อเพิ่มหรือแก้ไขรายวิชา') + '</p></div>' +
-        '</div>' +
+      host.innerHTML = '<div class="km-page">' +
+        '<section class="km-hero">' +
+          '<div class="km-hero-head">' +
+            '<div class="km-hero-eyebrow">PROFILE · ตารางสอนภาคเรียนที่ 2 ปีการศึกษา 2569 · จำนวนคาบสอน 17 คาบ</div>' +
+            '<h1 class="km-hero-title">ตารางสอน ' + esc(state.profile.fullName) + '</h1>' +
+            '<p class="km-hero-sub">' + esc(state.profile.subjectGroup) + (isEmbedMode ? '' : ' · คลิกที่ช่องคาบเรียนใดก็ได้เพื่อเพิ่มหรือแก้ไขรายวิชา') + '</p>' +
+          '</div>' +
+        '</section>' +
         refHtml +
-        '<div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#D5B9E1] bg-[#FAF6FB] p-3">' +
+        '<div class="km-subcard flex flex-wrap items-center justify-between gap-2 p-3">' +
           '<span class="text-xs font-bold text-[#431853]">ตัวกรองไฮไลต์รายวิชา (ภาคเรียนที่ 2/2569):</span>' +
           '<div class="flex flex-wrap gap-1.5 text-xs">' +
             filterDefs.map(function (f) {
               var act = detailSchFilter === f.id;
-              return '<button type="button" data-detail-sch-filter="' + esc(f.id) + '" class="rounded-lg border px-3 py-1.5 font-semibold transition ' + (act ? 'border-[#742B90] bg-[#742B90] text-white' : 'border-[#D5B9E1] bg-white text-[#431853] hover:bg-[#F4ECF7]') + '">' + esc(f.label) + '</button>';
+              return '<button type="button" data-detail-sch-filter="' + esc(f.id) + '" class="' + (act ? 'km-btn-primary' : 'km-btn-secondary') + '">' + esc(f.label) + '</button>';
             }).join('') +
           '</div>' +
         '</div>' +
-        '<div class="overflow-x-auto rounded-xl border border-zinc-200 bg-white"><table class="w-full min-w-[1080px] border-collapse text-xs">' +
+        '<div class="km-table-wrap"><table class="km-table min-w-[1080px]">' +
           '<caption class="sr-only">ตารางสอน ภาคเรียนที่ 2 ปีการศึกษา 2569</caption>' +
-          '<thead><tr class="bg-[#742B90] text-white"><th scope="col" class="w-24 border-r border-white/20 px-3 py-3 text-left font-semibold whitespace-nowrap">วัน / คาบ</th>' +
-            periods.map(function (pr) { return '<th scope="col" class="border-r border-white/20 px-2 py-3 text-center font-semibold last:border-r-0"><span class="block tabular-nums whitespace-nowrap">' + pr.num + '</span><span class="mt-0.5 block font-mono text-[11px] font-normal text-white/85 tabular-nums whitespace-nowrap">' + pr.time + '</span></th>'; }).join('') +
+          '<thead><tr><th scope="col" class="w-24 border-r border-white/20">วัน / คาบ</th>' +
+            periods.map(function (pr) { return '<th scope="col" class="border-r border-white/20 text-center last:border-r-0"><span class="block tabular-nums whitespace-nowrap">' + pr.num + '</span><span class="mt-0.5 block font-mono text-[11px] font-normal text-white/85 tabular-nums whitespace-nowrap">' + pr.time + '</span></th>'; }).join('') +
           '</tr></thead>' +
-          '<tbody class="divide-y divide-zinc-200">' + rowsHtml + '</tbody>' +
+          '<tbody>' + rowsHtml + '</tbody>' +
         '</table></div>' +
-        '<p class="text-xs text-zinc-600">หมายเหตุ: ตารางเรียน ทดลองใช้งาน ระหว่างวันที่ 26 - 30 ตุลาคม 2569 (ปรับปรุงแก้ไข ณ วันที่ 24 ต.ค. 69)</p>' +
+        '<p class="km-prose text-xs text-zinc-600">หมายเหตุ: ตารางเรียน ทดลองใช้งาน ระหว่างวันที่ 26 - 30 ตุลาคม 2569 (ปรับปรุงแก้ไข ณ วันที่ 24 ต.ค. 69)</p>' +
         modalHtml +
       '</div>';
 
@@ -1639,30 +1646,32 @@ export function buildPureHtmlViewsRuntimeJs() {
         '</tr>';
       }).join('');
 
-      var addHtml = isEmbedMode ? '' : '<form id="wl-add-form" class="rounded-xl border border-zinc-200 bg-white p-5 space-y-4">' +
-        '<h2 class="text-sm font-bold text-black">เพิ่มรายการภาระงาน</h2>' +
-        '<div class="grid gap-3 sm:grid-cols-4">' +
-          '<select id="wl-cat" aria-label="หมวดภาระงาน" class="rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black">' +
+      var addHtml = isEmbedMode ? '' : '<form id="wl-add-form" class="km-card">' +
+        '<div class="km-card-head-soft"><h2 class="km-h2">เพิ่มรายการภาระงาน</h2></div>' +
+        '<div class="km-card-body grid gap-3 sm:grid-cols-4">' +
+          '<select id="wl-cat" aria-label="หมวดภาระงาน" class="km-input mt-0">' +
             '<option value="1. งานสอนตามตารางสอน">1. งานสอนตามตารางสอน</option>' +
             '<option value="2. งานส่งเสริมและสนับสนุนการจัดการเรียนรู้">2. งานส่งเสริมและสนับสนุนการจัดการเรียนรู้</option>' +
             '<option value="3. งานพัฒนาตนเองและวิชาชีพ (PLC)">3. งานพัฒนาตนเองและวิชาชีพ (PLC)</option>' +
             '<option value="4. งานตอบสนองนโยบายและจุดเน้นโรงเรียน">4. งานตอบสนองนโยบายและจุดเน้นโรงเรียน</option>' +
           '</select>' +
-          '<input id="wl-title" type="text" aria-label="ชื่องาน หรือรายวิชา" placeholder="ชื่องาน / รายวิชา" class="rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black" required />' +
-          '<input id="wl-detail" type="text" aria-label="รายละเอียดเพิ่มเติม" placeholder="รายละเอียดเพิ่มเติม" class="rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black" />' +
-          '<div class="flex gap-2"><input id="wl-hours" type="number" aria-label="จำนวนชั่วโมงต่อสัปดาห์" min="0.5" step="0.5" value="2" class="w-24 rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black tabular-nums" /><button type="submit" class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#742B90] px-4 py-2 text-xs font-semibold text-white">' + svgIcon('plus', 'h-4 w-4') + '<span>เพิ่ม</span></button></div>' +
+          '<input id="wl-title" type="text" aria-label="ชื่องาน หรือรายวิชา" placeholder="ชื่องาน / รายวิชา" class="km-input mt-0" required />' +
+          '<input id="wl-detail" type="text" aria-label="รายละเอียดเพิ่มเติม" placeholder="รายละเอียดเพิ่มเติม" class="km-input mt-0" />' +
+          '<div class="flex gap-2"><input id="wl-hours" type="number" aria-label="จำนวนชั่วโมงต่อสัปดาห์" min="0.5" step="0.5" value="2" class="km-input mt-0 w-24 tabular-nums" /><button type="submit" class="km-btn-primary flex-1">' + svgIcon('plus', 'h-4 w-4') + '<span>เพิ่ม</span></button></div>' +
         '</div>' +
       '</form>';
 
-      host.innerHTML = '<div class="space-y-6">' +
-        '<div class="flex flex-col justify-between gap-3 border-b border-zinc-200 pb-4 sm:flex-row sm:items-end">' +
-          '<div><div class="text-xs font-semibold text-[#742B90]">PROFILE · ภาระงานครู</div><h1 class="mt-1 text-2xl font-bold text-black">สรุปภาระงานตามมาตรฐานตำแหน่ง (ก.ค.ศ.)</h1></div>' +
-          '<div class="flex items-center gap-2 rounded-lg border border-zinc-200 bg-[#F7F1FA] px-4 py-2 text-sm font-bold text-[#742B90] tabular-nums">' + svgIcon('clock', 'h-4 w-4') + '<span>รวม ' + totalH + ' ชั่วโมง / สัปดาห์</span></div>' +
-        '</div>' +
-        '<div class="overflow-x-auto rounded-xl border border-zinc-200 bg-white"><table class="w-full text-left text-sm">' +
+      host.innerHTML = '<div class="km-page">' +
+        '<section class="km-hero">' +
+          '<div class="km-hero-head flex flex-col justify-between gap-3 sm:flex-row sm:items-center">' +
+            '<div><div class="km-hero-eyebrow">PROFILE · ภาระงานครู</div><h1 class="km-hero-title">สรุปภาระงานตามมาตรฐานตำแหน่ง (ก.ค.ศ.)</h1></div>' +
+            '<div class="km-btn-hero-gold shrink-0 cursor-default tabular-nums">' + svgIcon('clock', 'h-4 w-4') + '<span>รวม ' + totalH + ' ชั่วโมง / สัปดาห์</span></div>' +
+          '</div>' +
+        '</section>' +
+        '<div class="km-table-wrap"><table class="km-table">' +
           '<caption class="sr-only">สรุปภาระงานตามมาตรฐานตำแหน่ง (ก.ค.ศ.)</caption>' +
-          '<thead><tr class="border-b border-zinc-200 bg-zinc-50 text-xs font-semibold text-zinc-700"><th scope="col" class="px-5 py-3">หมวดภาระงาน</th><th scope="col" class="px-4 py-3">รายการปฏิบัติงาน</th><th scope="col" class="px-4 py-3">รายละเอียด</th><th scope="col" class="px-4 py-3 text-right">ชม./สัปดาห์</th>' + (isEmbedMode ? '' : '<th scope="col" class="px-4 py-3 text-right">จัดการ</th>') + '</tr></thead>' +
-          '<tbody class="divide-y divide-zinc-100">' + rowsHtml + '</tbody>' +
+          '<thead><tr><th scope="col">หมวดภาระงาน</th><th scope="col">รายการปฏิบัติงาน</th><th scope="col">รายละเอียด</th><th scope="col" class="text-right">ชม./สัปดาห์</th>' + (isEmbedMode ? '' : '<th scope="col" class="text-right">จัดการ</th>') + '</tr></thead>' +
+          '<tbody>' + rowsHtml + '</tbody>' +
         '</table></div>' + addHtml +
       '</div>';
 
@@ -1703,52 +1712,54 @@ export function buildPureHtmlViewsRuntimeJs() {
       if (mode === 'personal') {
         var rightHtml = (editingProfilePersonal && !isEmbedMode)
           ? '<form id="prof-edit-form" class="space-y-4"><div class="grid gap-4 sm:grid-cols-2">' +
-              '<div><label for="prof-fullName" class="block text-xs font-medium text-zinc-700">ชื่อ-นามสกุล</label><input id="prof-fullName" type="text" value="' + esc(p.fullName) + '" class="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black" required /></div>' +
-              '<div><label for="prof-position" class="block text-xs font-medium text-zinc-700">ตำแหน่ง</label><input id="prof-position" type="text" value="' + esc(p.position) + '" class="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black" /></div>' +
-              '<div><label for="prof-academicStanding" class="block text-xs font-medium text-zinc-700">วิทยฐานะ</label><input id="prof-academicStanding" type="text" value="' + esc(p.academicStanding) + '" class="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black" /></div>' +
-              '<div><label for="prof-subjectGroup" class="block text-xs font-medium text-zinc-700">กลุ่มสาระการเรียนรู้</label><input id="prof-subjectGroup" type="text" value="' + esc(p.subjectGroup) + '" class="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black" /></div>' +
-              '<div><label for="prof-schoolName" class="block text-xs font-medium text-zinc-700">สถานศึกษา</label><input id="prof-schoolName" type="text" value="' + esc(p.schoolName) + '" class="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black" /></div>' +
-              '<div><label for="prof-affiliation" class="block text-xs font-medium text-zinc-700">สังกัด</label><input id="prof-affiliation" type="text" value="' + esc(p.affiliation) + '" class="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black" /></div>' +
-              '<div><label for="prof-email" class="block text-xs font-medium text-zinc-700">อีเมลติดต่อ</label><input id="prof-email" type="email" value="' + esc(p.email) + '" class="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black" /></div>' +
-              '<div><label for="prof-phone" class="block text-xs font-medium text-zinc-700">เบอร์โทรศัพท์</label><input id="prof-phone" type="text" value="' + esc(p.phone) + '" class="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black" /></div>' +
+              '<div><label for="prof-fullName" class="km-label">ชื่อ-นามสกุล</label><input id="prof-fullName" type="text" value="' + esc(p.fullName) + '" class="km-input" required /></div>' +
+              '<div><label for="prof-position" class="km-label">ตำแหน่ง</label><input id="prof-position" type="text" value="' + esc(p.position) + '" class="km-input" /></div>' +
+              '<div><label for="prof-academicStanding" class="km-label">วิทยฐานะ</label><input id="prof-academicStanding" type="text" value="' + esc(p.academicStanding) + '" class="km-input" /></div>' +
+              '<div><label for="prof-subjectGroup" class="km-label">กลุ่มสาระการเรียนรู้</label><input id="prof-subjectGroup" type="text" value="' + esc(p.subjectGroup) + '" class="km-input" /></div>' +
+              '<div><label for="prof-schoolName" class="km-label">สถานศึกษา</label><input id="prof-schoolName" type="text" value="' + esc(p.schoolName) + '" class="km-input" /></div>' +
+              '<div><label for="prof-affiliation" class="km-label">สังกัด</label><input id="prof-affiliation" type="text" value="' + esc(p.affiliation) + '" class="km-input" /></div>' +
+              '<div><label for="prof-email" class="km-label">อีเมลติดต่อ</label><input id="prof-email" type="email" value="' + esc(p.email) + '" class="km-input" /></div>' +
+              '<div><label for="prof-phone" class="km-label">เบอร์โทรศัพท์</label><input id="prof-phone" type="text" value="' + esc(p.phone) + '" class="km-input" /></div>' +
             '</div>' +
-            '<div><label for="prof-education" class="block text-xs font-medium text-zinc-700">วุฒิการศึกษา (บรรทัดละ 1 รายการ)</label><textarea id="prof-education" rows="3" class="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black">' + esc((p.education || []).join('\\n')) + '</textarea></div>' +
-            '<div><label for="prof-motto" class="block text-xs font-medium text-zinc-700">คติประจำใจในการสอน</label><textarea id="prof-motto" rows="2" class="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black">' + esc(p.motto) + '</textarea></div>' +
-            '<div class="flex justify-end gap-2"><button type="button" id="prof-cancel-edit" class="rounded-lg border border-zinc-300 px-4 py-2 text-xs font-medium text-black">ยกเลิก</button><button type="submit" class="rounded-lg bg-[#742B90] px-5 py-2 text-xs font-semibold text-white">บันทึกข้อมูล</button></div></form>'
+            '<div><label for="prof-education" class="km-label">วุฒิการศึกษา (บรรทัดละ 1 รายการ)</label><textarea id="prof-education" rows="3" class="km-input">' + esc((p.education || []).join('\\n')) + '</textarea></div>' +
+            '<div><label for="prof-motto" class="km-label">คติประจำใจในการสอน</label><textarea id="prof-motto" rows="2" class="km-input">' + esc(p.motto) + '</textarea></div>' +
+            '<div class="flex justify-end gap-2"><button type="button" id="prof-cancel-edit" class="km-btn-secondary">ยกเลิก</button><button type="submit" class="km-btn-primary">บันทึกข้อมูล</button></div></form>'
           : '<div class="space-y-6">' +
-              '<div><h2 class="text-sm font-bold text-[#742B90]">ข้อมูลตำแหน่งและสังกัด</h2><dl class="mt-3 grid gap-3 text-sm sm:grid-cols-2">' +
-                '<div class="rounded-lg border border-zinc-100 bg-zinc-50 p-3"><dt class="text-xs text-zinc-500">สถานศึกษา</dt><dd class="mt-0.5 font-semibold text-black">' + esc(p.schoolName) + '</dd></div>' +
-                '<div class="rounded-lg border border-zinc-100 bg-zinc-50 p-3"><dt class="text-xs text-zinc-500">สังกัด</dt><dd class="mt-0.5 font-semibold text-black">' + esc(p.affiliation) + '</dd></div>' +
-                '<div class="rounded-lg border border-zinc-100 bg-zinc-50 p-3"><dt class="text-xs text-zinc-500">ตำแหน่ง</dt><dd class="mt-0.5 font-semibold text-black">' + esc(p.academicStanding ? (p.position + ' · ' + p.academicStanding) : p.position) + '</dd></div>' +
-                '<div class="rounded-lg border border-zinc-100 bg-zinc-50 p-3"><dt class="text-xs text-zinc-500">กลุ่มสาระการเรียนรู้</dt><dd class="mt-0.5 font-semibold text-black">' + esc(p.subjectGroup) + '</dd></div>' +
+              '<div><h2 class="km-h2">ข้อมูลตำแหน่งและสังกัด</h2><dl class="mt-3 grid gap-3 text-sm sm:grid-cols-2">' +
+                '<div class="km-subcard p-3"><dt class="km-meta-label">สถานศึกษา</dt><dd class="km-meta-value">' + esc(p.schoolName) + '</dd></div>' +
+                '<div class="km-subcard p-3"><dt class="km-meta-label">สังกัด</dt><dd class="km-meta-value">' + esc(p.affiliation) + '</dd></div>' +
+                '<div class="km-subcard p-3"><dt class="km-meta-label">ตำแหน่ง</dt><dd class="km-meta-value">' + esc(p.academicStanding ? (p.position + ' · ' + p.academicStanding) : p.position) + '</dd></div>' +
+                '<div class="km-subcard p-3"><dt class="km-meta-label">กลุ่มสาระการเรียนรู้</dt><dd class="km-meta-value">' + esc(p.subjectGroup) + '</dd></div>' +
               '</dl></div>' +
-              '<div><h2 class="text-sm font-bold text-[#742B90]">ประวัติการศึกษา</h2>' +
+              '<div><h2 class="km-h2">ประวัติการศึกษา</h2>' +
                 ((p.education && p.education.length > 0)
-                  ? '<ul class="mt-2.5 list-disc space-y-1.5 pl-5 text-sm text-zinc-800">' + p.education.map(function (ed) { return '<li>' + esc(ed) + '</li>'; }).join('') + '</ul>'
-                  : '<p class="mt-2 text-sm text-zinc-500">ยังไม่ระบุข้อมูลวุฒิการศึกษา (สามารถเพิ่มได้ในโหมดแก้ไข)</p>') +
+                  ? '<ul class="km-prose mt-2.5 list-disc space-y-1.5 pl-5">' + p.education.map(function (ed) { return '<li>' + esc(ed) + '</li>'; }).join('') + '</ul>'
+                  : '<p class="km-prose mt-2 text-zinc-500">ยังไม่ระบุข้อมูลวุฒิการศึกษา (สามารถเพิ่มได้ในโหมดแก้ไข)</p>') +
               '</div>' +
-              '<div class="rounded-lg border border-zinc-200 bg-[#F7F1FA] p-4"><h2 class="text-xs font-semibold text-[#742B90]">อุดมการณ์และคติประจำใจในการจัดการเรียนรู้</h2><p class="mt-1 text-sm font-medium text-black">“' + esc(p.motto) + '”</p></div>' +
+              '<div class="km-subcard bg-[#F7F1FA]"><h2 class="km-h3 text-xs text-[#742B90]">อุดมการณ์และคติประจำใจในการจัดการเรียนรู้</h2><p class="km-prose mt-1 font-medium text-black">“' + esc(p.motto) + '”</p></div>' +
             '</div>';
 
         var av = safeUrl(p.avatarUrl);
-        host.innerHTML = '<div class="space-y-6">' +
-          '<div class="flex flex-col justify-between gap-4 border-b border-zinc-200 pb-4 sm:flex-row sm:items-end">' +
-            '<div><div class="text-xs font-semibold text-[#742B90]">PROFILE · ประวัติส่วนตัว</div><h1 class="mt-1 text-2xl font-bold text-black">' + esc(p.fullName) + '</h1><p class="mt-0.5 text-sm text-zinc-600">' + esc(p.academicStanding || p.position) + ' · ' + esc(p.schoolName) + '</p></div>' +
-            (isEmbedMode ? '' : ('<button type="button" id="prof-toggle-edit" class="inline-flex items-center gap-2 rounded-lg border border-[#742B90] px-4 py-2 text-xs font-semibold text-[#742B90] hover:bg-[#F7F1FA] whitespace-nowrap shrink-0">' + svgIcon('edit-3', 'h-4 w-4') + '<span>' + (editingProfilePersonal ? 'ยกเลิกการแก้ไข' : 'แก้ไขประวัติส่วนตัว') + '</span></button>')) +
-          '</div>' +
+        host.innerHTML = '<div class="km-page">' +
+          '<section class="km-hero">' +
+            '<div class="km-hero-head flex flex-col justify-between gap-4 sm:flex-row sm:items-center">' +
+              '<div><div class="km-hero-eyebrow">PROFILE · ประวัติส่วนตัว</div><h1 class="km-hero-title">' + esc(p.fullName) + '</h1><p class="km-hero-sub">' + esc(p.academicStanding || p.position) + ' · ' + esc(p.schoolName) + '</p></div>' +
+              (isEmbedMode ? '' : ('<button type="button" id="prof-toggle-edit" class="km-btn-hero-ghost shrink-0">' + svgIcon('edit-3', 'h-4 w-4') + '<span>' + (editingProfilePersonal ? 'ยกเลิกการแก้ไข' : 'แก้ไขประวัติส่วนตัว') + '</span></button>')) +
+            '</div>' +
+          '</section>' +
           '<div class="grid gap-6 lg:grid-cols-3">' +
-            '<div class="rounded-xl border border-zinc-200 bg-white p-6 text-center">' +
+            '<div class="km-card"><div class="km-card-body text-center">' +
               (av ? '<img src="' + esc(av) + '" alt="' + esc(p.fullName) + '" referrerpolicy="no-referrer" class="mx-auto h-44 w-44 rounded-xl border border-zinc-200 object-cover object-top" />' : '<div class="mx-auto flex h-44 w-44 items-center justify-center rounded-xl border border-zinc-200 bg-[#F7F1FA] text-[#742B90]">' + svgIcon('user', 'h-16 w-16') + '</div>') +
-              (isEmbedMode ? '' : ('<label for="prof-avatar-upload" class="mt-3 inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-zinc-300 px-3 py-1.5 text-xs font-medium text-black hover:bg-zinc-50">' + svgIcon('camera', 'h-3.5 w-3.5 text-[#742B90]') + '<span>เปลี่ยนรูปประจำตัว</span><input id="prof-avatar-upload" type="file" accept="image/*" class="sr-only" /></label>')) +
-              '<h2 class="mt-4 text-lg font-bold text-black">' + esc(p.fullName) + '</h2>' +
+              (isEmbedMode ? '' : ('<label for="prof-avatar-upload" class="km-btn-secondary mt-3">' + svgIcon('camera', 'h-3.5 w-3.5 text-[#742B90]') + '<span>เปลี่ยนรูปประจำตัว</span><input id="prof-avatar-upload" type="file" accept="image/*" class="sr-only" /></label>')) +
+              '<h2 class="km-h2 mt-4">' + esc(p.fullName) + '</h2>' +
               '<p class="text-sm font-medium text-[#742B90]">' + esc(p.academicStanding || p.position) + '</p>' +
               '<p class="mt-1 text-xs text-zinc-600">' + esc(p.subjectGroup) + '</p>' +
               '<div class="mt-5 space-y-2 border-t border-zinc-100 pt-4 text-left text-xs text-zinc-700">' +
                 (p.email ? '<div class="flex items-center gap-2">' + svgIcon('mail', 'h-3.5 w-3.5 text-[#742B90]') + ' <span>' + esc(p.email) + '</span></div>' : '') +
                 (p.phone ? '<div class="flex items-center gap-2">' + svgIcon('phone', 'h-3.5 w-3.5 text-[#742B90]') + ' <span class="tabular-nums">' + esc(p.phone) + '</span></div>' : '') +
               '</div>' +
-            '</div>' +
-            '<div class="rounded-xl border border-zinc-200 bg-white p-6 lg:col-span-2">' + rightHtml + '</div>' +
+            '</div></div>' +
+            '<div class="km-card lg:col-span-2"><div class="km-card-body">' + rightHtml + '</div></div>' +
           '</div>' +
         '</div>';
 
@@ -1803,27 +1814,29 @@ export function buildPureHtmlViewsRuntimeJs() {
         var editingCareer = editingCareerId ? ch.find(function (c) { return c.id === editingCareerId; }) : null;
         var careerFormHtml = isEmbedMode
           ? ''
-          : '<form id="career-form" class="rounded-xl border border-zinc-200 bg-white p-5 space-y-4">' +
-              '<div class="flex items-center justify-between"><h2 class="text-sm font-bold text-black">' + (editingCareer ? 'แก้ไขประวัติการทำงาน' : 'เพิ่มประวัติการทำงาน / รับราชการ') + '</h2>' + (editingCareer ? '<button type="button" id="career-cancel-edit" class="rounded-lg border border-zinc-300 px-3 py-1 text-xs font-medium text-black">ยกเลิกแก้ไข</button>' : '') + '</div>' +
-              '<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">' +
-                '<input id="car-period" type="text" aria-label="ช่วงปี" value="' + esc(editingCareer ? editingCareer.period : '') + '" placeholder="ช่วงปี (เช่น 2566 – ปัจจุบัน)" class="rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black" required />' +
-                '<input id="car-pos" type="text" aria-label="ตำแหน่ง" value="' + esc(editingCareer ? editingCareer.position : '') + '" placeholder="ตำแหน่ง" class="rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black" required />' +
-                '<input id="car-dept" type="text" aria-label="กลุ่มสาระ หรือฝ่ายงาน" value="' + esc(editingCareer ? editingCareer.department : '') + '" placeholder="กลุ่มสาระฯ / ฝ่ายงาน" class="rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black" />' +
-                '<input id="car-school" type="text" aria-label="สถานศึกษา" value="' + esc(editingCareer ? editingCareer.school : p.schoolName) + '" placeholder="สถานศึกษา" class="rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black" />' +
+          : '<form id="career-form" class="km-card">' +
+              '<div class="km-card-head-soft"><h2 class="km-h2">' + (editingCareer ? 'แก้ไขประวัติการทำงาน' : 'เพิ่มประวัติการทำงาน / รับราชการ') + '</h2>' + (editingCareer ? '<button type="button" id="career-cancel-edit" class="km-btn-secondary">ยกเลิกแก้ไข</button>' : '') + '</div>' +
+              '<div class="km-card-body space-y-4">' +
+                '<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">' +
+                  '<input id="car-period" type="text" aria-label="ช่วงปี" value="' + esc(editingCareer ? editingCareer.period : '') + '" placeholder="ช่วงปี (เช่น 2566 – ปัจจุบัน)" class="km-input mt-0" required />' +
+                  '<input id="car-pos" type="text" aria-label="ตำแหน่ง" value="' + esc(editingCareer ? editingCareer.position : '') + '" placeholder="ตำแหน่ง" class="km-input mt-0" required />' +
+                  '<input id="car-dept" type="text" aria-label="กลุ่มสาระ หรือฝ่ายงาน" value="' + esc(editingCareer ? editingCareer.department : '') + '" placeholder="กลุ่มสาระฯ / ฝ่ายงาน" class="km-input mt-0" />' +
+                  '<input id="car-school" type="text" aria-label="สถานศึกษา" value="' + esc(editingCareer ? editingCareer.school : p.schoolName) + '" placeholder="สถานศึกษา" class="km-input mt-0" />' +
+                '</div>' +
+                '<button type="submit" class="km-btn-primary">' + svgIcon(editingCareer ? 'save' : 'plus', 'h-4 w-4') + '<span>' + (editingCareer ? 'บันทึกการแก้ไข' : 'เพิ่มรายการ') + '</span></button>' +
               '</div>' +
-              '<button type="submit" class="inline-flex items-center gap-1.5 rounded-lg bg-[#742B90] px-4 py-2 text-xs font-semibold text-white hover:bg-[#581E6E]">' + svgIcon(editingCareer ? 'save' : 'plus', 'h-4 w-4') + '<span>' + (editingCareer ? 'บันทึกการแก้ไข' : 'เพิ่มรายการ') + '</span></button>' +
             '</form>';
 
-        host.innerHTML = '<div class="space-y-6">' +
-          '<div class="border-b border-zinc-200 pb-4"><div class="text-xs font-semibold text-[#742B90]">PROFILE · ประวัติการทำงาน</div><h1 class="mt-1 text-2xl font-bold text-black">ประวัติการปฏิบัติงานและรับราชการ · ' + esc(p.fullName) + '</h1></div>' +
+        host.innerHTML = '<div class="km-page">' +
+          '<section class="km-hero"><div class="km-hero-head"><div class="km-hero-eyebrow">PROFILE · ประวัติการทำงาน</div><h1 class="km-hero-title">ประวัติการปฏิบัติงานและรับราชการ · ' + esc(p.fullName) + '</h1></div></section>' +
           '<div class="space-y-4">' +
             (ch.length === 0
-              ? '<div class="rounded-xl border border-dashed border-zinc-300 bg-zinc-50 p-8 text-center text-sm text-zinc-500">ยังไม่มีข้อมูลประวัติการทำงาน สามารถเพิ่มรายการได้จากแบบฟอร์มด้านล่าง</div>'
+              ? '<div class="km-subcard border-dashed p-8 text-center text-sm text-zinc-500">ยังไม่มีข้อมูลประวัติการทำงาน สามารถเพิ่มรายการได้จากแบบฟอร์มด้านล่าง</div>'
               : ch.map(function (item) {
-                  return '<article class="flex items-start justify-between gap-4 rounded-xl border border-zinc-200 bg-white p-5">' +
-                    '<div class="flex items-start gap-4"><div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F7F1FA] text-[#742B90]">' + svgIcon('briefcase', 'h-5 w-5') + '</div><div><div class="text-xs font-semibold text-[#742B90] tabular-nums">' + esc(item.period) + '</div><h2 class="mt-0.5 text-base font-bold text-black">' + esc(item.position) + '</h2><p class="mt-1 text-sm text-zinc-600">' + esc(item.department) + ' · ' + esc(item.school) + '</p></div></div>' +
+                  return '<article class="km-card"><div class="km-card-body flex items-start justify-between gap-4">' +
+                    '<div class="flex items-start gap-4"><div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F7F1FA] text-[#742B90]">' + svgIcon('briefcase', 'h-5 w-5') + '</div><div><div class="km-meta-label text-[#742B90] tabular-nums">' + esc(item.period) + '</div><h2 class="km-h2 mt-0.5">' + esc(item.position) + '</h2><p class="km-prose mt-1 text-zinc-600">' + esc(item.department) + ' · ' + esc(item.school) + '</p></div></div>' +
                     (isEmbedMode ? '' : ('<div class="flex items-center gap-1"><button type="button" data-career-edit="' + esc(item.id) + '" aria-label="แก้ไขประวัติการทำงาน ' + esc(item.position) + '" class="rounded-lg p-2 text-zinc-500 hover:bg-[#F7F1FA] hover:text-[#742B90]">' + svgIcon('pencil', 'h-4 w-4') + '</button><button type="button" data-career-del="' + esc(item.id) + '" aria-label="ลบประวัติการทำงาน ' + esc(item.position) + '" class="rounded-lg p-2 text-zinc-400 hover:bg-red-50 hover:text-red-600">' + svgIcon('trash-2', 'h-4 w-4') + '</button></div>')) +
-                  '</article>';
+                  '</div></article>';
                 }).join('')) +
           '</div>' + careerFormHtml +
         '</div>';
@@ -1878,29 +1891,31 @@ export function buildPureHtmlViewsRuntimeJs() {
       var editingSubject = editingSubjectId ? subs.find(function (s) { return s.id === editingSubjectId; }) : null;
       var subFormHtml = isEmbedMode
         ? ''
-        : '<form id="sub-form" class="rounded-xl border border-zinc-200 bg-white p-5 space-y-4">' +
-            '<div class="flex items-center justify-between"><h2 class="text-sm font-bold text-black">' + (editingSubject ? 'แก้ไขรายวิชาที่สอน' : 'เพิ่มรายวิชาที่รับผิดชอบ') + '</h2>' + (editingSubject ? '<button type="button" id="sub-cancel-edit" class="rounded-lg border border-zinc-300 px-3 py-1 text-xs font-medium text-black">ยกเลิกแก้ไข</button>' : '') + '</div>' +
-            '<div class="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">' +
-              '<input id="sub-code" type="text" aria-label="รหัสวิชา" value="' + esc(editingSubject ? editingSubject.code : '') + '" placeholder="รหัสวิชา" class="rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black" required />' +
-              '<input id="sub-name" type="text" aria-label="ชื่อรายวิชา" value="' + esc(editingSubject ? editingSubject.name : '') + '" placeholder="ชื่อรายวิชา" class="rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black sm:col-span-2" required />' +
-              '<input id="sub-grade" type="text" aria-label="ระดับชั้น" value="' + esc(editingSubject ? editingSubject.gradeLevel : '') + '" placeholder="ระดับชั้น" class="rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black" />' +
-              '<input id="sub-credits" type="number" aria-label="หน่วยกิต" step="0.5" min="0.5" value="' + esc(editingSubject ? editingSubject.credits : 1.0) + '" placeholder="หน่วยกิต" class="rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black tabular-nums" />' +
-              '<input id="sub-hours" type="number" aria-label="จำนวนชั่วโมงต่อสัปดาห์" min="1" value="' + esc(editingSubject ? editingSubject.hoursPerWeek : 2) + '" placeholder="ชม./สัปดาห์" class="rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black tabular-nums" />' +
-            '</div>' +
-            '<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">' +
-              '<input id="sub-sem" type="text" aria-label="ภาคเรียน" value="' + esc(editingSubject ? editingSubject.semester : 'ภาคเรียนที่ 2/2569') + '" placeholder="ภาคเรียน" class="w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black sm:w-64" />' +
-              '<button type="submit" class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#742B90] px-4 py-2 text-xs font-semibold text-white hover:bg-[#581E6E]">' + svgIcon(editingSubject ? 'save' : 'plus', 'h-4 w-4') + '<span>' + (editingSubject ? 'บันทึกรายวิชา' : 'เพิ่มรายวิชา') + '</span></button>' +
+        : '<form id="sub-form" class="km-card">' +
+            '<div class="km-card-head-soft"><h2 class="km-h2">' + (editingSubject ? 'แก้ไขรายวิชาที่สอน' : 'เพิ่มรายวิชาที่รับผิดชอบ') + '</h2>' + (editingSubject ? '<button type="button" id="sub-cancel-edit" class="km-btn-secondary">ยกเลิกแก้ไข</button>' : '') + '</div>' +
+            '<div class="km-card-body space-y-4">' +
+              '<div class="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">' +
+                '<input id="sub-code" type="text" aria-label="รหัสวิชา" value="' + esc(editingSubject ? editingSubject.code : '') + '" placeholder="รหัสวิชา" class="km-input mt-0" required />' +
+                '<input id="sub-name" type="text" aria-label="ชื่อรายวิชา" value="' + esc(editingSubject ? editingSubject.name : '') + '" placeholder="ชื่อรายวิชา" class="km-input mt-0 sm:col-span-2" required />' +
+                '<input id="sub-grade" type="text" aria-label="ระดับชั้น" value="' + esc(editingSubject ? editingSubject.gradeLevel : '') + '" placeholder="ระดับชั้น" class="km-input mt-0" />' +
+                '<input id="sub-credits" type="number" aria-label="หน่วยกิต" step="0.5" min="0.5" value="' + esc(editingSubject ? editingSubject.credits : 1.0) + '" placeholder="หน่วยกิต" class="km-input mt-0 tabular-nums" />' +
+                '<input id="sub-hours" type="number" aria-label="จำนวนชั่วโมงต่อสัปดาห์" min="1" value="' + esc(editingSubject ? editingSubject.hoursPerWeek : 2) + '" placeholder="ชม./สัปดาห์" class="km-input mt-0 tabular-nums" />' +
+              '</div>' +
+              '<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">' +
+                '<input id="sub-sem" type="text" aria-label="ภาคเรียน" value="' + esc(editingSubject ? editingSubject.semester : 'ภาคเรียนที่ 2/2569') + '" placeholder="ภาคเรียน" class="km-input mt-0 w-full sm:w-64" />' +
+                '<button type="submit" class="km-btn-primary">' + svgIcon(editingSubject ? 'save' : 'plus', 'h-4 w-4') + '<span>' + (editingSubject ? 'บันทึกรายวิชา' : 'เพิ่มรายวิชา') + '</span></button>' +
+              '</div>' +
             '</div>' +
           '</form>';
 
-      host.innerHTML = '<div class="space-y-6">' +
-        '<div class="border-b border-zinc-200 pb-4"><div class="text-xs font-semibold text-[#742B90]">PROFILE · รายวิชาที่สอน</div><h1 class="mt-1 text-2xl font-bold text-black">รายวิชาที่รับผิดชอบการสอน · ' + esc(p.fullName) + '</h1></div>' +
-        '<div class="overflow-x-auto rounded-xl border border-zinc-200 bg-white"><table class="w-full text-left text-sm">' +
+      host.innerHTML = '<div class="km-page">' +
+        '<section class="km-hero"><div class="km-hero-head"><div class="km-hero-eyebrow">PROFILE · รายวิชาที่สอน</div><h1 class="km-hero-title">รายวิชาที่รับผิดชอบการสอน · ' + esc(p.fullName) + '</h1></div></section>' +
+        '<div class="km-table-wrap"><table class="km-table">' +
           '<caption class="sr-only">รายวิชาที่รับผิดชอบการสอน</caption>' +
-          '<thead><tr class="border-b border-zinc-200 bg-[#742B90] text-xs font-semibold text-white"><th scope="col" class="px-5 py-3">รหัสวิชา</th><th scope="col" class="px-4 py-3">ชื่อรายวิชา</th><th scope="col" class="px-4 py-3">ระดับชั้น</th><th scope="col" class="px-4 py-3 text-right">หน่วยกิต</th><th scope="col" class="px-4 py-3 text-right">ชม./สัปดาห์</th><th scope="col" class="px-4 py-3">ภาคเรียน</th>' + (isEmbedMode ? '' : '<th scope="col" class="px-4 py-3 text-right">จัดการ</th>') + '</tr></thead>' +
-          '<tbody class="divide-y divide-zinc-100">' + subs.map(function (sub) {
-            return '<tr class="hover:bg-zinc-50"><td class="px-5 py-3.5 font-mono font-bold text-[#742B90]">' + esc(sub.code) + '</td><td class="px-4 py-3.5 font-semibold text-black"><span class="inline-flex items-center gap-2">' + svgIcon('book-open', 'h-4 w-4 text-zinc-400') + '<span>' + esc(sub.name) + '</span></span></td><td class="px-4 py-3.5 text-zinc-700">' + esc(sub.gradeLevel) + '</td><td class="px-4 py-3.5 text-right font-mono tabular-nums text-black">' + Number(sub.credits).toFixed(1) + '</td><td class="px-4 py-3.5 text-right font-mono tabular-nums text-black">' + esc(sub.hoursPerWeek) + '</td><td class="px-4 py-3.5 text-xs text-zinc-600">' + esc(sub.semester) + '</td>' +
-              (isEmbedMode ? '' : ('<td class="px-4 py-3.5 text-right whitespace-nowrap"><button type="button" data-sub-edit="' + esc(sub.id) + '" aria-label="แก้ไขรายวิชา ' + esc(sub.code) + '" class="rounded-lg p-1.5 text-zinc-500 hover:bg-[#F7F1FA] hover:text-[#742B90]">' + svgIcon('pencil', 'h-4 w-4') + '</button><button type="button" data-sub-del="' + esc(sub.id) + '" aria-label="ลบรายวิชา ' + esc(sub.code) + '" class="rounded-lg p-1.5 text-zinc-400 hover:bg-red-50 hover:text-red-600">' + svgIcon('trash-2', 'h-4 w-4') + '</button></td>')) +
+          '<thead><tr><th scope="col">รหัสวิชา</th><th scope="col">ชื่อรายวิชา</th><th scope="col">ระดับชั้น</th><th scope="col" class="text-right">หน่วยกิต</th><th scope="col" class="text-right">ชม./สัปดาห์</th><th scope="col">ภาคเรียน</th>' + (isEmbedMode ? '' : '<th scope="col" class="text-right">จัดการ</th>') + '</tr></thead>' +
+          '<tbody>' + subs.map(function (sub) {
+            return '<tr><td class="font-mono font-bold text-[#742B90]">' + esc(sub.code) + '</td><td class="font-semibold text-black"><span class="inline-flex items-center gap-2">' + svgIcon('book-open', 'h-4 w-4 text-zinc-400') + '<span>' + esc(sub.name) + '</span></span></td><td class="text-zinc-700">' + esc(sub.gradeLevel) + '</td><td class="text-right font-mono tabular-nums text-black">' + Number(sub.credits).toFixed(1) + '</td><td class="text-right font-mono tabular-nums text-black">' + esc(sub.hoursPerWeek) + '</td><td class="text-xs text-zinc-600">' + esc(sub.semester) + '</td>' +
+              (isEmbedMode ? '' : ('<td class="text-right whitespace-nowrap"><button type="button" data-sub-edit="' + esc(sub.id) + '" aria-label="แก้ไขรายวิชา ' + esc(sub.code) + '" class="rounded-lg p-1.5 text-zinc-500 hover:bg-[#F7F1FA] hover:text-[#742B90]">' + svgIcon('pencil', 'h-4 w-4') + '</button><button type="button" data-sub-del="' + esc(sub.id) + '" aria-label="ลบรายวิชา ' + esc(sub.code) + '" class="rounded-lg p-1.5 text-zinc-400 hover:bg-red-50 hover:text-red-600">' + svgIcon('trash-2', 'h-4 w-4') + '</button></td>')) +
             '</tr>';
           }).join('') + '</tbody>' +
         '</table></div>' + subFormHtml +

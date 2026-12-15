@@ -73,15 +73,15 @@ export function buildPureHtmlTopicRuntimeJs() {
     function renderPdfEmbedBox(pdfUrl, title) {
       var href = safeUrl(pdfUrl);
       if (!href) return '';
-      return '<div class="mt-4 overflow-hidden rounded-xl border border-[#D5B9E1] bg-white">' +
-        '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E7D8EF] bg-[#FAF6FB] px-4 py-2.5 text-xs">' +
-          '<span class="font-bold text-[#431853]">เอกสารต้นฉบับ: ' + esc(title) + '</span>' +
+      return '<div class="km-card mt-4">' +
+        '<div class="km-card-head-soft text-xs">' +
+          '<span class="km-h3">เอกสารต้นฉบับ: ' + esc(title) + '</span>' +
           '<div class="flex items-center gap-3">' +
-            '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-[#742B90] hover:underline">' +
+            '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" class="km-btn-primary">' +
               '<span>เปิดเต็มหน้าจอ</span>' +
               svgIcon('external-link', 'h-3.5 w-3.5') +
             '</a>' +
-            '<a href="' + esc(href) + '" download class="inline-flex items-center gap-1 font-semibold text-zinc-700 hover:text-[#742B90] hover:underline">' +
+            '<a href="' + esc(href) + '" download class="km-btn-secondary">' +
               svgIcon('download', 'h-3.5 w-3.5') +
               '<span>ดาวน์โหลด PDF</span>' +
             '</a>' +
@@ -97,102 +97,106 @@ export function buildPureHtmlTopicRuntimeJs() {
       var totalHours = (s.scheduleRows || []).reduce(function (sum, r) { return sum + (Number(r.hours) || 0); }, 0);
       var totalWeight = (s.scheduleRows || []).reduce(function (sum, r) { return sum + (Number(r.weightScore) || 0); }, 0);
 
-      return '<div class="space-y-6">' +
-        '<section class="rounded-xl border border-[#D5B9E1] bg-white p-4 sm:p-5">' +
-          '<div class="flex flex-col justify-between gap-3 rounded-xl border border-[#E7D8EF] bg-[#FAF6FB] px-4 py-3 sm:flex-row sm:items-center">' +
+      return '<div class="km-page">' +
+        '<section class="km-card">' +
+          '<div class="km-card-head-soft">' +
             '<div class="flex flex-wrap gap-2">' +
-              '<button type="button" data-syllabus-tab="S22107" class="rounded-lg border px-4 py-2 text-xs font-bold transition whitespace-nowrap ' +
-                (activeSyllabusTab === 'S22107' ? 'border-[#742B90] bg-[#742B90] text-white' : 'border-[#D5B9E1] bg-[#FAF6FB] text-[#431853] hover:bg-[#F4ECF7]') +
+              '<button type="button" data-syllabus-tab="S22107" class="' +
+                (activeSyllabusTab === 'S22107' ? 'km-btn-primary' : 'km-btn-secondary') +
               '">ส22107 เศรษฐศาสตร์ 2 (ม.2 · 8 ตัวชี้วัด)</button>' +
-              '<button type="button" data-syllabus-tab="S23105" class="rounded-lg border px-4 py-2 text-xs font-bold transition whitespace-nowrap ' +
-                (activeSyllabusTab === 'S23105' ? 'border-[#742B90] bg-[#742B90] text-white' : 'border-[#D5B9E1] bg-[#FAF6FB] text-[#431853] hover:bg-[#F4ECF7]') +
+              '<button type="button" data-syllabus-tab="S23105" class="' +
+                (activeSyllabusTab === 'S23105' ? 'km-btn-primary' : 'km-btn-secondary') +
               '">ส23105 ศาสนา ศีลธรรม จริยธรรม 6 (ม.3 · 10 ตัวชี้วัด)</button>' +
             '</div>' +
             '<div class="flex flex-wrap items-center gap-2">' +
-              '<button type="button" id="toggle-syllabus-pdf" class="inline-flex items-center gap-1.5 rounded-lg border border-[#742B90] bg-white px-3.5 py-2 text-xs font-semibold text-[#742B90] hover:bg-[#FAF6FB] whitespace-nowrap">' +
+              '<button type="button" id="toggle-syllabus-pdf" class="km-btn-secondary">' +
                 svgIcon('file-text', 'h-3.5 w-3.5') +
                 '<span>' + (showSyllabusPdfPreview ? 'ซ่อนเอกสาร PDF ต้นฉบับ' : 'เปิดอ่าน PDF โครงการสอน') + '</span>' +
               '</button>' +
-              '<a href="' + esc(safeUrl(s.pdfUrl)) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-[#FAF6FB] px-3 py-2 text-xs font-semibold text-[#431853] ring-1 ring-[#D5B9E1] hover:bg-[#F4ECF7] whitespace-nowrap">' +
+              '<a href="' + esc(safeUrl(s.pdfUrl)) + '" target="_blank" rel="noopener noreferrer" class="km-btn-secondary">' +
                 '<span>ไฟล์ PDF ฉบับเต็ม</span>' +
                 svgIcon('external-link', 'h-3.5 w-3.5') +
               '</a>' +
             '</div>' +
           '</div>' +
 
-          '<dl class="mt-4 grid gap-3 border-t border-[#E7D8EF] pt-4 text-xs sm:grid-cols-2 lg:grid-cols-4">' +
-            '<div class="rounded-lg border border-[#E7D8EF] bg-[#FAF6FB] p-3">' +
-              '<dt class="text-zinc-500">รหัสวิชา / รายวิชา</dt>' +
-              '<dd class="mt-1 font-bold text-[#2A0F35]">' + esc(s.subjectCode) + ' ' + esc(s.subjectName) + '</dd>' +
-            '</div>' +
-            '<div class="rounded-lg border border-[#E7D8EF] bg-[#FAF6FB] p-3">' +
-              '<dt class="text-zinc-500">หน่วยกิต / เวลาเรียน</dt>' +
-              '<dd class="mt-1 font-bold text-[#2A0F35] tabular-nums">' + Number(s.credits).toFixed(1) + ' หน่วยกิต · ' + s.hoursPerWeek + ' ชม./สัปดาห์ (' + s.totalHours + ' ชม.)</dd>' +
-            '</div>' +
-            '<div class="rounded-lg border border-[#E7D8EF] bg-[#FAF6FB] p-3">' +
-              '<dt class="text-zinc-500">ระดับชั้น / ภาคเรียน</dt>' +
-              '<dd class="mt-1 font-bold text-[#2A0F35]">' + esc(s.gradeLevel) + '</dd>' +
-            '</div>' +
-            '<div class="rounded-lg border border-[#E7D8EF] bg-[#FAF6FB] p-3">' +
-              '<dt class="text-zinc-500">ครูผู้สอนในโครงการสอน</dt>' +
-              '<dd class="mt-1 font-bold text-[#431853]">' + esc((s.teachers || []).join(', ')) + '</dd>' +
-            '</div>' +
-          '</dl>' +
-          (showSyllabusPdfPreview ? renderPdfEmbedBox(s.pdfUrl, 'โครงการสอน ' + s.subjectCode + ' ' + s.subjectName) : '') +
+          '<div class="km-card-body">' +
+            '<dl class="grid gap-3 text-xs sm:grid-cols-2 lg:grid-cols-4">' +
+              '<div class="km-subcard">' +
+                '<dt class="km-meta-label">รหัสวิชา / รายวิชา</dt>' +
+                '<dd class="km-meta-value">' + esc(s.subjectCode) + ' ' + esc(s.subjectName) + '</dd>' +
+              '</div>' +
+              '<div class="km-subcard">' +
+                '<dt class="km-meta-label">หน่วยกิต / เวลาเรียน</dt>' +
+                '<dd class="km-meta-value tabular-nums">' + Number(s.credits).toFixed(1) + ' หน่วยกิต · ' + s.hoursPerWeek + ' ชม./สัปดาห์ (' + s.totalHours + ' ชม.)</dd>' +
+              '</div>' +
+              '<div class="km-subcard">' +
+                '<dt class="km-meta-label">ระดับชั้น / ภาคเรียน</dt>' +
+                '<dd class="km-meta-value">' + esc(s.gradeLevel) + '</dd>' +
+              '</div>' +
+              '<div class="km-subcard">' +
+                '<dt class="km-meta-label">ครูผู้สอนในโครงการสอน</dt>' +
+                '<dd class="km-meta-value text-[#431853]">' + esc((s.teachers || []).join(', ')) + '</dd>' +
+              '</div>' +
+            '</dl>' +
+            (showSyllabusPdfPreview ? renderPdfEmbedBox(s.pdfUrl, 'โครงการสอน ' + s.subjectCode + ' ' + s.subjectName) : '') +
+          '</div>' +
         '</section>' +
 
-        '<div class="grid gap-6 lg:grid-cols-12">' +
-          '<section class="rounded-xl border border-[#D5B9E1] bg-white p-5 lg:col-span-5 space-y-3">' +
-            '<h2 class="border-b border-[#E7D8EF] pb-2.5 text-sm font-bold text-[#431853]">คำอธิบายรายวิชา (' + esc(s.subjectCode) + ')</h2>' +
-            '<div class="space-y-2.5 text-xs leading-relaxed text-zinc-800">' +
+        '<div class="grid gap-5 lg:grid-cols-12">' +
+          '<section class="km-card lg:col-span-5">' +
+            '<div class="km-card-head-soft"><h2 class="km-h2">คำอธิบายรายวิชา (' + esc(s.subjectCode) + ')</h2></div>' +
+            '<div class="km-card-body km-prose space-y-2.5">' +
               (s.courseDescription || []).map(function (para) { return '<p>' + esc(para) + '</p>'; }).join('') +
             '</div>' +
           '</section>' +
 
-          '<section class="rounded-xl border border-[#D5B9E1] bg-white p-5 lg:col-span-7 space-y-3">' +
-            '<div class="flex items-center justify-between border-b border-[#E7D8EF] pb-2.5">' +
-              '<h2 class="text-sm font-bold text-[#431853]">มาตรฐานการเรียนรู้และตัวชี้วัด</h2>' +
+          '<section class="km-card lg:col-span-7">' +
+            '<div class="km-card-head-soft">' +
+              '<h2 class="km-h2">มาตรฐานการเรียนรู้และตัวชี้วัด</h2>' +
               '<span class="font-mono text-xs font-bold text-[#742B90] tabular-nums">รวม ' + (s.indicators || []).length + ' ตัวชี้วัด</span>' +
             '</div>' +
-            '<ol class="divide-y divide-[#E7D8EF] text-xs">' +
-              (s.indicators || []).map(function (ind, i) {
-                return '<li class="flex gap-3 py-2.5">' +
-                  '<span class="w-6 shrink-0 font-mono font-bold text-[#742B90] tabular-nums">' + (i + 1) + '.</span>' +
-                  '<div><span class="font-mono font-bold text-[#431853]">' + esc(ind.code) + '</span>' +
-                  '<span class="ml-1.5 text-zinc-800">' + esc(ind.description) + '</span></div>' +
-                '</li>';
-              }).join('') +
-            '</ol>' +
+            '<div class="km-card-body">' +
+              '<ol class="divide-y divide-[#E7D8EF] text-sm">' +
+                (s.indicators || []).map(function (ind, i) {
+                  return '<li class="flex gap-3 py-2.5">' +
+                    '<span class="w-6 shrink-0 font-mono font-bold text-[#742B90] tabular-nums">' + (i + 1) + '.</span>' +
+                    '<div><span class="font-mono font-bold text-[#431853]">' + esc(ind.code) + '</span>' +
+                    '<span class="ml-1.5 text-[#1F2937]">' + esc(ind.description) + '</span></div>' +
+                  '</li>';
+                }).join('') +
+              '</ol>' +
+            '</div>' +
           '</section>' +
         '</div>' +
 
-        '<section class="overflow-hidden rounded-xl border border-[#D5B9E1] bg-white">' +
-          '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#D5B9E1] bg-[#FAF6FB] px-5 py-3">' +
-            '<h2 class="text-sm font-bold text-[#431853]">กำหนดการสอนและกิจกรรมตลอดภาคเรียน (' + esc(s.semester) + ')</h2>' +
+        '<section class="km-card">' +
+          '<div class="km-card-head-soft">' +
+            '<h2 class="km-h2">กำหนดการสอนและกิจกรรมตลอดภาคเรียน (' + esc(s.semester) + ')</h2>' +
             '<span class="font-mono text-xs font-bold text-[#742B90] tabular-nums">รวม ' + totalHours + ' ชั่วโมง · ' + totalWeight + ' คะแนน</span>' +
           '</div>' +
-          '<div class="overflow-x-auto">' +
-            '<table class="w-full text-left text-xs">' +
+          '<div class="km-table-wrap rounded-none border-0">' +
+            '<table class="km-table">' +
               '<caption class="sr-only">กำหนดการสอนและกิจกรรมตลอดภาคเรียน ' + esc(s.subjectCode) + ' ' + esc(s.semester) + '</caption>' +
               '<thead>' +
-                '<tr class="border-b border-[#D5B9E1] bg-[#742B90] text-white">' +
-                  '<th scope="col" class="px-4 py-3 whitespace-nowrap">สัปดาห์ / หน่วย</th>' +
-                  '<th scope="col" class="px-4 py-3">หน่วยการเรียนรู้ / รายการ</th>' +
-                  '<th scope="col" class="px-4 py-3 whitespace-nowrap">ตัวชี้วัด</th>' +
-                  '<th scope="col" class="px-4 py-3">สาระสำคัญ / ความคิดรวบยอด</th>' +
-                  '<th scope="col" class="px-4 py-3 text-right whitespace-nowrap">เวลา (ชม.)</th>' +
-                  '<th scope="col" class="px-4 py-3 text-right whitespace-nowrap">คะแนน</th>' +
+                '<tr>' +
+                  '<th scope="col" class="whitespace-nowrap">สัปดาห์ / หน่วย</th>' +
+                  '<th scope="col">หน่วยการเรียนรู้ / รายการ</th>' +
+                  '<th scope="col" class="whitespace-nowrap">ตัวชี้วัด</th>' +
+                  '<th scope="col">สาระสำคัญ / ความคิดรวบยอด</th>' +
+                  '<th scope="col" class="text-right whitespace-nowrap">เวลา (ชม.)</th>' +
+                  '<th scope="col" class="text-right whitespace-nowrap">คะแนน</th>' +
                 '</tr>' +
               '</thead>' +
-              '<tbody class="divide-y divide-[#E7D8EF]">' +
+              '<tbody>' +
                 (s.scheduleRows || []).map(function (row) {
-                  return '<tr class="' + (row.isExam ? 'bg-[#FAF6FB] font-semibold' : 'hover:bg-[#FAF6FB]/60') + '">' +
-                    '<td class="px-4 py-3 font-mono text-[#431853] whitespace-nowrap tabular-nums">' + esc(row.weeksOrOrder) + '</td>' +
-                    '<td class="px-4 py-3 font-bold text-[#2A0F35]">' + esc(row.unitTitle) + '</td>' +
-                    '<td class="px-4 py-3 font-mono text-[#742B90] whitespace-nowrap">' + esc(row.indicators) + '</td>' +
-                    '<td class="px-4 py-3 text-zinc-700 leading-relaxed">' + esc(row.coreConcept) + '</td>' +
-                    '<td class="px-4 py-3 text-right font-mono tabular-nums">' + row.hours + '</td>' +
-                    '<td class="px-4 py-3 text-right font-mono font-bold text-[#742B90] tabular-nums">' + row.weightScore + '</td>' +
+                  return '<tr class="' + (row.isExam ? '!bg-[#FAF6FB] font-semibold' : '') + '">' +
+                    '<td class="font-mono text-[#431853] whitespace-nowrap tabular-nums">' + esc(row.weeksOrOrder) + '</td>' +
+                    '<td class="font-bold text-[#2A0F35]">' + esc(row.unitTitle) + '</td>' +
+                    '<td class="font-mono text-[#742B90] whitespace-nowrap">' + esc(row.indicators) + '</td>' +
+                    '<td class="text-[#1F2937]">' + esc(row.coreConcept) + '</td>' +
+                    '<td class="text-right font-mono tabular-nums">' + row.hours + '</td>' +
+                    '<td class="text-right font-mono font-bold text-[#742B90] tabular-nums">' + row.weightScore + '</td>' +
                   '</tr>';
                 }).join('') +
               '</tbody>' +
@@ -200,39 +204,41 @@ export function buildPureHtmlTopicRuntimeJs() {
           '</div>' +
         '</section>' +
 
-        '<div class="grid gap-6 lg:grid-cols-12">' +
-          '<section class="rounded-xl border border-[#D5B9E1] bg-white p-5 lg:col-span-5 space-y-4">' +
-            '<h2 class="border-b border-[#E7D8EF] pb-2.5 text-sm font-bold text-[#431853]">โครงสร้างอัตราส่วนคะแนน</h2>' +
-            '<div class="grid grid-cols-2 gap-3 text-center">' +
-              '<div class="rounded-lg border border-[#D5B9E1] bg-[#FAF6FB] p-3"><div class="text-[11px] text-zinc-600">ระหว่างภาค : ปลายภาค</div><div class="mt-1 font-mono text-lg font-bold text-[#742B90] tabular-nums">' + esc(s.ratioMidtermToFinal) + '</div></div>' +
-              '<div class="rounded-lg border border-[#D5B9E1] bg-[#FAF6FB] p-3"><div class="text-[11px] text-zinc-600">อัตราส่วน K : P : A</div><div class="mt-1 font-mono text-lg font-bold text-[#742B90] tabular-nums">' + esc(s.ratioKpa) + '</div></div>' +
+        '<div class="grid gap-5 lg:grid-cols-12">' +
+          '<section class="km-card lg:col-span-5 flex flex-col">' +
+            '<div class="km-card-head-soft"><h2 class="km-h2">โครงสร้างอัตราส่วนคะแนน</h2></div>' +
+            '<div class="km-card-body space-y-4">' +
+              '<div class="grid grid-cols-2 gap-3 text-center">' +
+                '<div class="km-subcard"><div class="km-meta-label">ระหว่างภาค : ปลายภาค</div><div class="mt-1 font-mono text-lg font-bold text-[#742B90] tabular-nums">' + esc(s.ratioMidtermToFinal) + '</div></div>' +
+                '<div class="km-subcard"><div class="km-meta-label">อัตราส่วน K : P : A</div><div class="mt-1 font-mono text-lg font-bold text-[#742B90] tabular-nums">' + esc(s.ratioKpa) + '</div></div>' +
+              '</div>' +
+              '<div class="space-y-2 text-xs">' +
+                (s.scoreBreakdown || []).map(function (item) {
+                  return '<div class="flex items-center justify-between border-b border-[#E7D8EF]/70 py-1.5">' +
+                    '<span class="text-[#1F2937]">' + esc(item.label) + '</span>' +
+                    '<span class="font-mono font-bold text-[#431853] tabular-nums">' + item.score + ' คะแนน</span>' +
+                  '</div>';
+                }).join('') +
+                '<div class="flex items-center justify-between pt-1 font-bold text-[#742B90]"><span>รวมคะแนนทั้งสิ้น</span><span class="font-mono tabular-nums">100 คะแนน</span></div>' +
+              '</div>' +
+              '<div class="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900"><span class="font-bold">เกณฑ์ภาระงาน: </span>' + esc(s.missingWorkRule) + '</div>' +
             '</div>' +
-            '<div class="space-y-2 text-xs">' +
-              (s.scoreBreakdown || []).map(function (item) {
-                return '<div class="flex items-center justify-between border-b border-[#E7D8EF]/70 py-1.5">' +
-                  '<span class="text-zinc-800">' + esc(item.label) + '</span>' +
-                  '<span class="font-mono font-bold text-[#431853] tabular-nums">' + item.score + ' คะแนน</span>' +
-                '</div>';
-              }).join('') +
-              '<div class="flex items-center justify-between pt-1 font-bold text-[#742B90]"><span>รวมคะแนนทั้งสิ้น</span><span class="font-mono tabular-nums">100 คะแนน</span></div>' +
-            '</div>' +
-            '<div class="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900"><span class="font-bold">เกณฑ์ภาระงาน: </span>' + esc(s.missingWorkRule) + '</div>' +
           '</section>' +
 
-          '<section class="overflow-hidden rounded-xl border border-[#D5B9E1] bg-white lg:col-span-7 flex flex-col justify-between">' +
+          '<section class="km-card lg:col-span-7 flex flex-col justify-between">' +
             '<div>' +
-              '<div class="border-b border-[#D5B9E1] bg-[#FAF6FB] px-5 py-3"><h2 class="text-sm font-bold text-[#431853]">5.1 แผนการวัดและประเมินผล</h2></div>' +
-              '<div class="overflow-x-auto">' +
-                '<table class="w-full text-left text-xs">' +
+              '<div class="km-card-head-soft"><h2 class="km-h2">5.1 แผนการวัดและประเมินผล</h2></div>' +
+              '<div class="km-table-wrap rounded-none border-0">' +
+                '<table class="km-table">' +
                   '<caption class="sr-only">แผนการวัดและประเมินผลรายวิชา ' + esc(s.subjectCode) + '</caption>' +
-                  '<thead><tr class="border-b border-[#D5B9E1] bg-zinc-50 text-[#431853]"><th scope="col" class="px-4 py-2.5">การประเมิน</th><th scope="col" class="px-3 py-2.5 text-right">คะแนน</th><th scope="col" class="px-4 py-2.5">วิธีวัด / เครื่องมือ</th><th scope="col" class="px-4 py-2.5">ตัวชี้วัด / เวลา</th></tr></thead>' +
-                  '<tbody class="divide-y divide-[#E7D8EF]">' +
+                  '<thead><tr><th scope="col">การประเมิน</th><th scope="col" class="text-right">คะแนน</th><th scope="col">วิธีวัด / เครื่องมือ</th><th scope="col">ตัวชี้วัด / เวลา</th></tr></thead>' +
+                  '<tbody>' +
                     (s.assessmentRows || []).map(function (ar) {
                       return '<tr>' +
-                        '<td class="px-4 py-2.5 font-bold text-[#2A0F35] whitespace-nowrap">' + esc(ar.phase) + '</td>' +
-                        '<td class="px-3 py-2.5 text-right font-mono font-bold text-[#742B90] tabular-nums">' + ar.score + '</td>' +
-                        '<td class="px-4 py-2.5 text-zinc-700"><div class="font-semibold">' + esc(ar.method) + '</div><div class="text-[11px] text-zinc-500">' + esc(ar.tools) + '</div></td>' +
-                        '<td class="px-4 py-2.5 text-zinc-700"><div class="font-mono text-[11px]">' + esc(ar.indicators) + '</div><div class="text-[11px] text-zinc-500 tabular-nums">' + esc(ar.durationOrFrequency) + '</div></td>' +
+                        '<td class="font-bold text-[#2A0F35] whitespace-nowrap">' + esc(ar.phase) + '</td>' +
+                        '<td class="text-right font-mono font-bold text-[#742B90] tabular-nums">' + ar.score + '</td>' +
+                        '<td><div class="font-semibold text-[#1F2937]">' + esc(ar.method) + '</div><div class="text-[11px] text-zinc-500">' + esc(ar.tools) + '</div></td>' +
+                        '<td><div class="font-mono text-[11px]">' + esc(ar.indicators) + '</div><div class="text-[11px] text-zinc-500 tabular-nums">' + esc(ar.durationOrFrequency) + '</div></td>' +
                       '</tr>';
                     }).join('') +
                   '</tbody>' +
@@ -240,32 +246,32 @@ export function buildPureHtmlTopicRuntimeJs() {
               '</div>' +
             '</div>' +
             '<div class="grid gap-3 border-t border-[#E7D8EF] bg-[#FAF6FB] px-5 py-3 text-[11px] text-zinc-700 sm:grid-cols-3">' +
-              '<div><span class="text-zinc-500">หัวหน้ากลุ่มสาระฯ:</span><div class="font-bold text-[#2A0F35]">' + esc(s.departmentHead) + ' <span class="font-medium text-emerald-700">(ลงนามแล้ว)</span></div></div>' +
-              '<div><span class="text-zinc-500">รองผู้อำนวยการฝ่ายวิชาการ:</span><div class="font-bold text-[#2A0F35]">' + esc(s.deputyDirector) + ' <span class="font-normal text-amber-700">(รอลงนามพิจารณาอนุมัติ)</span></div></div>' +
-              '<div><span class="text-zinc-500">ผู้อำนวยการโรงเรียน:</span><div class="font-bold text-[#2A0F35]">' + esc(s.director) + ' <span class="font-normal text-amber-700">(รอลงนามพิจารณาอนุมัติ)</span></div></div>' +
+              '<div><span class="km-meta-label">หัวหน้ากลุ่มสาระฯ:</span><div class="font-bold text-[#2A0F35]">' + esc(s.departmentHead) + ' <span class="font-medium text-emerald-700">(ลงนามแล้ว)</span></div></div>' +
+              '<div><span class="km-meta-label">รองผู้อำนวยการฝ่ายวิชาการ:</span><div class="font-bold text-[#2A0F35]">' + esc(s.deputyDirector) + ' <span class="font-normal text-amber-700">(รอลงนามพิจารณาอนุมัติ)</span></div></div>' +
+              '<div><span class="km-meta-label">ผู้อำนวยการโรงเรียน:</span><div class="font-bold text-[#2A0F35]">' + esc(s.director) + ' <span class="font-normal text-amber-700">(รอลงนามพิจารณาอนุมัติ)</span></div></div>' +
             '</div>' +
           '</section>' +
         '</div>' +
         ((Array.isArray(s.unitAssessmentRows) && s.unitAssessmentRows.length > 0)
-          ? '<section class="overflow-hidden rounded-xl border border-[#D5B9E1] bg-white">' +
-              '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#D5B9E1] bg-[#FAF6FB] px-5 py-3">' +
-                '<h2 class="text-sm font-bold text-[#431853]">แผนการวัดและประเมินผลรายหน่วย (หน้า 18 เล่มแผนฯ ' + esc(s.subjectCode) + ')</h2>' +
+          ? '<section class="km-card">' +
+              '<div class="km-card-head-soft">' +
+                '<h2 class="km-h2">แผนการวัดและประเมินผลรายหน่วย (หน้า 18 เล่มแผนฯ ' + esc(s.subjectCode) + ')</h2>' +
                 (s.planPdfUrl
-                  ? '<a href="' + esc(safeUrl(s.planPdfUrl)) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg border border-[#D5B9E1] bg-white px-3 py-1.5 text-xs font-semibold text-[#742B90] hover:bg-[#F4ECF7]"><span>เปิดอ่านเล่มแผนฯ ' + esc(s.subjectCode) + ' (62 หน้า)</span>' + svgIcon('external-link', 'h-3.5 w-3.5') + '</a>'
+                  ? '<a href="' + esc(safeUrl(s.planPdfUrl)) + '" target="_blank" rel="noopener noreferrer" class="km-btn-secondary"><span>เปิดอ่านเล่มแผนฯ ' + esc(s.subjectCode) + ' (62 หน้า)</span>' + svgIcon('external-link', 'h-3.5 w-3.5') + '</a>'
                   : '') +
               '</div>' +
-              '<div class="overflow-x-auto">' +
-                '<table class="w-full text-left text-xs">' +
+              '<div class="km-table-wrap rounded-none border-0">' +
+                '<table class="km-table">' +
                   '<caption class="sr-only">แผนการวัดและประเมินผลรายหน่วย ' + esc(s.subjectCode) + '</caption>' +
-                  '<thead><tr class="border-b border-[#D5B9E1] bg-[#742B90] text-white"><th scope="col" class="px-4 py-3 whitespace-nowrap">หน่วย / รายการ</th><th scope="col" class="px-4 py-3">ชื่อหน่วยการเรียนรู้</th><th scope="col" class="px-3 py-3 text-right whitespace-nowrap">เวลา (ชม.)</th><th scope="col" class="px-3 py-3 text-right whitespace-nowrap">คะแนน</th><th scope="col" class="px-4 py-3">ชิ้นงาน / ภาระงานและเครื่องมือวัดผล</th></tr></thead>' +
-                  '<tbody class="divide-y divide-[#E7D8EF]">' +
+                  '<thead><tr><th scope="col" class="whitespace-nowrap">หน่วย / รายการ</th><th scope="col">ชื่อหน่วยการเรียนรู้</th><th scope="col" class="text-right whitespace-nowrap">เวลา (ชม.)</th><th scope="col" class="text-right whitespace-nowrap">คะแนน</th><th scope="col">ชิ้นงาน / ภาระงานและเครื่องมือวัดผล</th></tr></thead>' +
+                  '<tbody>' +
                     s.unitAssessmentRows.map(function (ur) {
-                      return '<tr class="hover:bg-[#FAF6FB]/60">' +
-                        '<td class="px-4 py-2.5 font-mono font-bold text-[#742B90] whitespace-nowrap">' + esc(ur.unitLabel) + '</td>' +
-                        '<td class="px-4 py-2.5 font-bold text-[#2A0F35]">' + esc(ur.unitTitle) + '</td>' +
-                        '<td class="px-3 py-2.5 text-right font-mono tabular-nums">' + ur.hours + '</td>' +
-                        '<td class="px-3 py-2.5 text-right font-mono font-bold text-[#742B90] tabular-nums">' + ur.score + '</td>' +
-                        '<td class="px-4 py-2.5 text-zinc-700"><ul class="list-disc space-y-0.5 pl-4">' +
+                      return '<tr>' +
+                        '<td class="font-mono font-bold text-[#742B90] whitespace-nowrap">' + esc(ur.unitLabel) + '</td>' +
+                        '<td class="font-bold text-[#2A0F35]">' + esc(ur.unitTitle) + '</td>' +
+                        '<td class="text-right font-mono tabular-nums">' + ur.hours + '</td>' +
+                        '<td class="text-right font-mono font-bold text-[#742B90] tabular-nums">' + ur.score + '</td>' +
+                        '<td class="text-[#1F2937]"><ul class="list-disc space-y-0.5 pl-4">' +
                           (ur.tasks || []).map(function (tk) { return '<li>' + esc(tk) + '</li>'; }).join('') +
                         '</ul></td>' +
                       '</tr>';
@@ -291,52 +297,54 @@ export function buildPureHtmlTopicRuntimeJs() {
       var activeNum = unit.planNumber != null ? unit.planNumber : unit.unitNumber;
       var pageCount = pdfDoc.pageCount || (activeLessonSubject === 'S23105' ? 62 : 89);
 
-      return '<div class="space-y-6">' +
-        '<section class="rounded-xl border border-[#D5B9E1] bg-white p-4">' +
-          '<div class="flex flex-wrap items-center justify-between gap-2">' +
+      return '<div class="km-page">' +
+        '<section class="km-card">' +
+          '<div class="km-card-head-soft">' +
             '<div class="flex flex-wrap gap-2">' +
-              '<button type="button" data-lesson-subject="S22107" class="rounded-lg border px-4 py-2 text-xs font-bold transition whitespace-nowrap ' +
-                (activeLessonSubject === 'S22107' ? 'border-[#742B90] bg-[#742B90] text-white' : 'border-[#D5B9E1] bg-[#FAF6FB] text-[#431853] hover:bg-[#F4ECF7]') +
+              '<button type="button" data-lesson-subject="S22107" class="' +
+                (activeLessonSubject === 'S22107' ? 'km-btn-primary' : 'km-btn-secondary') +
               '">ส22107 เศรษฐศาสตร์ 2 (8 แผนฯ · 89 หน้า)</button>' +
-              '<button type="button" data-lesson-subject="S23105" class="rounded-lg border px-4 py-2 text-xs font-bold transition whitespace-nowrap ' +
-                (activeLessonSubject === 'S23105' ? 'border-[#742B90] bg-[#742B90] text-white' : 'border-[#D5B9E1] bg-[#FAF6FB] text-[#431853] hover:bg-[#F4ECF7]') +
+              '<button type="button" data-lesson-subject="S23105" class="' +
+                (activeLessonSubject === 'S23105' ? 'km-btn-primary' : 'km-btn-secondary') +
               '">ส23105 ศาสนาฯ 6 (10 แผนฯ · 6 หน่วย · 62 หน้า)</button>' +
             '</div>' +
             '<span class="font-mono text-xs font-semibold text-[#742B90] tabular-nums">รวม 2 รายวิชา · 18 แผนการสอน</span>' +
           '</div>' +
         '</section>' +
 
-        '<section class="rounded-xl border border-[#D5B9E1] bg-white p-5">' +
-          '<div class="flex flex-col justify-between gap-3 border-b border-[#E7D8EF] pb-4 lg:flex-row lg:items-center">' +
-            '<div>' +
+        '<section class="km-card">' +
+          '<div class="km-card-head-soft flex-col lg:flex-row lg:items-center">' +
+            '<div class="min-w-0">' +
               '<div class="text-xs font-bold text-[#742B90]">บันทึกข้อความขออนุมัติใช้แผนการจัดการเรียนรู้ · ' + esc(memo.docNumber) + '</div>' +
-              '<h2 class="mt-0.5 text-base font-bold text-[#2A0F35]">' + esc(memo.subject) + '</h2>' +
+              '<h2 class="km-h2 mt-0.5">' + esc(memo.subject) + '</h2>' +
               '<p class="mt-0.5 text-xs text-zinc-600">ลงวันที่ ' + esc(memo.dateThai) + ' · อ้างอิง ' + esc(memo.orderReference) + '</p>' +
             '</div>' +
             '<div class="flex flex-wrap items-center gap-2 shrink-0">' +
-              '<button type="button" id="toggle-lesson-pdf" class="inline-flex items-center gap-1.5 rounded-lg border border-[#742B90] bg-white px-3.5 py-2 text-xs font-semibold text-[#742B90] hover:bg-[#FAF6FB] whitespace-nowrap">' +
+              '<button type="button" id="toggle-lesson-pdf" class="km-btn-secondary">' +
                 svgIcon('file-text', 'h-3.5 w-3.5') +
                 '<span>' + (showLessonPdfPreview ? ('ซ่อนไฟล์ PDF ' + pageCount + ' หน้า') : ('เปิดอ่าน PDF ต้นฉบับ (' + pageCount + ' หน้า)')) + '</span>' +
               '</button>' +
-              '<a href="' + esc(safeUrl(pdfDoc.url)) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-[#742B90] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#581E6E] whitespace-nowrap">' +
+              '<a href="' + esc(safeUrl(pdfDoc.url)) + '" target="_blank" rel="noopener noreferrer" class="km-btn-primary">' +
                 '<span>เปิด PDF ฉบับเต็ม</span>' +
                 svgIcon('external-link', 'h-3.5 w-3.5') +
               '</a>' +
             '</div>' +
           '</div>' +
 
-          '<div class="mt-4 grid gap-3 text-xs sm:grid-cols-2 lg:grid-cols-4">' +
-            '<div class="rounded-lg border border-[#E7D8EF] bg-[#FAF6FB] p-3"><div class="text-zinc-500">ครูผู้เสนอขออนุมัติ</div><div class="mt-0.5 font-bold text-[#2A0F35]">' + esc(memo.teacherName) + '</div></div>' +
-            '<div class="rounded-lg border border-[#E7D8EF] bg-[#FAF6FB] p-3"><div class="text-zinc-500">หัวหน้ากลุ่มสาระฯ</div><div class="mt-0.5 font-bold text-[#2A0F35]">' + esc(memo.departmentHeadName) + '</div><div class="mt-0.5 text-[11px] text-emerald-700">' + esc(memo.departmentHeadOpinion) + '</div></div>' +
-            '<div class="rounded-lg border border-[#E7D8EF] bg-[#FAF6FB] p-3"><div class="text-zinc-500">รองผู้อำนวยการฯ ฝ่ายวิชาการ</div><div class="mt-0.5 font-bold text-[#2A0F35]">' + esc(memo.deputyDirectorName) + '</div><div class="mt-0.5 text-[11px] text-amber-700">รอลงนามพิจารณาอนุมัติ (ตามเอกสารต้นฉบับ)</div></div>' +
-            '<div class="rounded-lg border border-[#E7D8EF] bg-[#FAF6FB] p-3"><div class="text-zinc-500">ผู้อำนวยการโรงเรียนนครสวรรค์</div><div class="mt-0.5 font-bold text-[#2A0F35]">' + esc(memo.directorName) + '</div><div class="mt-0.5 text-[11px] text-amber-700">รอลงนามพิจารณาอนุมัติ (ตามเอกสารต้นฉบับ)</div></div>' +
+          '<div class="km-card-body">' +
+            '<div class="grid gap-3 text-xs sm:grid-cols-2 lg:grid-cols-4">' +
+              '<div class="km-subcard"><div class="km-meta-label">ครูผู้เสนอขออนุมัติ</div><div class="km-meta-value">' + esc(memo.teacherName) + '</div></div>' +
+              '<div class="km-subcard"><div class="km-meta-label">หัวหน้ากลุ่มสาระฯ</div><div class="km-meta-value">' + esc(memo.departmentHeadName) + '</div><div class="mt-0.5 text-[11px] text-emerald-700">' + esc(memo.departmentHeadOpinion) + '</div></div>' +
+              '<div class="km-subcard"><div class="km-meta-label">รองผู้อำนวยการฯ ฝ่ายวิชาการ</div><div class="km-meta-value">' + esc(memo.deputyDirectorName) + '</div><div class="mt-0.5 text-[11px] text-amber-700">รอลงนามพิจารณาอนุมัติ (ตามเอกสารต้นฉบับ)</div></div>' +
+              '<div class="km-subcard"><div class="km-meta-label">ผู้อำนวยการโรงเรียนนครสวรรค์</div><div class="km-meta-value">' + esc(memo.directorName) + '</div><div class="mt-0.5 text-[11px] text-amber-700">รอลงนามพิจารณาอนุมัติ (ตามเอกสารต้นฉบับ)</div></div>' +
+            '</div>' +
+            (showLessonPdfPreview ? renderPdfEmbedBox(pdfDoc.url, pdfDoc.title) : '') +
           '</div>' +
-          (showLessonPdfPreview ? renderPdfEmbedBox(pdfDoc.url, pdfDoc.title) : '') +
         '</section>' +
 
-        '<section class="rounded-xl border border-[#D5B9E1] bg-white p-5 space-y-5">' +
-          '<div class="flex flex-wrap items-center justify-between gap-2">' +
-            '<h2 class="text-sm font-bold text-[#431853]">' +
+        '<section class="km-card">' +
+          '<div class="km-card-head-soft">' +
+            '<h2 class="km-h2">' +
               (activeLessonSubject === 'S23105'
                 ? 'เลือกดูรายละเอียดแผนการจัดการเรียนรู้ (ครบทั้ง 10 แผน · 6 หน่วย · ส23105 ศาสนาฯ 6)'
                 : 'เลือกดูรายละเอียดแผนการจัดการเรียนรู้ (ครบทั้ง 8 หน่วย · ส22107 เศรษฐศาสตร์ 2)') +
@@ -344,76 +352,78 @@ export function buildPureHtmlTopicRuntimeJs() {
             '<span class="font-mono text-xs font-semibold text-[#742B90] tabular-nums">กำลังแสดง แผนฯ ที่ ' + activeNum + ' / ' + units.length + '</span>' +
           '</div>' +
 
-          '<div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">' +
-            units.map(function (u) {
-              var pNum = u.planNumber != null ? u.planNumber : u.unitNumber;
-              var isActive = pNum === activeNum;
-              return '<button type="button" data-lesson-unit="' + pNum + '" class="flex flex-col rounded-lg border p-3 text-left transition ' +
-                (isActive ? 'border-[#742B90] bg-[#742B90] text-white' : 'border-[#D5B9E1] bg-[#FAF6FB] text-[#2A0F35] hover:border-[#814297] hover:bg-[#F4ECF7]') + '">' +
-                '<span class="flex w-full items-center justify-between gap-2 text-[11px] font-mono ' + (isActive ? 'text-[#FDE68A]' : 'text-[#742B90]') + '">' +
-                  '<span>แผนฯ ' + pNum + (activeLessonSubject === 'S23105' ? (' (น.' + u.unitNumber + ')') : '') + ' · ' + esc(u.indicatorCode) + '</span>' +
-                  '<span class="tabular-nums">' + u.hoursCover + ' ชม.</span>' +
-                '</span>' +
-                '<span class="mt-1 line-clamp-1 block text-xs font-bold">' + esc(u.title) + '</span>' +
-              '</button>';
-            }).join('') +
-          '</div>' +
-
-          '<div class="rounded-xl border border-[#D5B9E1] bg-[#FAF6FB]/55 p-5 space-y-5">' +
-            '<div class="flex flex-col justify-between gap-3 border-b border-[#D5B9E1] pb-4 lg:flex-row lg:items-start">' +
-              '<div>' +
-                '<div class="text-xs font-mono font-bold text-[#742B90]">' + (unit.unitTitle ? esc(unit.unitTitle) : ('หน่วยการเรียนรู้ที่ ' + unit.unitNumber)) + ' · ' + esc(unit.weeksLabel) + ' · น้ำหนัก ' + unit.weightScore + ' คะแนน</div>' +
-                '<h3 class="mt-1 text-lg font-bold text-[#2A0F35]">' + esc(unit.title) + ' (' + esc(unit.learningAreaTitle) + ')</h3>' +
-                '<p class="mt-1 text-xs text-zinc-700"><span class="font-bold text-[#431853]">ตัวชี้วัด ' + esc(unit.indicatorCode) + ':</span> ' + esc(unit.indicatorText) + '</p>' +
-              '</div>' +
-              '<div class="rounded-lg border border-[#D5B9E1] bg-white px-3.5 py-2 text-xs text-right shrink-0">' +
-                '<div class="text-zinc-500">เวลาจัดการเรียนรู้</div>' +
-                '<div class="font-bold text-[#742B90]">' + esc(unit.hoursDetail) + '</div>' +
-              '</div>' +
+          '<div class="km-card-body space-y-5">' +
+            '<div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">' +
+              units.map(function (u) {
+                var pNum = u.planNumber != null ? u.planNumber : u.unitNumber;
+                var isActive = pNum === activeNum;
+                return '<button type="button" data-lesson-unit="' + pNum + '" class="flex flex-col rounded-lg border p-3 text-left transition ' +
+                  (isActive ? 'border-[#742B90] bg-[#742B90] text-white' : 'border-[#D5B9E1] bg-[#FAF6FB] text-[#2A0F35] hover:border-[#814297] hover:bg-[#F4ECF7]') + '">' +
+                  '<span class="flex w-full items-center justify-between gap-2 text-[11px] font-mono ' + (isActive ? 'text-[#FDE68A]' : 'text-[#742B90]') + '">' +
+                    '<span>แผนฯ ' + pNum + (activeLessonSubject === 'S23105' ? (' (น.' + u.unitNumber + ')') : '') + ' · ' + esc(u.indicatorCode) + '</span>' +
+                    '<span class="tabular-nums">' + u.hoursCover + ' ชม.</span>' +
+                  '</span>' +
+                  '<span class="mt-1 line-clamp-1 block text-xs font-bold">' + esc(u.title) + '</span>' +
+                '</button>';
+              }).join('') +
             '</div>' +
 
-            '<div class="rounded-lg border border-[#D5B9E1] bg-white p-4">' +
-              '<div class="text-xs font-bold text-[#431853]">สาระสำคัญ / ความคิดรวบยอด</div>' +
-              '<p class="mt-1.5 text-sm leading-relaxed text-zinc-800">' + esc(unit.coreConcept) + '</p>' +
-            '</div>' +
-
-            '<div class="grid gap-4 md:grid-cols-3">' +
-              '<div class="rounded-lg border border-[#D5B9E1] bg-white p-4"><div class="text-xs font-bold text-[#742B90]">ด้านความรู้ (K: Knowledge)</div><ul class="mt-2 list-disc space-y-1.5 pl-4 text-xs text-zinc-800">' + (unit.objectivesK || []).map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></div>' +
-              '<div class="rounded-lg border border-[#D5B9E1] bg-white p-4"><div class="text-xs font-bold text-[#431853]">ด้านทักษะ/กระบวนการ (P: Process)</div><ul class="mt-2 list-disc space-y-1.5 pl-4 text-xs text-zinc-800">' + (unit.objectivesP || []).map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></div>' +
-              '<div class="rounded-lg border border-[#D5B9E1] bg-white p-4"><div class="text-xs font-bold text-emerald-800">ด้านเจตคติ (A: Attitude)</div><ul class="mt-2 list-disc space-y-1.5 pl-4 text-xs text-zinc-800">' + (unit.objectivesA || []).map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></div>' +
-            '</div>' +
-
-            '<div class="grid gap-4 lg:grid-cols-12">' +
-              '<div class="rounded-lg border border-[#D5B9E1] bg-white p-4 lg:col-span-7 space-y-3">' +
-                '<div class="text-xs font-bold text-[#431853]">กระบวนการจัดการเรียนรู้เชิงรุก (' + esc((unit.teachingModels || []).join(' / ')) + ')</div>' +
-                '<div class="space-y-2.5">' +
-                  (unit.learningSteps || []).map(function (st) {
-                    return '<div class="rounded-lg border border-[#E7D8EF] bg-[#FAF6FB] p-3 text-xs">' +
-                      '<div class="font-bold text-[#742B90]">' + esc(st.stage) + '</div>' +
-                      '<p class="mt-1 leading-relaxed text-zinc-800">' + esc(st.detail) + '</p>' +
-                    '</div>';
-                  }).join('') +
+            '<div class="km-subcard p-5 space-y-5">' +
+              '<div class="flex flex-col justify-between gap-3 border-b border-[#D5B9E1] pb-4 lg:flex-row lg:items-start">' +
+                '<div>' +
+                  '<div class="text-xs font-mono font-bold text-[#742B90]">' + (unit.unitTitle ? esc(unit.unitTitle) : ('หน่วยการเรียนรู้ที่ ' + unit.unitNumber)) + ' · ' + esc(unit.weeksLabel) + ' · น้ำหนัก ' + unit.weightScore + ' คะแนน</div>' +
+                  '<h3 class="mt-1 font-display text-lg font-bold text-[#2A0F35]">' + esc(unit.title) + ' (' + esc(unit.learningAreaTitle) + ')</h3>' +
+                  '<p class="mt-1 text-xs text-zinc-700"><span class="font-bold text-[#431853]">ตัวชี้วัด ' + esc(unit.indicatorCode) + ':</span> ' + esc(unit.indicatorText) + '</p>' +
+                '</div>' +
+                '<div class="km-subcard bg-white px-3.5 py-2 text-xs text-right shrink-0">' +
+                  '<div class="km-meta-label">เวลาจัดการเรียนรู้</div>' +
+                  '<div class="font-bold text-[#742B90]">' + esc(unit.hoursDetail) + '</div>' +
                 '</div>' +
               '</div>' +
-              '<div class="rounded-lg border border-[#D5B9E1] bg-white p-4 lg:col-span-5 space-y-3 text-xs">' +
-                '<div><div class="font-bold text-[#431853]">คำถามชวนคิดประจำหน่วย</div><ul class="mt-1.5 list-disc space-y-1 pl-4 text-zinc-700">' + (unit.guidingQuestions || []).map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul></div>' +
-                '<div class="border-t border-[#E7D8EF] pt-3"><div class="font-bold text-[#431853]">ใบงาน / สื่อประกอบ &amp; ชิ้นงานที่เกิดกับผู้เรียน</div><ul class="mt-1.5 list-disc space-y-1 pl-4 text-zinc-700">' + (unit.worksheetsAndMedia || []).map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul><div class="mt-2 rounded bg-[#FAF6FB] px-3 py-2 font-semibold text-[#742B90]">ชิ้นงานหลัก: ' + esc(unit.learningProduct) + '</div></div>' +
-                '<div class="border-t border-[#E7D8EF] pt-3 text-[11px] text-zinc-600"><span class="font-bold text-[#431853]">บูรณาการ: </span>' + esc((unit.integrations || []).join(' · ')) + '</div>' +
-              '</div>' +
-            '</div>' +
 
-            '<div class="overflow-hidden rounded-lg border border-[#D5B9E1] bg-white">' +
-              '<div class="border-b border-[#E7D8EF] bg-[#F4ECF7] px-4 py-2.5 text-xs font-bold text-[#431853]">' + esc(unit.rubricTitle) + '</div>' +
-              '<div class="overflow-x-auto">' +
-                '<table class="w-full text-left text-xs">' +
-                  '<caption class="sr-only">' + esc(unit.rubricTitle) + '</caption>' +
-                  '<thead><tr class="border-b border-[#E7D8EF] bg-zinc-50 text-zinc-700"><th scope="col" class="w-36 px-4 py-2">ระดับคุณภาพ</th><th scope="col" class="px-4 py-2">เกณฑ์การให้คะแนน</th></tr></thead>' +
-                  '<tbody class="divide-y divide-[#E7D8EF]">' +
-                    (unit.rubricLevels || []).map(function (rl) {
-                      return '<tr><td class="px-4 py-2.5 font-bold text-[#742B90] whitespace-nowrap">' + esc(rl.level) + '</td><td class="px-4 py-2.5 text-zinc-800">' + esc(rl.criteria) + '</td></tr>';
+              '<div class="km-subcard bg-white p-4">' +
+                '<div class="km-h3">สาระสำคัญ / ความคิดรวบยอด</div>' +
+                '<p class="km-prose mt-1.5">' + esc(unit.coreConcept) + '</p>' +
+              '</div>' +
+
+              '<div class="grid gap-4 md:grid-cols-3">' +
+                '<div class="km-subcard bg-white p-4"><div class="text-xs font-bold text-[#742B90]">ด้านความรู้ (K: Knowledge)</div><ul class="mt-2 list-disc space-y-1.5 pl-4 text-xs text-[#1F2937]">' + (unit.objectivesK || []).map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></div>' +
+                '<div class="km-subcard bg-white p-4"><div class="text-xs font-bold text-[#431853]">ด้านทักษะ/กระบวนการ (P: Process)</div><ul class="mt-2 list-disc space-y-1.5 pl-4 text-xs text-[#1F2937]">' + (unit.objectivesP || []).map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></div>' +
+                '<div class="km-subcard bg-white p-4"><div class="text-xs font-bold text-emerald-800">ด้านเจตคติ (A: Attitude)</div><ul class="mt-2 list-disc space-y-1.5 pl-4 text-xs text-[#1F2937]">' + (unit.objectivesA || []).map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></div>' +
+              '</div>' +
+
+              '<div class="grid gap-4 lg:grid-cols-12">' +
+                '<div class="km-subcard bg-white p-4 lg:col-span-7 space-y-3">' +
+                  '<div class="km-h3">กระบวนการจัดการเรียนรู้เชิงรุก (' + esc((unit.teachingModels || []).join(' / ')) + ')</div>' +
+                  '<div class="space-y-2.5">' +
+                    (unit.learningSteps || []).map(function (st) {
+                      return '<div class="km-subcard text-xs">' +
+                        '<div class="font-bold text-[#742B90]">' + esc(st.stage) + '</div>' +
+                        '<p class="km-prose mt-1 text-xs">' + esc(st.detail) + '</p>' +
+                      '</div>';
                     }).join('') +
-                  '</tbody>' +
-                '</table>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="km-subcard bg-white p-4 lg:col-span-5 space-y-3 text-xs">' +
+                  '<div><div class="km-h3">คำถามชวนคิดประจำหน่วย</div><ul class="mt-1.5 list-disc space-y-1 pl-4 text-zinc-700">' + (unit.guidingQuestions || []).map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul></div>' +
+                  '<div class="border-t border-[#E7D8EF] pt-3"><div class="km-h3">ใบงาน / สื่อประกอบ &amp; ชิ้นงานที่เกิดกับผู้เรียน</div><ul class="mt-1.5 list-disc space-y-1 pl-4 text-zinc-700">' + (unit.worksheetsAndMedia || []).map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul><div class="mt-2 rounded bg-[#FAF6FB] px-3 py-2 font-semibold text-[#742B90]">ชิ้นงานหลัก: ' + esc(unit.learningProduct) + '</div></div>' +
+                  '<div class="border-t border-[#E7D8EF] pt-3 text-[11px] text-zinc-600"><span class="font-bold text-[#431853]">บูรณาการ: </span>' + esc((unit.integrations || []).join(' · ')) + '</div>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="km-card">' +
+                '<div class="km-card-head-soft text-xs font-bold text-[#431853]">' + esc(unit.rubricTitle) + '</div>' +
+                '<div class="km-table-wrap rounded-none border-0">' +
+                  '<table class="km-table">' +
+                    '<caption class="sr-only">' + esc(unit.rubricTitle) + '</caption>' +
+                    '<thead><tr><th scope="col" class="w-36">ระดับคุณภาพ</th><th scope="col">เกณฑ์การให้คะแนน</th></tr></thead>' +
+                    '<tbody>' +
+                      (unit.rubricLevels || []).map(function (rl) {
+                        return '<tr><td class="font-bold text-[#742B90] whitespace-nowrap">' + esc(rl.level) + '</td><td class="text-[#1F2937]">' + esc(rl.criteria) + '</td></tr>';
+                      }).join('') +
+                    '</tbody>' +
+                  '</table>' +
+                '</div>' +
               '</div>' +
             '</div>' +
           '</div>' +
@@ -427,15 +437,15 @@ export function buildPureHtmlTopicRuntimeJs() {
       var criteriaList = ev.criteria || [];
       var threeCount = criteriaList.filter(function (c) { return c.score === 3; }).length;
       var twoCount = criteriaList.filter(function (c) { return c.score === 2; }).length;
-      return '<div class="space-y-6">' +
-        '<section class="rounded-xl border border-[#D5B9E1] bg-white p-4">' +
-          '<div class="flex flex-wrap items-center justify-between gap-2">' +
+      return '<div class="km-page">' +
+        '<section class="km-card">' +
+          '<div class="km-card-head-soft">' +
             '<div class="flex flex-wrap gap-2">' +
-              '<button type="button" data-sup-subject="S22107" class="rounded-lg border px-4 py-2 text-xs font-bold transition whitespace-nowrap ' +
-                (activeSupervisionSubject === 'S22107' ? 'border-[#742B90] bg-[#742B90] text-white' : 'border-[#D5B9E1] bg-[#FAF6FB] text-[#431853] hover:bg-[#F4ECF7]') +
+              '<button type="button" data-sup-subject="S22107" class="' +
+                (activeSupervisionSubject === 'S22107' ? 'km-btn-primary' : 'km-btn-secondary') +
               '">ส22107 เศรษฐศาสตร์ 2 (29 / 30 คะแนน)</button>' +
-              '<button type="button" data-sup-subject="S23105" class="rounded-lg border px-4 py-2 text-xs font-bold transition whitespace-nowrap ' +
-                (activeSupervisionSubject === 'S23105' ? 'border-[#742B90] bg-[#742B90] text-white' : 'border-[#D5B9E1] bg-[#FAF6FB] text-[#431853] hover:bg-[#F4ECF7]') +
+              '<button type="button" data-sup-subject="S23105" class="' +
+                (activeSupervisionSubject === 'S23105' ? 'km-btn-primary' : 'km-btn-secondary') +
               '">ส23105 ศาสนาฯ 6 (29 / 30 คะแนน)</button>' +
             '</div>' +
             '<span class="text-xs font-semibold text-emerald-700">ประเมินโดย ' + esc(ev.evaluatorName) + ' · 22 ต.ค. 2569</span>' +
@@ -443,31 +453,31 @@ export function buildPureHtmlTopicRuntimeJs() {
         '</section>' +
 
         '<section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">' +
-          '<div class="rounded-xl border border-[#D5B9E1] bg-white p-4"><div class="text-xs font-semibold text-zinc-500">คะแนนรวมผลการตรวจแผนฯ</div><div class="mt-1 font-mono text-2xl font-bold text-[#742B90] tabular-nums">' + ev.totalScore + ' / ' + ev.maxTotalScore + ' คะแนน</div><div class="mt-1 text-xs text-zinc-600">รายวิชา ' + esc(ev.subjectCode) + ' ' + esc(ev.subjectName) + (ev.gradeNote ? (' · ' + esc(ev.gradeNote)) : '') + '</div></div>' +
-          '<div class="rounded-xl border border-[#D5B9E1] bg-white p-4"><div class="text-xs font-semibold text-zinc-500">คะแนนเฉลี่ย · ระดับคุณภาพ</div><div class="mt-1 font-mono text-2xl font-bold text-emerald-700 tabular-nums">' + Number(ev.averageScore).toFixed(2) + ' · ' + esc(ev.qualityLevel) + '</div><div class="mt-1 text-xs text-zinc-600">ช่วงระดับดีมาก (2.50 – 3.00)</div></div>' +
-          '<div class="rounded-xl border border-[#D5B9E1] bg-white p-4"><div class="text-xs font-semibold text-zinc-500">ผู้ตรวจประเมินแผนการสอน</div><div class="mt-1 text-sm font-bold text-[#2A0F35]">' + esc(ev.evaluatorName) + '</div><div class="mt-1 text-xs text-zinc-600">' + esc(ev.evaluatorRole) + '</div></div>' +
-          '<div class="rounded-xl border border-[#D5B9E1] bg-white p-4"><div class="text-xs font-semibold text-zinc-500">วันที่ตรวจและกำหนดเวลาส่ง</div><div class="mt-1 text-sm font-bold text-[#2A0F35]">' + esc(ev.evaluatedDateThai) + '</div><div class="mt-1 text-xs font-semibold text-emerald-700">ส่งแผนฯ: ' + esc(ev.submissionTimeliness) + '</div></div>' +
+          '<div class="km-card km-card-body"><div class="km-meta-label">คะแนนรวมผลการตรวจแผนฯ</div><div class="mt-1 font-mono text-2xl font-bold text-[#742B90] tabular-nums">' + ev.totalScore + ' / ' + ev.maxTotalScore + ' คะแนน</div><div class="mt-1 text-xs text-zinc-600">รายวิชา ' + esc(ev.subjectCode) + ' ' + esc(ev.subjectName) + (ev.gradeNote ? (' · ' + esc(ev.gradeNote)) : '') + '</div></div>' +
+          '<div class="km-card km-card-body"><div class="km-meta-label">คะแนนเฉลี่ย · ระดับคุณภาพ</div><div class="mt-1 font-mono text-2xl font-bold text-emerald-700 tabular-nums">' + Number(ev.averageScore).toFixed(2) + ' · ' + esc(ev.qualityLevel) + '</div><div class="mt-1 text-xs text-zinc-600">ช่วงระดับดีมาก (2.50 – 3.00)</div></div>' +
+          '<div class="km-card km-card-body"><div class="km-meta-label">ผู้ตรวจประเมินแผนการสอน</div><div class="km-meta-value mt-1">' + esc(ev.evaluatorName) + '</div><div class="mt-1 text-xs text-zinc-600">' + esc(ev.evaluatorRole) + '</div></div>' +
+          '<div class="km-card km-card-body"><div class="km-meta-label">วันที่ตรวจและกำหนดเวลาส่ง</div><div class="km-meta-value mt-1">' + esc(ev.evaluatedDateThai) + '</div><div class="mt-1 text-xs font-semibold text-emerald-700">ส่งแผนฯ: ' + esc(ev.submissionTimeliness) + '</div></div>' +
         '</section>' +
 
         (ev.sourceNote ? '<section class="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900">' + esc(ev.sourceNote) + '</section>' : '') +
 
-        '<section class="overflow-hidden rounded-xl border border-[#D5B9E1] bg-white">' +
-          '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#D5B9E1] bg-[#FAF6FB] px-5 py-3">' +
-            '<h2 class="text-sm font-bold text-[#431853]">แบบประเมินแผนการจัดการเรียนรู้ (10 รายการ · เต็มข้อละ 3 คะแนน)</h2>' +
+        '<section class="km-card">' +
+          '<div class="km-card-head-soft">' +
+            '<h2 class="km-h2">แบบประเมินแผนการจัดการเรียนรู้ (10 รายการ · เต็มข้อละ 3 คะแนน)</h2>' +
             '<span class="font-mono text-xs font-bold text-[#742B90] tabular-nums">ได้ 3/3 จำนวน ' + threeCount + ' ข้อ · ได้ 2/3 จำนวน ' + twoCount + ' ข้อ</span>' +
           '</div>' +
-          '<div class="overflow-x-auto">' +
-            '<table class="w-full text-left text-xs">' +
+          '<div class="km-table-wrap rounded-none border-0">' +
+            '<table class="km-table">' +
               '<caption class="sr-only">แบบประเมินแผนการจัดการเรียนรู้รายวิชา ' + esc(ev.subjectCode) + '</caption>' +
-              '<thead><tr class="border-b border-[#D5B9E1] bg-[#742B90] text-white"><th scope="col" class="w-16 px-4 py-3 text-center">ข้อที่</th><th scope="col" class="px-4 py-3">รายการประเมินตามเกณฑ์โรงเรียนนครสวรรค์</th><th scope="col" class="w-40 px-4 py-3">ระดับคะแนน</th><th scope="col" class="w-24 px-4 py-3 text-right">คะแนนที่ได้</th></tr></thead>' +
-              '<tbody class="divide-y divide-[#E7D8EF]">' +
+              '<thead><tr><th scope="col" class="w-16 text-center">ข้อที่</th><th scope="col">รายการประเมินตามเกณฑ์โรงเรียนนครสวรรค์</th><th scope="col" class="w-40">ระดับคะแนน</th><th scope="col" class="w-24 text-right">คะแนนที่ได้</th></tr></thead>' +
+              '<tbody>' +
                 criteriaList.map(function (c) {
                   var pct = Math.round((c.score / c.maxScore) * 100);
-                  return '<tr class="hover:bg-[#FAF6FB]/60">' +
-                    '<td class="px-4 py-3 text-center font-mono font-bold text-[#742B90] tabular-nums">' + c.no + '</td>' +
-                    '<td class="px-4 py-3"><div class="font-semibold text-[#2A0F35]">' + esc(c.criterion) + '</div>' + (c.note ? '<div class="mt-0.5 text-[11px] font-medium text-amber-800">' + esc(c.note) + '</div>' : '') + '</td>' +
-                    '<td class="px-4 py-3"><div class="h-2 w-full overflow-hidden rounded bg-[#E7D8EF]"><div class="h-full ' + (c.score === 3 ? 'bg-[#742B90]' : 'bg-amber-500') + '" style="width:' + pct + '%"></div></div></td>' +
-                    '<td class="px-4 py-3 text-right font-mono font-bold tabular-nums ' + (c.score === 3 ? 'text-emerald-700' : 'text-amber-700') + '">' + c.score + ' / ' + c.maxScore + '</td>' +
+                  return '<tr>' +
+                    '<td class="text-center font-mono font-bold text-[#742B90] tabular-nums">' + c.no + '</td>' +
+                    '<td><div class="font-semibold text-[#2A0F35]">' + esc(c.criterion) + '</div>' + (c.note ? '<div class="mt-0.5 text-[11px] font-medium text-amber-800">' + esc(c.note) + '</div>' : '') + '</td>' +
+                    '<td><div class="h-2 w-full overflow-hidden rounded bg-[#E7D8EF]"><div class="h-full ' + (c.score === 3 ? 'bg-[#742B90]' : 'bg-amber-500') + '" style="width:' + pct + '%"></div></div></td>' +
+                    '<td class="text-right font-mono font-bold tabular-nums ' + (c.score === 3 ? 'text-emerald-700' : 'text-amber-700') + '">' + c.score + ' / ' + c.maxScore + '</td>' +
                   '</tr>';
                 }).join('') +
               '</tbody>' +
@@ -478,7 +488,7 @@ export function buildPureHtmlTopicRuntimeJs() {
         '<div class="grid gap-4 md:grid-cols-3">' +
           (ev.qualityScale || []).map(function (qs) {
             var active = qs.label === ev.qualityLevel;
-            return '<div class="rounded-xl border p-4 text-center ' + (active ? 'border-[#742B90] bg-[#FAF6FB]' : 'border-[#E7D8EF] bg-white') + '">' +
+            return '<div class="km-card km-card-body text-center ' + (active ? '!border-[#742B90] !bg-[#FAF6FB]' : '') + '">' +
               '<div class="text-xs font-bold ' + (active ? 'text-[#742B90]' : 'text-zinc-700') + '">ระดับ' + esc(qs.label) + '</div>' +
               '<div class="mt-1 font-mono text-sm font-bold text-[#2A0F35] tabular-nums">' + esc(qs.range) + '</div>' +
               (active ? '<div class="mt-1 text-[11px] font-semibold text-emerald-700">ระดับที่ประเมินได้</div>' : '') +
@@ -493,37 +503,41 @@ export function buildPureHtmlTopicRuntimeJs() {
       var memo = CURR.officialMemo || {};
       var subs = (state.profile && state.profile.taughtSubjects) || [];
       if (!fw) return '';
-      return '<div class="space-y-6">' +
-        '<div class="grid gap-6 lg:grid-cols-2">' +
-          '<section class="rounded-xl border border-[#D5B9E1] bg-white p-5 space-y-4">' +
-            '<h2 class="border-b border-[#E7D8EF] pb-2.5 text-sm font-bold text-[#431853]">หลักการและจุดหมายหลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551</h2>' +
-            '<div><div class="text-xs font-bold text-[#742B90]">หลักการสำคัญ (6 ประการ)</div><ol class="mt-2 list-decimal space-y-1.5 pl-5 text-xs leading-relaxed text-zinc-800">' + (fw.corePrinciples2551 || []).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ol></div>' +
-            '<div class="border-t border-[#E7D8EF] pt-3"><div class="text-xs font-bold text-[#742B90]">จุดหมายของหลักสูตร (5 ประการ)</div><ol class="mt-2 list-decimal space-y-1.5 pl-5 text-xs leading-relaxed text-zinc-800">' + (fw.coreGoals2551 || []).map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ol></div>' +
+      return '<div class="km-page">' +
+        '<div class="grid gap-5 lg:grid-cols-2">' +
+          '<section class="km-card">' +
+            '<div class="km-card-head-soft"><h2 class="km-h2">หลักการและจุดหมายหลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551</h2></div>' +
+            '<div class="km-card-body space-y-4">' +
+              '<div><div class="text-xs font-bold text-[#742B90]">หลักการสำคัญ (6 ประการ)</div><ol class="km-prose mt-2 list-decimal space-y-1.5 pl-5 text-xs">' + (fw.corePrinciples2551 || []).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ol></div>' +
+              '<div class="border-t border-[#E7D8EF] pt-3"><div class="text-xs font-bold text-[#742B90]">จุดหมายของหลักสูตร (5 ประการ)</div><ol class="km-prose mt-2 list-decimal space-y-1.5 pl-5 text-xs">' + (fw.coreGoals2551 || []).map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ol></div>' +
+            '</div>' +
           '</section>' +
 
-          '<section class="rounded-xl border border-[#D5B9E1] bg-white p-5 space-y-4">' +
-            '<h2 class="border-b border-[#E7D8EF] pb-2.5 text-sm font-bold text-[#431853]">มาตรฐานสากล (World-Class Standard) และทักษะศตวรรษที่ 21</h2>' +
-            '<div class="rounded-lg border border-[#E7D8EF] bg-[#FAF6FB] p-4"><div class="text-xs font-bold text-[#742B90]">คุณลักษณะผู้เรียนโรงเรียนมาตรฐานสากล (5 ประการ)</div><ol class="mt-2 grid gap-1.5 text-xs font-semibold text-[#2A0F35] sm:grid-cols-2">' + (fw.worldClassQualities5 || []).map(function (q, idx) { return '<li>' + (idx + 1) + '. ' + esc(q) + '</li>'; }).join('') + '</ol></div>' +
-            '<div class="rounded-lg border border-[#E7D8EF] bg-white p-4"><div class="text-xs font-bold text-[#742B90]">คุณลักษณะผู้เรียนในศตวรรษที่ 21 (10 ประการตามเอกสารแผนฯ)</div><div class="mt-2 grid gap-2 text-xs text-zinc-800 sm:grid-cols-2">' + (fw.century21Characteristics10 || []).map(function (c) { return '<div class="rounded border border-[#E7D8EF] bg-[#FAF6FB]/60 px-3 py-1.5 font-medium">' + esc(c) + '</div>'; }).join('') + '</div></div>' +
-            '<div class="rounded-lg border border-[#D5B9E1] bg-[#F4ECF7]/75 p-4 text-xs text-[#431853]"><span class="font-bold">วิสัยทัศน์สถานศึกษา: </span>' + esc(memo.schoolVision) + '</div>' +
+          '<section class="km-card">' +
+            '<div class="km-card-head-soft"><h2 class="km-h2">มาตรฐานสากล (World-Class Standard) และทักษะศตวรรษที่ 21</h2></div>' +
+            '<div class="km-card-body space-y-4">' +
+              '<div class="km-subcard p-4"><div class="text-xs font-bold text-[#742B90]">คุณลักษณะผู้เรียนโรงเรียนมาตรฐานสากล (5 ประการ)</div><ol class="mt-2 grid gap-1.5 text-xs font-semibold text-[#2A0F35] sm:grid-cols-2">' + (fw.worldClassQualities5 || []).map(function (q, idx) { return '<li>' + (idx + 1) + '. ' + esc(q) + '</li>'; }).join('') + '</ol></div>' +
+              '<div class="km-subcard bg-white p-4"><div class="text-xs font-bold text-[#742B90]">คุณลักษณะผู้เรียนในศตวรรษที่ 21 (10 ประการตามเอกสารแผนฯ)</div><div class="mt-2 grid gap-2 text-xs text-[#1F2937] sm:grid-cols-2">' + (fw.century21Characteristics10 || []).map(function (c) { return '<div class="rounded border border-[#E7D8EF] bg-[#FAF6FB]/60 px-3 py-1.5 font-medium">' + esc(c) + '</div>'; }).join('') + '</div></div>' +
+              '<div class="km-subcard bg-[#F4ECF7]/75 p-4 text-xs text-[#431853]"><span class="font-bold">วิสัยทัศน์สถานศึกษา: </span>' + esc(memo.schoolVision) + '</div>' +
+            '</div>' +
           '</section>' +
         '</div>' +
 
-        '<section class="overflow-hidden rounded-xl border border-[#D5B9E1] bg-white">' +
-          '<div class="border-b border-[#D5B9E1] bg-[#FAF6FB] px-5 py-3"><h2 class="text-sm font-bold text-[#431853]">รายวิชาตามโครงสร้างหลักสูตรที่รับผิดชอบ (ภาคเรียนที่ 2/2569)</h2></div>' +
-          '<div class="overflow-x-auto">' +
-            '<table class="w-full text-left text-xs">' +
+        '<section class="km-card">' +
+          '<div class="km-card-head-soft"><h2 class="km-h2">รายวิชาตามโครงสร้างหลักสูตรที่รับผิดชอบ (ภาคเรียนที่ 2/2569)</h2></div>' +
+          '<div class="km-table-wrap rounded-none border-0">' +
+            '<table class="km-table">' +
               '<caption class="sr-only">รายวิชาตามโครงสร้างหลักสูตรที่รับผิดชอบ</caption>' +
-              '<thead><tr class="border-b border-[#D5B9E1] bg-[#742B90] text-white"><th scope="col" class="px-4 py-3">รหัสวิชา</th><th scope="col" class="px-4 py-3">ชื่อรายวิชา</th><th scope="col" class="px-4 py-3">ระดับชั้น</th><th scope="col" class="px-4 py-3 text-right">หน่วยกิต</th><th scope="col" class="px-4 py-3 text-right">ชม./สัปดาห์</th><th scope="col" class="px-4 py-3">รายละเอียดภาคเรียน</th></tr></thead>' +
-              '<tbody class="divide-y divide-[#E7D8EF]">' +
+              '<thead><tr><th scope="col">รหัสวิชา</th><th scope="col">ชื่อรายวิชา</th><th scope="col">ระดับชั้น</th><th scope="col" class="text-right">หน่วยกิต</th><th scope="col" class="text-right">ชม./สัปดาห์</th><th scope="col">รายละเอียดภาคเรียน</th></tr></thead>' +
+              '<tbody>' +
                 subs.map(function (sub) {
-                  return '<tr class="hover:bg-[#FAF6FB]">' +
-                    '<td class="px-4 py-3 font-mono font-bold text-[#742B90]">' + esc(sub.code) + '</td>' +
-                    '<td class="px-4 py-3 font-semibold text-[#2A0F35]">' + esc(sub.name) + '</td>' +
-                    '<td class="px-4 py-3 text-zinc-700">' + esc(sub.gradeLevel) + '</td>' +
-                    '<td class="px-4 py-3 text-right font-mono tabular-nums">' + Number(sub.credits || 0).toFixed(1) + '</td>' +
-                    '<td class="px-4 py-3 text-right font-mono font-bold tabular-nums">' + sub.hoursPerWeek + '</td>' +
-                    '<td class="px-4 py-3 text-zinc-600">' + esc(sub.semester) + '</td>' +
+                  return '<tr>' +
+                    '<td class="font-mono font-bold text-[#742B90]">' + esc(sub.code) + '</td>' +
+                    '<td class="font-semibold text-[#2A0F35]">' + esc(sub.name) + '</td>' +
+                    '<td class="text-[#1F2937]">' + esc(sub.gradeLevel) + '</td>' +
+                    '<td class="text-right font-mono tabular-nums">' + Number(sub.credits || 0).toFixed(1) + '</td>' +
+                    '<td class="text-right font-mono font-bold tabular-nums">' + sub.hoursPerWeek + '</td>' +
+                    '<td class="text-zinc-600">' + esc(sub.semester) + '</td>' +
                   '</tr>';
                 }).join('') +
               '</tbody>' +
@@ -540,37 +554,37 @@ export function buildPureHtmlTopicRuntimeJs() {
       var s23 = CURR.syllabusS23105 || {};
       var units = CURR.lessonPlansS22107 || [];
 
-      return '<div class="space-y-6">' +
-        '<section class="rounded-xl border border-[#D5B9E1] bg-white p-5 space-y-4">' +
-          '<div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">' +
+      return '<div class="km-page">' +
+        '<section class="km-card">' +
+          '<div class="km-card-head-soft">' +
             '<div class="flex flex-wrap gap-2">' +
-              '<button type="button" data-assign-filter="all" class="rounded-lg border px-3.5 py-2 text-xs font-bold transition whitespace-nowrap ' + (activeAssignmentFilter === 'all' ? 'border-[#742B90] bg-[#742B90] text-white' : 'border-[#D5B9E1] bg-[#FAF6FB] text-[#431853] hover:bg-[#F4ECF7]') + '">ทั้งหมด (ส22107 + ส23105)</button>' +
-              '<button type="button" data-assign-filter="ส22107" class="rounded-lg border px-3.5 py-2 text-xs font-bold transition whitespace-nowrap ' + (activeAssignmentFilter === 'ส22107' ? 'border-[#742B90] bg-[#742B90] text-white' : 'border-[#D5B9E1] bg-[#FAF6FB] text-[#431853] hover:bg-[#F4ECF7]') + '">ส22107 เศรษฐศาสตร์ 2 (4 รายการ)</button>' +
-              '<button type="button" data-assign-filter="ส23105" class="rounded-lg border px-3.5 py-2 text-xs font-bold transition whitespace-nowrap ' + (activeAssignmentFilter === 'ส23105' ? 'border-[#742B90] bg-[#742B90] text-white' : 'border-[#D5B9E1] bg-[#FAF6FB] text-[#431853] hover:bg-[#F4ECF7]') + '">ส23105 ศาสนาฯ 6 (3 ชิ้นงาน)</button>' +
+              '<button type="button" data-assign-filter="all" class="' + (activeAssignmentFilter === 'all' ? 'km-btn-primary' : 'km-btn-secondary') + '">ทั้งหมด (ส22107 + ส23105)</button>' +
+              '<button type="button" data-assign-filter="ส22107" class="' + (activeAssignmentFilter === 'ส22107' ? 'km-btn-primary' : 'km-btn-secondary') + '">ส22107 เศรษฐศาสตร์ 2 (4 รายการ)</button>' +
+              '<button type="button" data-assign-filter="ส23105" class="' + (activeAssignmentFilter === 'ส23105' ? 'km-btn-primary' : 'km-btn-secondary') + '">ส23105 ศาสนาฯ 6 (3 ชิ้นงาน)</button>' +
             '</div>' +
             '<span class="text-xs font-semibold text-zinc-600 tabular-nums">แสดง ' + filtered.length + ' หัวข้อภาระงาน</span>' +
           '</div>' +
-          '<div class="grid gap-3 md:grid-cols-2">' +
+          '<div class="km-card-body grid gap-3 md:grid-cols-2">' +
             '<div class="rounded-lg border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900"><div class="font-bold">ข้อกำหนด ส22107 (ม.2):</div><p class="mt-0.5">' + esc(s22.missingWorkRule) + '</p></div>' +
             '<div class="rounded-lg border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900"><div class="font-bold">ข้อกำหนด ส23105 (ม.3):</div><p class="mt-0.5">' + esc(s23.missingWorkRule) + '</p></div>' +
           '</div>' +
         '</section>' +
 
-        '<section class="overflow-hidden rounded-xl border border-[#D5B9E1] bg-white">' +
-          '<div class="border-b border-[#D5B9E1] bg-[#FAF6FB] px-5 py-3"><h2 class="text-sm font-bold text-[#431853]">5.2 ตารางกำหนดภาระงานนักเรียน (หัวข้อ 5.2 ในโครงการสอนจริง)</h2></div>' +
-          '<div class="overflow-x-auto">' +
-            '<table class="w-full text-left text-xs">' +
+        '<section class="km-card">' +
+          '<div class="km-card-head-soft"><h2 class="km-h2">5.2 ตารางกำหนดภาระงานนักเรียน (หัวข้อ 5.2 ในโครงการสอนจริง)</h2></div>' +
+          '<div class="km-table-wrap rounded-none border-0">' +
+            '<table class="km-table">' +
               '<caption class="sr-only">ตารางกำหนดภาระงานนักเรียน</caption>' +
-              '<thead><tr class="border-b border-[#D5B9E1] bg-[#742B90] text-white"><th scope="col" class="px-4 py-3 whitespace-nowrap">รายวิชา</th><th scope="col" class="px-3 py-3 text-center">ที่</th><th scope="col" class="px-4 py-3">ชื่องาน / ชิ้นงาน</th><th scope="col" class="px-4 py-3 whitespace-nowrap">ตัวชี้วัด</th><th scope="col" class="px-4 py-3 text-center whitespace-nowrap">ประเภท</th><th scope="col" class="px-4 py-3 whitespace-nowrap">กำหนดส่ง</th></tr></thead>' +
-              '<tbody class="divide-y divide-[#E7D8EF]">' +
+              '<thead><tr><th scope="col" class="whitespace-nowrap">รายวิชา</th><th scope="col" class="text-center">ที่</th><th scope="col">ชื่องาน / ชิ้นงาน</th><th scope="col" class="whitespace-nowrap">ตัวชี้วัด</th><th scope="col" class="text-center whitespace-nowrap">ประเภท</th><th scope="col" class="whitespace-nowrap">กำหนดส่ง</th></tr></thead>' +
+              '<tbody>' +
                 filtered.map(function (a) {
-                  return '<tr class="hover:bg-[#FAF6FB]">' +
-                    '<td class="px-4 py-3 font-mono font-bold text-[#742B90] whitespace-nowrap">' + esc(a.subjectCode) + '</td>' +
-                    '<td class="px-3 py-3 text-center font-mono tabular-nums">' + a.no + '</td>' +
-                    '<td class="px-4 py-3"><div class="font-bold text-[#2A0F35]">' + esc(a.title) + '</div><ul class="mt-1 list-disc space-y-0.5 pl-4 text-[11px] text-zinc-600">' + (a.subItems || []).map(function (si) { return '<li>' + esc(si) + '</li>'; }).join('') + '</ul></td>' +
-                    '<td class="px-4 py-3 font-mono text-[#431853]">' + esc(a.indicators) + '</td>' +
-                    '<td class="px-4 py-3 text-center font-bold ' + (a.workType === 'กลุ่ม' ? 'text-[#742B90]' : 'text-zinc-800') + '">' + esc(a.workType) + '</td>' +
-                    '<td class="px-4 py-3 font-medium text-zinc-700 whitespace-nowrap">' + esc(a.dueDate) + '</td>' +
+                  return '<tr>' +
+                    '<td class="font-mono font-bold text-[#742B90] whitespace-nowrap">' + esc(a.subjectCode) + '</td>' +
+                    '<td class="text-center font-mono tabular-nums">' + a.no + '</td>' +
+                    '<td><div class="font-bold text-[#2A0F35]">' + esc(a.title) + '</div><ul class="mt-1 list-disc space-y-0.5 pl-4 text-[11px] text-zinc-600">' + (a.subItems || []).map(function (si) { return '<li>' + esc(si) + '</li>'; }).join('') + '</ul></td>' +
+                    '<td class="font-mono text-[#431853]">' + esc(a.indicators) + '</td>' +
+                    '<td class="text-center font-bold ' + (a.workType === 'กลุ่ม' ? 'text-[#742B90]' : 'text-[#1F2937]') + '">' + esc(a.workType) + '</td>' +
+                    '<td class="font-medium text-zinc-700 whitespace-nowrap">' + esc(a.dueDate) + '</td>' +
                   '</tr>';
                 }).join('') +
               '</tbody>' +
@@ -578,11 +592,11 @@ export function buildPureHtmlTopicRuntimeJs() {
           '</div>' +
         '</section>' +
 
-        '<section class="rounded-xl border border-[#D5B9E1] bg-white p-5 space-y-3">' +
-          '<h2 class="text-sm font-bold text-[#431853]">ชิ้นงานและผลผลิตที่เชื่อมโยงกับแผนการจัดการเรียนรู้ ส22107 (หน่วยที่ 1–8)</h2>' +
-          '<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">' +
+        '<section class="km-card">' +
+          '<div class="km-card-head-soft"><h2 class="km-h2">ชิ้นงานและผลผลิตที่เชื่อมโยงกับแผนการจัดการเรียนรู้ ส22107 (หน่วยที่ 1–8)</h2></div>' +
+          '<div class="km-card-body grid gap-3 sm:grid-cols-2 lg:grid-cols-4">' +
             units.map(function (u) {
-              return '<div class="rounded-lg border border-[#E7D8EF] bg-[#FAF6FB] p-3 text-xs">' +
+              return '<div class="km-subcard text-xs">' +
                 '<div class="font-mono font-bold text-[#742B90]">แผนฯ ' + u.unitNumber + ' · ' + esc(u.indicatorCode) + '</div>' +
                 '<div class="mt-1 font-bold text-[#2A0F35]">' + esc(u.title) + '</div>' +
                 '<p class="mt-1 text-zinc-700">' + esc(u.learningProduct) + '</p>' +
@@ -591,11 +605,11 @@ export function buildPureHtmlTopicRuntimeJs() {
           '</div>' +
         '</section>' +
 
-        '<section class="rounded-xl border border-[#D5B9E1] bg-white p-5 space-y-3">' +
-          '<h2 class="text-sm font-bold text-[#431853]">ชิ้นงานและผลผลิตที่เชื่อมโยงกับแผนการจัดการเรียนรู้ ส23105 (แผนฯ 1–10 · หน่วย 1–6)</h2>' +
-          '<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">' +
+        '<section class="km-card">' +
+          '<div class="km-card-head-soft"><h2 class="km-h2">ชิ้นงานและผลผลิตที่เชื่อมโยงกับแผนการจัดการเรียนรู้ ส23105 (แผนฯ 1–10 · หน่วย 1–6)</h2></div>' +
+          '<div class="km-card-body grid gap-3 sm:grid-cols-2 lg:grid-cols-4">' +
             (CURR.lessonPlansS23105 || []).map(function (p) {
-              return '<div class="rounded-lg border border-[#E7D8EF] bg-[#FAF6FB] p-3 text-xs">' +
+              return '<div class="km-subcard text-xs">' +
                 '<div class="font-mono font-bold text-[#742B90]">แผนฯ ' + p.planNumber + ' (หน่วย ' + p.unitNumber + ') · ' + esc(p.indicatorCode) + '</div>' +
                 '<div class="mt-1 font-bold text-[#2A0F35]">' + esc(p.title) + '</div>' +
                 '<p class="mt-1 text-zinc-700">' + esc(p.learningProduct) + '</p>' +
@@ -609,25 +623,25 @@ export function buildPureHtmlTopicRuntimeJs() {
     function renderMediaAndModelsView() {
       var units = CURR.lessonPlansS22107 || [];
       var plans23 = CURR.lessonPlansS23105 || [];
-      return '<div class="space-y-6">' +
-        '<section class="rounded-xl border border-[#D5B9E1] bg-white p-5 space-y-3">' +
-          '<h2 class="text-sm font-bold text-[#431853]">การใช้เทคโนโลยีและแอปพลิเคชันเพื่อการเรียนรู้ (ส22107 &amp; ส23105)</h2>' +
-          '<p class="text-xs leading-relaxed text-zinc-700">รายวิชา ส22107 กำหนดเครื่องมือวัดและประเมินผล “แบบประเมินการใช้แอปพลิเคชันเพื่อการเรียนรู้และนำเสนอผลงาน” คู่กับใบงานชุด 1.1–5.4 และแบบทดสอบออนไลน์ ส่วนรายวิชา ส23105 ใช้กระบวนการเรียนรู้แบบรวมพลัง Co-5STEPs ผสานเทคนิค Jigsaw 7 กลุ่มผู้เชี่ยวชาญ, บทบาทสมมติศาสนพิธี, สไลด์นำเสนอ, ใบงานอริยสัจ 4 และแผ่นพับศาสนาอื่นๆ</p>' +
+      return '<div class="km-page">' +
+        '<section class="km-card">' +
+          '<div class="km-card-head-soft"><h2 class="km-h2">การใช้เทคโนโลยีและแอปพลิเคชันเพื่อการเรียนรู้ (ส22107 &amp; ส23105)</h2></div>' +
+          '<div class="km-card-body"><p class="km-prose">รายวิชา ส22107 กำหนดเครื่องมือวัดและประเมินผล “แบบประเมินการใช้แอปพลิเคชันเพื่อการเรียนรู้และนำเสนอผลงาน” คู่กับใบงานชุด 1.1–5.4 และแบบทดสอบออนไลน์ ส่วนรายวิชา ส23105 ใช้กระบวนการเรียนรู้แบบรวมพลัง Co-5STEPs ผสานเทคนิค Jigsaw 7 กลุ่มผู้เชี่ยวชาญ, บทบาทสมมติศาสนพิธี, สไลด์นำเสนอ, ใบงานอริยสัจ 4 และแผ่นพับศาสนาอื่นๆ</p></div>' +
         '</section>' +
-        '<section class="overflow-hidden rounded-xl border border-[#D5B9E1] bg-white">' +
-          '<div class="border-b border-[#D5B9E1] bg-[#FAF6FB] px-5 py-3"><h2 class="text-sm font-bold text-[#431853]">ดัชนีรูปแบบการสอน สื่อ นวัตกรรม และใบงาน (1.1 – 5.4) · ส22107 แผนฯ 1–8</h2></div>' +
-          '<div class="overflow-x-auto">' +
-            '<table class="w-full text-left text-xs">' +
+        '<section class="km-card">' +
+          '<div class="km-card-head-soft"><h2 class="km-h2">ดัชนีรูปแบบการสอน สื่อ นวัตกรรม และใบงาน (1.1 – 5.4) · ส22107 แผนฯ 1–8</h2></div>' +
+          '<div class="km-table-wrap rounded-none border-0">' +
+            '<table class="km-table">' +
               '<caption class="sr-only">ดัชนีรูปแบบการสอน สื่อ นวัตกรรม และใบงาน ส22107</caption>' +
-              '<thead><tr class="border-b border-[#D5B9E1] bg-[#742B90] text-white"><th scope="col" class="px-4 py-3 whitespace-nowrap">แผนฯ</th><th scope="col" class="px-4 py-3">หน่วยการเรียนรู้</th><th scope="col" class="px-4 py-3">รูปแบบ / เทคนิคการสอน</th><th scope="col" class="px-4 py-3">ใบงาน &amp; สื่อประกอบจริงในแผนฯ</th><th scope="col" class="px-4 py-3">แหล่งเรียนรู้ที่อ้างอิง</th></tr></thead>' +
-              '<tbody class="divide-y divide-[#E7D8EF]">' +
+              '<thead><tr><th scope="col" class="whitespace-nowrap">แผนฯ</th><th scope="col">หน่วยการเรียนรู้</th><th scope="col">รูปแบบ / เทคนิคการสอน</th><th scope="col">ใบงาน &amp; สื่อประกอบจริงในแผนฯ</th><th scope="col">แหล่งเรียนรู้ที่อ้างอิง</th></tr></thead>' +
+              '<tbody>' +
                 units.map(function (u) {
-                  return '<tr class="hover:bg-[#FAF6FB]">' +
-                    '<td class="px-4 py-3 font-mono font-bold text-[#742B90] whitespace-nowrap">หน่วย ' + u.unitNumber + '</td>' +
-                    '<td class="px-4 py-3 font-bold text-[#2A0F35]">' + esc(u.title) + '</td>' +
-                    '<td class="px-4 py-3 font-medium text-[#431853]">' + esc((u.teachingModels || []).join(' + ')) + '</td>' +
-                    '<td class="px-4 py-3 text-zinc-700"><ul class="list-disc space-y-0.5 pl-4">' + (u.worksheetsAndMedia || []).map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul></td>' +
-                    '<td class="px-4 py-3 text-zinc-600">' + esc((u.sources || []).join(' / ')) + '</td>' +
+                  return '<tr>' +
+                    '<td class="font-mono font-bold text-[#742B90] whitespace-nowrap">หน่วย ' + u.unitNumber + '</td>' +
+                    '<td class="font-bold text-[#2A0F35]">' + esc(u.title) + '</td>' +
+                    '<td class="font-medium text-[#431853]">' + esc((u.teachingModels || []).join(' + ')) + '</td>' +
+                    '<td class="text-[#1F2937]"><ul class="list-disc space-y-0.5 pl-4">' + (u.worksheetsAndMedia || []).map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul></td>' +
+                    '<td class="text-zinc-600">' + esc((u.sources || []).join(' / ')) + '</td>' +
                   '</tr>';
                 }).join('') +
               '</tbody>' +
@@ -635,20 +649,20 @@ export function buildPureHtmlTopicRuntimeJs() {
           '</div>' +
         '</section>' +
 
-        '<section class="overflow-hidden rounded-xl border border-[#D5B9E1] bg-white">' +
-          '<div class="border-b border-[#D5B9E1] bg-[#FAF6FB] px-5 py-3"><h2 class="text-sm font-bold text-[#431853]">ดัชนีรูปแบบการสอน สื่อ นวัตกรรม และใบงาน · ส23105 ศาสนาฯ 6 (แผนฯ 1–10 · 6 หน่วย)</h2></div>' +
-          '<div class="overflow-x-auto">' +
-            '<table class="w-full text-left text-xs">' +
+        '<section class="km-card">' +
+          '<div class="km-card-head-soft"><h2 class="km-h2">ดัชนีรูปแบบการสอน สื่อ นวัตกรรม และใบงาน · ส23105 ศาสนาฯ 6 (แผนฯ 1–10 · 6 หน่วย)</h2></div>' +
+          '<div class="km-table-wrap rounded-none border-0">' +
+            '<table class="km-table">' +
               '<caption class="sr-only">ดัชนีรูปแบบการสอน สื่อ นวัตกรรม และใบงาน ส23105</caption>' +
-              '<thead><tr class="border-b border-[#D5B9E1] bg-[#742B90] text-white"><th scope="col" class="px-4 py-3 whitespace-nowrap">แผนฯ / หน่วย</th><th scope="col" class="px-4 py-3">เรื่อง / แผนการจัดการเรียนรู้</th><th scope="col" class="px-4 py-3">รูปแบบ / เทคนิคการสอน</th><th scope="col" class="px-4 py-3">ใบงาน &amp; สื่อประกอบจริงในแผนฯ</th><th scope="col" class="px-4 py-3">แหล่งเรียนรู้ที่อ้างอิง</th></tr></thead>' +
-              '<tbody class="divide-y divide-[#E7D8EF]">' +
+              '<thead><tr><th scope="col" class="whitespace-nowrap">แผนฯ / หน่วย</th><th scope="col">เรื่อง / แผนการจัดการเรียนรู้</th><th scope="col">รูปแบบ / เทคนิคการสอน</th><th scope="col">ใบงาน &amp; สื่อประกอบจริงในแผนฯ</th><th scope="col">แหล่งเรียนรู้ที่อ้างอิง</th></tr></thead>' +
+              '<tbody>' +
                 plans23.map(function (u) {
-                  return '<tr class="hover:bg-[#FAF6FB]">' +
-                    '<td class="px-4 py-3 font-mono font-bold text-[#742B90] whitespace-nowrap">แผนฯ ' + u.planNumber + ' (หน่วย ' + u.unitNumber + ')</td>' +
-                    '<td class="px-4 py-3 font-bold text-[#2A0F35]">' + esc(u.title) + '</td>' +
-                    '<td class="px-4 py-3 font-medium text-[#431853]">' + esc((u.teachingModels || []).join(' + ')) + '</td>' +
-                    '<td class="px-4 py-3 text-zinc-700"><ul class="list-disc space-y-0.5 pl-4">' + (u.worksheetsAndMedia || []).map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul></td>' +
-                    '<td class="px-4 py-3 text-zinc-600">' + esc((u.sources || []).join(' / ')) + '</td>' +
+                  return '<tr>' +
+                    '<td class="font-mono font-bold text-[#742B90] whitespace-nowrap">แผนฯ ' + u.planNumber + ' (หน่วย ' + u.unitNumber + ')</td>' +
+                    '<td class="font-bold text-[#2A0F35]">' + esc(u.title) + '</td>' +
+                    '<td class="font-medium text-[#431853]">' + esc((u.teachingModels || []).join(' + ')) + '</td>' +
+                    '<td class="text-[#1F2937]"><ul class="list-disc space-y-0.5 pl-4">' + (u.worksheetsAndMedia || []).map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul></td>' +
+                    '<td class="text-zinc-600">' + esc((u.sources || []).join(' / ')) + '</td>' +
                   '</tr>';
                 }).join('') +
               '</tbody>' +
@@ -662,15 +676,15 @@ export function buildPureHtmlTopicRuntimeJs() {
       var fw = CURR.frameworks;
       if (!fw) return '';
       var rubric = fw.desirableTraitRubric10 || { totalScore: 10, passRange: '', indicators: [] };
-      return '<div class="space-y-6">' +
-        '<section class="rounded-xl border border-[#D5B9E1] bg-white p-5 space-y-3">' +
-          '<div class="flex flex-wrap items-center justify-between gap-2">' +
-            '<h2 class="text-sm font-bold text-[#431853]">คุณลักษณะอันพึงประสงค์ 9 ประการ (ตามแผนการจัดการเรียนรู้โรงเรียนนครสวรรค์)</h2>' +
+      return '<div class="km-page">' +
+        '<section class="km-card">' +
+          '<div class="km-card-head-soft">' +
+            '<h2 class="km-h2">คุณลักษณะอันพึงประสงค์ 9 ประการ (ตามแผนการจัดการเรียนรู้โรงเรียนนครสวรรค์)</h2>' +
             '<span class="font-mono text-xs font-bold text-[#742B90]">8 ข้อมาตรฐาน + 1 ข้อเอกลักษณ์สถานศึกษา</span>' +
           '</div>' +
-          '<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">' +
+          '<div class="km-card-body grid gap-3 sm:grid-cols-2 lg:grid-cols-3">' +
             (fw.desirableTraits9 || []).map(function (trait, idx) {
-              return '<div class="rounded-lg border p-3 text-xs ' + (idx === 8 ? 'border-[#742B90] bg-[#F4ECF7]' : 'border-[#E7D8EF] bg-[#FAF6FB]') + '">' +
+              return '<div class="km-subcard text-xs ' + (idx === 8 ? '!border-[#742B90] !bg-[#F4ECF7]' : '') + '">' +
                 '<span class="font-mono font-bold text-[#742B90] tabular-nums">ข้อ ' + (idx + 1) + '</span>' +
                 '<div class="mt-1 font-bold text-[#2A0F35]">' + esc(trait) + '</div>' +
               '</div>';
@@ -678,30 +692,32 @@ export function buildPureHtmlTopicRuntimeJs() {
           '</div>' +
         '</section>' +
 
-        '<section class="overflow-hidden rounded-xl border border-[#D5B9E1] bg-white">' +
-          '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#D5B9E1] bg-[#FAF6FB] px-5 py-3">' +
-            '<h2 class="text-sm font-bold text-[#431853]">เกณฑ์การประเมินคุณลักษณะอันพึงประสงค์ / จิตพิสัย (เต็ม ' + rubric.totalScore + ' คะแนน)</h2>' +
+        '<section class="km-card">' +
+          '<div class="km-card-head-soft">' +
+            '<h2 class="km-h2">เกณฑ์การประเมินคุณลักษณะอันพึงประสงค์ / จิตพิสัย (เต็ม ' + rubric.totalScore + ' คะแนน)</h2>' +
             '<span class="text-xs font-bold text-emerald-700">เกณฑ์ผ่าน: ' + esc(rubric.passRange) + '</span>' +
           '</div>' +
           '<div class="border-b border-[#E7D8EF] bg-white px-5 py-2.5 text-xs text-[#431853]">' +
             '<span class="font-bold">เกณฑ์การตัดสิน (รวม 10 คะแนน):</span>' +
             '<span class="ml-1.5 font-mono">8–10 ดีมาก · 6–7 ดี · 4–5 พอใช้ · 2–3 ปรับปรุง · ผ่านเกณฑ์: 6–10 คะแนน</span>' +
           '</div>' +
-          '<div class="grid gap-6 p-5 lg:grid-cols-2">' +
+          '<div class="km-card-body grid gap-5 lg:grid-cols-2">' +
             (rubric.indicators || []).map(function (ind) {
-              return '<div class="overflow-hidden rounded-lg border border-[#D5B9E1]">' +
-                '<div class="flex items-center justify-between bg-[#742B90] px-4 py-2.5 text-xs font-bold text-white">' +
+              return '<div class="km-card">' +
+                '<div class="km-card-head py-2.5 text-xs font-bold">' +
                   '<span>ด้านที่ประเมิน: ' + esc(ind.name) + '</span>' +
                   '<span class="font-mono tabular-nums">เต็ม ' + ind.maxScore + ' คะแนน · เกณฑ์ 4 ระดับ</span>' +
                 '</div>' +
-                '<table class="w-full text-left text-xs">' +
-                  '<caption class="sr-only">เกณฑ์ประเมินด้าน ' + esc(ind.name) + '</caption>' +
-                  '<thead class="sr-only"><tr><th scope="col">ระดับคะแนน</th><th scope="col">เกณฑ์การประเมิน</th></tr></thead>' +
-                  '<tbody class="divide-y divide-[#E7D8EF]">' +
-                  (ind.criteria || []).map(function (c) {
-                    return '<tr><th scope="row" class="w-24 px-3 py-2 text-center font-mono font-bold text-[#742B90] tabular-nums whitespace-nowrap">ระดับ ' + c.score + '</th><td class="px-3 py-2 text-zinc-800">' + esc(c.desc) + '</td></tr>';
-                  }).join('') +
-                '</tbody></table>' +
+                '<div class="km-table-wrap rounded-none border-0">' +
+                  '<table class="km-table">' +
+                    '<caption class="sr-only">เกณฑ์ประเมินด้าน ' + esc(ind.name) + '</caption>' +
+                    '<thead class="sr-only"><tr><th scope="col">ระดับคะแนน</th><th scope="col">เกณฑ์การประเมิน</th></tr></thead>' +
+                    '<tbody>' +
+                    (ind.criteria || []).map(function (c) {
+                      return '<tr><th scope="row" class="w-24 text-center font-mono font-bold text-[#742B90] tabular-nums whitespace-nowrap">ระดับ ' + c.score + '</th><td class="text-[#1F2937]">' + esc(c.desc) + '</td></tr>';
+                    }).join('') +
+                  '</tbody></table>' +
+                '</div>' +
               '</div>';
             }).join('') +
           '</div>' +
@@ -712,15 +728,15 @@ export function buildPureHtmlTopicRuntimeJs() {
     function renderCompetencyAndActivitiesView() {
       var activitySlots = (state.schedule || []).filter(function (s) { return s.isActivity || s.subjectCode === 'ส20232'; });
       var fw = CURR.frameworks || {};
-      return '<div class="space-y-6">' +
-        '<section class="overflow-hidden rounded-xl border border-[#D5B9E1] bg-white">' +
-          '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#D5B9E1] bg-[#FAF6FB] px-5 py-3">' +
-            '<h2 class="text-sm font-bold text-[#431853]">คาบกิจกรรมพัฒนาผู้เรียน รายวิชาเพิ่มเติม และโฮมรูม (จากตารางสอน 2/2569)</h2>' +
-            '<button type="button" data-nav="home-schedule" class="text-xs font-bold text-[#742B90] hover:underline">ดูตารางสอนเต็ม →</button>' +
+      return '<div class="km-page">' +
+        '<section class="km-card">' +
+          '<div class="km-card-head-soft">' +
+            '<h2 class="km-h2">คาบกิจกรรมพัฒนาผู้เรียน รายวิชาเพิ่มเติม และโฮมรูม (จากตารางสอน 2/2569)</h2>' +
+            '<button type="button" data-nav="home-schedule" class="km-btn-secondary">ดูตารางสอนเต็ม →</button>' +
           '</div>' +
-          '<div class="grid gap-3 p-5 sm:grid-cols-2 lg:grid-cols-3">' +
+          '<div class="km-card-body grid gap-3 sm:grid-cols-2 lg:grid-cols-3">' +
             activitySlots.map(function (sl) {
-              return '<div class="rounded-lg border border-[#D5B9E1] bg-[#FAF6FB]/75 p-3.5 text-xs">' +
+              return '<div class="km-subcard text-xs">' +
                 '<div class="flex items-center justify-between font-mono font-bold text-[#742B90]"><span>วัน' + esc(sl.day) + ' · คาบ ' + sl.period + '</span><span class="tabular-nums">' + esc(sl.timeRange) + '</span></div>' +
                 '<div class="mt-1.5 text-sm font-bold text-[#2A0F35]">' + esc(sl.subjectCode) + ' · ' + esc(sl.subjectName) + '</div>' +
                 '<div class="mt-0.5 text-zinc-600">' + esc(sl.classroom) + (sl.room ? ' · ห้อง ' + esc(sl.room) : '') + '</div>' +
@@ -729,11 +745,11 @@ export function buildPureHtmlTopicRuntimeJs() {
           '</div>' +
         '</section>' +
 
-        '<section class="rounded-xl border border-[#D5B9E1] bg-white p-5 space-y-3">' +
-          '<h2 class="border-b border-[#E7D8EF] pb-2.5 text-sm font-bold text-[#431853]">สมรรถนะสำคัญของผู้เรียน 5 ประการ ที่บูรณาการในแผนฯ ส22107 และ ส23105</h2>' +
-          '<div class="grid gap-3 md:grid-cols-2">' +
+        '<section class="km-card">' +
+          '<div class="km-card-head-soft"><h2 class="km-h2">สมรรถนะสำคัญของผู้เรียน 5 ประการ ที่บูรณาการในแผนฯ ส22107 และ ส23105</h2></div>' +
+          '<div class="km-card-body grid gap-3 md:grid-cols-2">' +
             (fw.coreCompetencies5 || []).map(function (comp, idx) {
-              return '<div class="rounded-lg border border-[#E7D8EF] bg-[#FAF6FB] p-4 text-xs"><div class="font-bold text-[#742B90]">' + (idx + 1) + '. ' + esc(comp.name) + '</div><p class="mt-1 leading-relaxed text-zinc-700">' + esc(comp.detail) + '</p></div>';
+              return '<div class="km-subcard p-4 text-xs"><div class="font-bold text-[#742B90]">' + (idx + 1) + '. ' + esc(comp.name) + '</div><p class="km-prose mt-1 text-xs">' + esc(comp.detail) + '</p></div>';
             }).join('') +
           '</div>' +
         '</section>' +
@@ -744,35 +760,37 @@ export function buildPureHtmlTopicRuntimeJs() {
       var plcSlots = (state.schedule || []).filter(function (s) { return String(s.subjectCode || '').indexOf('PLC') >= 0; });
       var sup = CURR.supervision || {};
       var s23 = CURR.syllabusS23105 || {};
-      return '<div class="space-y-6">' +
-        '<section class="grid gap-6 lg:grid-cols-12">' +
-          '<div class="rounded-xl border border-[#D5B9E1] bg-white p-5 lg:col-span-5 space-y-3">' +
-            '<h2 class="border-b border-[#E7D8EF] pb-2.5 text-sm font-bold text-[#431853]">คาบปฏิบัติการ PLC ประจำสัปดาห์</h2>' +
-            (plcSlots.length > 0
-              ? plcSlots.map(function (sl) {
-                  return '<div class="rounded-lg border border-[#D5B9E1] bg-[#FAF6FB] p-4 text-xs">' +
-                    '<div class="font-mono font-bold text-[#742B90]">ทุกวัน' + esc(sl.day) + ' · คาบที่ ' + sl.period + ' (' + esc(sl.timeRange) + ')</div>' +
-                    '<div class="mt-1 text-sm font-bold text-[#2A0F35]">' + esc(sl.subjectName) + '</div>' +
-                    '<div class="mt-0.5 text-zinc-600">' + esc(sl.classroom) + '</div>' +
-                  '</div>';
-                }).join('')
-              : '<div class="text-xs text-zinc-500">ทุกวันศุกร์ คาบที่ 5 (12:15–13:10)</div>') +
-            '<div class="rounded-lg border border-[#E7D8EF] bg-white p-4 text-xs">' +
-              '<div class="font-bold text-[#431853]">คณะครูผู้ร่วมสอนและนิเทศในกลุ่มสาระฯ</div>' +
-              '<ul class="mt-2 space-y-1 text-zinc-700">' +
-                '<li>• หัวหน้ากลุ่มสาระฯ / ผู้ตรวจแผน: <span class="font-semibold text-[#2A0F35]">' + esc(sup.evaluatorName) + '</span></li>' +
-                (s23.teachers || []).map(function (t) { return '<li>• ทีมผู้สอน ส23105: <span class="font-semibold text-[#2A0F35]">' + esc(t) + '</span></li>'; }).join('') +
-              '</ul>' +
+      return '<div class="km-page">' +
+        '<section class="grid gap-5 lg:grid-cols-12">' +
+          '<div class="km-card lg:col-span-5">' +
+            '<div class="km-card-head-soft"><h2 class="km-h2">คาบปฏิบัติการ PLC ประจำสัปดาห์</h2></div>' +
+            '<div class="km-card-body space-y-3">' +
+              (plcSlots.length > 0
+                ? plcSlots.map(function (sl) {
+                    return '<div class="km-subcard p-4 text-xs">' +
+                      '<div class="font-mono font-bold text-[#742B90]">ทุกวัน' + esc(sl.day) + ' · คาบที่ ' + sl.period + ' (' + esc(sl.timeRange) + ')</div>' +
+                      '<div class="mt-1 text-sm font-bold text-[#2A0F35]">' + esc(sl.subjectName) + '</div>' +
+                      '<div class="mt-0.5 text-zinc-600">' + esc(sl.classroom) + '</div>' +
+                    '</div>';
+                  }).join('')
+                : '<div class="text-xs text-zinc-500">ทุกวันศุกร์ คาบที่ 5 (12:15–13:10)</div>') +
+              '<div class="km-subcard bg-white p-4 text-xs">' +
+                '<div class="km-h3">คณะครูผู้ร่วมสอนและนิเทศในกลุ่มสาระฯ</div>' +
+                '<ul class="mt-2 space-y-1 text-[#1F2937]">' +
+                  '<li>• หัวหน้ากลุ่มสาระฯ / ผู้ตรวจแผน: <span class="font-semibold text-[#2A0F35]">' + esc(sup.evaluatorName) + '</span></li>' +
+                  (s23.teachers || []).map(function (t) { return '<li>• ทีมผู้สอน ส23105: <span class="font-semibold text-[#2A0F35]">' + esc(t) + '</span></li>'; }).join('') +
+                '</ul>' +
+              '</div>' +
             '</div>' +
           '</div>' +
 
-          '<div class="rounded-xl border border-[#D5B9E1] bg-white p-5 lg:col-span-7 space-y-3">' +
-            '<h2 class="border-b border-[#E7D8EF] pb-2.5 text-sm font-bold text-[#431853]">กรอบแลกเปลี่ยนเรียนรู้เชิงวิชาชีพ (PLC) อ้างอิงข้อมูลจริง</h2>' +
-            '<div class="grid gap-3 sm:grid-cols-2 text-xs">' +
-              '<div class="rounded-lg border border-[#E7D8EF] bg-[#FAF6FB] p-3.5"><div class="font-bold text-[#742B90]">1. Plan (ร่วมวางแผน)</div><p class="mt-1 text-zinc-700">ร่วมจัดทำโครงการสอน ส23105 ทั้ง 3 ครูผู้สอน และจัดทำแผนฯ ส22107 ครบ 8 หน่วย</p></div>' +
-              '<div class="rounded-lg border border-[#E7D8EF] bg-[#FAF6FB] p-3.5"><div class="font-bold text-[#742B90]">2. Do (นำสู่ชั้นเรียน)</div><p class="mt-1 text-zinc-700">จัดการเรียนรู้เชิงรุกด้วยรูปแบบ 5 STEPs, 5E, Roundrobin, CIPPA Jigsaw และ 4 MAT</p></div>' +
-              '<div class="rounded-lg border border-[#E7D8EF] bg-[#FAF6FB] p-3.5"><div class="font-bold text-[#742B90]">3. Check (ตรวจสอบผล)</div><p class="mt-1 text-zinc-700">หัวหน้ากลุ่มสาระฯ ตรวจประเมินแผนฯ ได้ 29 / 30 (ดีมาก) เมื่อ 22 ต.ค. 2569</p></div>' +
-              '<div class="rounded-lg border border-[#E7D8EF] bg-[#FAF6FB] p-3.5"><div class="font-bold text-[#742B90]">4. Act (เติมเต็มหลักฐาน)</div><p class="mt-1 text-zinc-700">เพิ่มหลักฐานประกอบแผนฯ ข้อ 10 ให้ครบทั้ง 8 หน่วย (จากระดับ 2 สู่ระดับ 3) และติดตามส่งงานนักเรียน</p></div>' +
+          '<div class="km-card lg:col-span-7">' +
+            '<div class="km-card-head-soft"><h2 class="km-h2">กรอบแลกเปลี่ยนเรียนรู้เชิงวิชาชีพ (PLC) อ้างอิงข้อมูลจริง</h2></div>' +
+            '<div class="km-card-body grid gap-3 sm:grid-cols-2 text-xs">' +
+              '<div class="km-subcard p-3.5"><div class="font-bold text-[#742B90]">1. Plan (ร่วมวางแผน)</div><p class="km-prose mt-1 text-xs">ร่วมจัดทำโครงการสอน ส23105 ทั้ง 3 ครูผู้สอน และจัดทำแผนฯ ส22107 ครบ 8 หน่วย</p></div>' +
+              '<div class="km-subcard p-3.5"><div class="font-bold text-[#742B90]">2. Do (นำสู่ชั้นเรียน)</div><p class="km-prose mt-1 text-xs">จัดการเรียนรู้เชิงรุกด้วยรูปแบบ 5 STEPs, 5E, Roundrobin, CIPPA Jigsaw และ 4 MAT</p></div>' +
+              '<div class="km-subcard p-3.5"><div class="font-bold text-[#742B90]">3. Check (ตรวจสอบผล)</div><p class="km-prose mt-1 text-xs">หัวหน้ากลุ่มสาระฯ ตรวจประเมินแผนฯ ได้ 29 / 30 (ดีมาก) เมื่อ 22 ต.ค. 2569</p></div>' +
+              '<div class="km-subcard p-3.5"><div class="font-bold text-[#742B90]">4. Act (เติมเต็มหลักฐาน)</div><p class="km-prose mt-1 text-xs">เพิ่มหลักฐานประกอบแผนฯ ข้อ 10 ให้ครบทั้ง 8 หน่วย (จากระดับ 2 สู่ระดับ 3) และติดตามส่งงานนักเรียน</p></div>' +
             '</div>' +
           '</div>' +
         '</section>' +
@@ -780,23 +798,25 @@ export function buildPureHtmlTopicRuntimeJs() {
     }
 
     function renderResearchCarView(topic) {
-      return '<div class="space-y-6">' +
+      return '<div class="km-page">' +
         '<section class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900">' +
           '<div class="font-bold">หมายเหตุข้อมูลจริง (ความโปร่งใสของหลักฐาน):</div>' +
           '<p class="mt-1 leading-relaxed">เอกสารต้นฉบับ 4 ฉบับ (แผนฯ ส22107 89 น., โครงการสอน ส22107, โครงการสอน ส23105 และแผนฯ ส23105 62 น.) ยังไม่ได้แนบรายงานวิจัยในชั้นเรียนฉบับสมบูรณ์ ระบบจึงแสดงกรอบข้อมูลพื้นฐานของชั้นเรียนจริงและโครงสร้าง K:P:A จากโครงการสอนโดยไม่จำลองสถิติสมมติ ท่านสามารถกด “แก้ไขข้อมูล” เพื่อแนบไฟล์ PDF รายงาน CAR หรือผลคะแนนก่อน-หลังเรียนจริงได้ทันที</p>' +
         '</section>' +
         '<div class="grid gap-4 md:grid-cols-3 text-xs">' +
-          '<div class="rounded-xl border border-[#D5B9E1] bg-white p-4"><div class="text-zinc-500">กลุ่มเป้าหมายวิจัย</div><div class="mt-1 font-bold text-[#2A0F35]">นักเรียน ม.2/1 – ม.2/12 (ส22107) และ ม.3/6 – ม.3/10 (ส23105)</div></div>' +
-          '<div class="rounded-xl border border-[#D5B9E1] bg-white p-4"><div class="text-zinc-500">นวัตกรรมและกระบวนการที่ใช้ทดลอง</div><div class="mt-1 font-bold text-[#742B90]">5 STEPs · 5E · Roundrobin · CIPPA Jigsaw · 4 MAT 8 ขั้น · Co-5STEPs + Jigsaw 7 กลุ่ม</div></div>' +
-          '<div class="rounded-xl border border-[#D5B9E1] bg-white p-4"><div class="text-zinc-500">เครื่องมือวัดผลฐานจากโครงการสอน</div><div class="mt-1 font-bold text-[#2A0F35]">70 : 30 (K:P:A = 60:20:20) · ใบงาน 1.1–5.4, อริยสัจ 4, แผ่นพับ &amp; แบบทดสอบ</div></div>' +
+          '<div class="km-card km-card-body"><div class="km-meta-label">กลุ่มเป้าหมายวิจัย</div><div class="km-meta-value mt-1">นักเรียน ม.2/1 – ม.2/12 (ส22107) และ ม.3/6 – ม.3/10 (ส23105)</div></div>' +
+          '<div class="km-card km-card-body"><div class="km-meta-label">นวัตกรรมและกระบวนการที่ใช้ทดลอง</div><div class="km-meta-value mt-1 text-[#742B90]">5 STEPs · 5E · Roundrobin · CIPPA Jigsaw · 4 MAT 8 ขั้น · Co-5STEPs + Jigsaw 7 กลุ่ม</div></div>' +
+          '<div class="km-card km-card-body"><div class="km-meta-label">เครื่องมือวัดผลฐานจากโครงการสอน</div><div class="km-meta-value mt-1">70 : 30 (K:P:A = 60:20:20) · ใบงาน 1.1–5.4, อริยสัจ 4, แผ่นพับ &amp; แบบทดสอบ</div></div>' +
         '</div>' +
-        '<section class="rounded-xl border border-[#D5B9E1] bg-white p-5 space-y-3">' +
-          '<h2 class="text-sm font-bold text-[#431853]">จุดพัฒนาที่ค้นพบจากหลักฐานจริง (' + esc(topic.menuTitle) + ')</h2>' +
-          '<ul class="list-disc space-y-1.5 pl-5 text-xs leading-relaxed text-zinc-800">' +
-            '<li>ติดตามการส่งภาระงานนักเรียน ส22107 (4 รายการ) และ ส23105 (3 ชิ้นงาน) เพื่อป้องกันผลการเรียน “ร” ตามประกาศโครงการสอน</li>' +
-            '<li>ยกระดับความครบถ้วนของหลักฐานประกอบแผน (สื่อ ใบกิจกรรม เครื่องมือวัดผล) ในเกณฑ์ข้อ 10 จาก 2/3 เป็น 3/3 คะแนน</li>' +
-            '<li>เตรียมผลเปรียบเทียบคะแนนก่อนสอบกลางภาค–ปลายภาค (20/20/20/10/30) หลังสิ้นสุดภาคเรียนที่ 2/2569</li>' +
-          '</ul>' +
+        '<section class="km-card">' +
+          '<div class="km-card-head-soft"><h2 class="km-h2">จุดพัฒนาที่ค้นพบจากหลักฐานจริง (' + esc(topic.menuTitle) + ')</h2></div>' +
+          '<div class="km-card-body">' +
+            '<ul class="km-prose list-disc space-y-1.5 pl-5 text-xs">' +
+              '<li>ติดตามการส่งภาระงานนักเรียน ส22107 (4 รายการ) และ ส23105 (3 ชิ้นงาน) เพื่อป้องกันผลการเรียน “ร” ตามประกาศโครงการสอน</li>' +
+              '<li>ยกระดับความครบถ้วนของหลักฐานประกอบแผน (สื่อ ใบกิจกรรม เครื่องมือวัดผล) ในเกณฑ์ข้อ 10 จาก 2/3 เป็น 3/3 คะแนน</li>' +
+              '<li>เตรียมผลเปรียบเทียบคะแนนก่อนสอบกลางภาค–ปลายภาค (20/20/20/10/30) หลังสิ้นสุดภาคเรียนที่ 2/2569</li>' +
+            '</ul>' +
+          '</div>' +
         '</section>' +
       '</div>';
     }
@@ -806,15 +826,15 @@ export function buildPureHtmlTopicRuntimeJs() {
       var sch = state.schedule || [];
       var sup = CURR.supervision || {};
       var totalWlHours = wl.reduce(function (s, w) { return s + (Number(w.hoursPerWeek) || 0); }, 0);
-      return '<div class="space-y-6">' +
+      return '<div class="km-page">' +
         '<section class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900">' +
           '<div class="font-bold">ขอบเขตข้อมูลตามเอกสารจริง:</div>' +
           '<p class="mt-1">หน้านี้เชื่อมโยงข้อมูลภาระงานสอนจริงตามตารางสอน (' + sch.length + ' รายการ · ' + totalWlHours + ' ชม./สัปดาห์) และผลตรวจแผนฯ จริง (' + sup.totalScore + '/' + sup.maxTotalScore + ') เข้ากับกรอบมาตรฐานตำแหน่งครู (ว9/2564) · สามารถกด “แก้ไขข้อมูล” เพื่ออัปโหลดไฟล์ วPA 1/ส และ วPA 2/ส ได้</p>' +
         '</section>' +
         '<div class="grid gap-4 md:grid-cols-3">' +
-          '<div class="rounded-xl border border-[#D5B9E1] bg-white p-5 space-y-2"><div class="font-mono text-xs font-bold text-[#742B90]">ส่วนที่ 1 · ภาระงานตาม ก.ค.ศ.</div><h2 class="text-sm font-bold text-[#2A0F35]">ชั่วโมงสอนและงานสนับสนุน (' + totalWlHours + ' ชม./สัปดาห์)</h2><ul class="space-y-1 text-xs text-zinc-700">' + wl.map(function (w) { return '<li>• ' + esc(w.taskTitle) + ': <strong class="tabular-nums">' + w.hoursPerWeek + ' ชม.</strong></li>'; }).join('') + '</ul></div>' +
-          '<div class="rounded-xl border border-[#D5B9E1] bg-white p-5 space-y-2"><div class="font-mono text-xs font-bold text-[#742B90]">ส่วนที่ 2 · งานตามมาตรฐานตำแหน่ง</div><h2 class="text-sm font-bold text-[#2A0F35]">การปฏิบัติงานตามกรอบ วPA (ว9/2564)</h2><p class="text-xs leading-relaxed text-zinc-700">ผ่านการอนุมัติโครงการสอน ส22107 / ส23105 และผลตรวจแผนการจัดการเรียนรู้ ' + sup.totalScore + '/' + sup.maxTotalScore + ' (เฉลี่ย ' + Number(sup.averageScore || 0).toFixed(2) + ' · ระดับ' + esc(sup.qualityLevel) + ')</p></div>' +
-          '<div class="rounded-xl border border-[#D5B9E1] bg-white p-5 space-y-2"><div class="font-mono text-xs font-bold text-[#742B90]">ส่วนที่ 3 · ประเด็นท้าทาย (กรอบเชื่อมโยง)</div><h2 class="text-sm font-bold text-[#2A0F35]">การเรียนรู้เชิงรุก 5E · CIPPA · 4 MAT</h2><p class="text-xs leading-relaxed text-zinc-700">เชื่อมการใช้แอปพลิเคชันเพื่อการเรียนรู้และนำเสนอผลงาน + ใบงาน 1.1–5.4 ในรายวิชา ส22107 ม.2 และ ส23105 ม.3</p></div>' +
+          '<div class="km-card km-card-body space-y-2"><div class="km-meta-label font-mono text-[#742B90]">ส่วนที่ 1 · ภาระงานตาม ก.ค.ศ.</div><h2 class="km-h2">ชั่วโมงสอนและงานสนับสนุน (' + totalWlHours + ' ชม./สัปดาห์)</h2><ul class="space-y-1 text-xs text-[#1F2937]">' + wl.map(function (w) { return '<li>• ' + esc(w.taskTitle) + ': <strong class="tabular-nums">' + w.hoursPerWeek + ' ชม.</strong></li>'; }).join('') + '</ul></div>' +
+          '<div class="km-card km-card-body space-y-2"><div class="km-meta-label font-mono text-[#742B90]">ส่วนที่ 2 · งานตามมาตรฐานตำแหน่ง</div><h2 class="km-h2">การปฏิบัติงานตามกรอบ วPA (ว9/2564)</h2><p class="km-prose text-xs">ผ่านการอนุมัติโครงการสอน ส22107 / ส23105 และผลตรวจแผนการจัดการเรียนรู้ ' + sup.totalScore + '/' + sup.maxTotalScore + ' (เฉลี่ย ' + Number(sup.averageScore || 0).toFixed(2) + ' · ระดับ' + esc(sup.qualityLevel) + ')</p></div>' +
+          '<div class="km-card km-card-body space-y-2"><div class="km-meta-label font-mono text-[#742B90]">ส่วนที่ 3 · ประเด็นท้าทาย (กรอบเชื่อมโยง)</div><h2 class="km-h2">การเรียนรู้เชิงรุก 5E · CIPPA · 4 MAT</h2><p class="km-prose text-xs">เชื่อมการใช้แอปพลิเคชันเพื่อการเรียนรู้และนำเสนอผลงาน + ใบงาน 1.1–5.4 ในรายวิชา ส22107 ม.2 และ ส23105 ม.3</p></div>' +
         '</div>' +
       '</div>';
     }
@@ -826,35 +846,37 @@ export function buildPureHtmlTopicRuntimeJs() {
       if (!activePdf) return '';
       var totalPages = pdfDocs.reduce(function (s, d) { return s + (Number(d.pageCount) || 0); }, 0);
 
-      return '<div class="space-y-6">' +
-        '<section class="rounded-xl border border-[#D5B9E1] bg-white p-5 space-y-4">' +
-          '<div class="flex flex-wrap items-center justify-between gap-2">' +
-            '<div><h2 class="text-sm font-bold text-[#431853]">คลังเอกสาร PDF ต้นฉบับจริง (ครบทั้ง ' + pdfDocs.length + ' ฉบับ · รวม ' + totalPages + ' หน้า)</h2><p class="text-xs text-zinc-600">เลือกเอกสารเพื่อเปิดอ่านตัวอย่างฉบับเต็มภายในหน้านี้ หรือเปิด/ดาวน์โหลดไฟล์ต้นฉบับ</p></div>' +
+      return '<div class="km-page">' +
+        '<section class="km-card">' +
+          '<div class="km-card-head-soft">' +
+            '<div><h2 class="km-h2">คลังเอกสาร PDF ต้นฉบับจริง (ครบทั้ง ' + pdfDocs.length + ' ฉบับ · รวม ' + totalPages + ' หน้า)</h2><p class="text-xs text-zinc-600">เลือกเอกสารเพื่อเปิดอ่านตัวอย่างฉบับเต็มภายในหน้านี้ หรือเปิด/ดาวน์โหลดไฟล์ต้นฉบับ</p></div>' +
             '<span class="font-mono text-xs font-bold text-[#742B90] tabular-nums">' + pdfDocs.length + ' ไฟล์ · ' + totalPages + ' หน้า</span>' +
           '</div>' +
-          '<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">' +
-            pdfDocs.map(function (doc) {
-              var isActive = doc.id === activePdf.id;
-              return '<button type="button" data-archive-pdf="' + esc(doc.id) + '" class="flex flex-col justify-between rounded-xl border p-4 text-left transition ' +
-                (isActive ? 'border-[#742B90] bg-[#742B90] text-white' : 'border-[#D5B9E1] bg-[#FAF6FB] text-[#2A0F35] hover:border-[#814297] hover:bg-[#F4ECF7]') + '">' +
-                '<span class="block">' +
-                  '<span class="flex items-center justify-between gap-2 text-[11px] font-mono ' + (isActive ? 'text-[#FDE68A]' : 'text-[#742B90]') + '"><span>' + esc(doc.subjectCode) + '</span><span class="tabular-nums">' + doc.pageCount + ' หน้า</span></span>' +
-                  '<span class="mt-1.5 block text-sm font-bold leading-snug">' + esc(doc.shortTitle) + '</span>' +
-                  '<span class="mt-1 block text-[11px] leading-relaxed ' + (isActive ? 'text-white/90' : 'text-zinc-600') + '">' + esc(doc.summary) + '</span>' +
-                '</span>' +
-                '<span class="mt-3 block text-[11px] font-bold ' + (isActive ? 'text-[#FDE68A]' : 'text-[#742B90]') + '">' + (isActive ? 'กำลังแสดงเอกสารนี้' : 'คลิกเพื่อเปิดอ่าน →') + '</span>' +
-              '</button>';
-            }).join('') +
+          '<div class="km-card-body space-y-4">' +
+            '<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">' +
+              pdfDocs.map(function (doc) {
+                var isActive = doc.id === activePdf.id;
+                return '<button type="button" data-archive-pdf="' + esc(doc.id) + '" class="flex flex-col justify-between rounded-xl border p-4 text-left transition ' +
+                  (isActive ? 'border-[#742B90] bg-[#742B90] text-white' : 'border-[#D5B9E1] bg-[#FAF6FB] text-[#2A0F35] hover:border-[#814297] hover:bg-[#F4ECF7]') + '">' +
+                  '<span class="block">' +
+                    '<span class="flex items-center justify-between gap-2 text-[11px] font-mono ' + (isActive ? 'text-[#FDE68A]' : 'text-[#742B90]') + '"><span>' + esc(doc.subjectCode) + '</span><span class="tabular-nums">' + doc.pageCount + ' หน้า</span></span>' +
+                    '<span class="mt-1.5 block text-sm font-bold leading-snug">' + esc(doc.shortTitle) + '</span>' +
+                    '<span class="mt-1 block text-[11px] leading-relaxed ' + (isActive ? 'text-white/90' : 'text-zinc-600') + '">' + esc(doc.summary) + '</span>' +
+                  '</span>' +
+                  '<span class="mt-3 block text-[11px] font-bold ' + (isActive ? 'text-[#FDE68A]' : 'text-[#742B90]') + '">' + (isActive ? 'กำลังแสดงเอกสารนี้' : 'คลิกเพื่อเปิดอ่าน →') + '</span>' +
+                '</button>';
+              }).join('') +
+            '</div>' +
+            renderPdfEmbedBox(activePdf.url, activePdf.title) +
           '</div>' +
-          renderPdfEmbedBox(activePdf.url, activePdf.title) +
         '</section>' +
 
-        '<section class="rounded-xl border border-[#D5B9E1] bg-white p-5 space-y-3">' +
-          '<h2 class="text-sm font-bold text-[#431853]">สรุปรายงานความพร้อมเอกสาร T-SAR ภาคเรียนที่ 2/2569 (อ้างอิงเฉพาะข้อมูลที่มีอยู่จริง)</h2>' +
-          '<div class="grid gap-3 sm:grid-cols-3 text-xs">' +
-            '<div class="rounded-lg border border-[#E7D8EF] bg-[#FAF6FB] p-3.5"><div class="font-bold text-[#742B90]">1. หลักสูตร &amp; แผนการสอน</div><p class="mt-1 text-zinc-700">มีโครงการสอนและแผนฯ ส22107 ครบ 8 หน่วย กับ ส23105 ครบ 6 หน่วย 10 แผนฯ ผ่านการตรวจ 29/30 ทั้ง 2 วิชา</p></div>' +
-            '<div class="rounded-lg border border-[#E7D8EF] bg-[#FAF6FB] p-3.5"><div class="font-bold text-[#742B90]">2. ตารางสอน &amp; ภาระงาน</div><p class="mt-1 text-zinc-700">ปฏิบัติการสอน 17 คาบหลัก (ส22107: 12 คาบ, ส23105: 5 คาบ) + ส20232 (1) + กิจกรรม/PLC/โฮมรูม (4)</p></div>' +
-            '<div class="rounded-lg border border-[#E7D8EF] bg-[#FAF6FB] p-3.5"><div class="font-bold text-[#742B90]">3. เอกสารประกอบรอบสิ้นภาค</div><p class="mt-1 text-zinc-700">รออัปโหลดรายงานวิจัย CAR ฉบับสมบูรณ์, ผลสัมฤทธิ์ปลายภาค และแบบ วPA 2/ส หลังปิดภาคเรียน 2/2569</p></div>' +
+        '<section class="km-card">' +
+          '<div class="km-card-head-soft"><h2 class="km-h2">สรุปรายงานความพร้อมเอกสาร T-SAR ภาคเรียนที่ 2/2569 (อ้างอิงเฉพาะข้อมูลที่มีอยู่จริง)</h2></div>' +
+          '<div class="km-card-body grid gap-3 sm:grid-cols-3 text-xs">' +
+            '<div class="km-subcard p-3.5"><div class="font-bold text-[#742B90]">1. หลักสูตร &amp; แผนการสอน</div><p class="km-prose mt-1 text-xs">มีโครงการสอนและแผนฯ ส22107 ครบ 8 หน่วย กับ ส23105 ครบ 6 หน่วย 10 แผนฯ ผ่านการตรวจ 29/30 ทั้ง 2 วิชา</p></div>' +
+            '<div class="km-subcard p-3.5"><div class="font-bold text-[#742B90]">2. ตารางสอน &amp; ภาระงาน</div><p class="km-prose mt-1 text-xs">ปฏิบัติการสอน 17 คาบหลัก (ส22107: 12 คาบ, ส23105: 5 คาบ) + ส20232 (1) + กิจกรรม/PLC/โฮมรูม (4)</p></div>' +
+            '<div class="km-subcard p-3.5"><div class="font-bold text-[#742B90]">3. เอกสารประกอบรอบสิ้นภาค</div><p class="km-prose mt-1 text-xs">รออัปโหลดรายงานวิจัย CAR ฉบับสมบูรณ์, ผลสัมฤทธิ์ปลายภาค และแบบ วPA 2/ส หลังปิดภาคเรียน 2/2569</p></div>' +
           '</div>' +
         '</section>' +
       '</div>';
@@ -1616,67 +1638,70 @@ export function buildPureHtmlTopicRuntimeJs() {
       var folders = (DRIVE_FOLDERS_CFG && DRIVE_FOLDERS_CFG.folders) || [];
       var headerTitle = (initialFolder && initialFolder.title) || 'คลังเอกสารและภาพหลักฐาน';
       var headerSelectorHtml = embedded ? '' :
-        '<div class="mb-5 flex flex-col gap-3 rounded-xl border border-[#E7D8EF] bg-[#FAF6FB] px-4 py-3 md:flex-row md:items-center md:justify-between">' +
-          '<div class="flex items-center gap-3 min-w-0">' +
-            '<span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#742B90] to-[#9A5DAE] text-[#FDE68A] shadow-xs">' + svgIcon('folder-open', 'h-5 w-5') + '</span>' +
-            '<div class="min-w-0">' +
-              '<h1 data-ddi-heading class="font-display truncate text-base sm:text-lg font-bold text-[#431853]">' + esc(headerTitle) + '</h1>' +
-              '<p class="mt-0.5 text-xs text-[#6B4A7A]">แสดงรายการเอกสารและภาพหลักฐานของโฟลเดอร์ที่เลือก</p>' +
+        '<header class="km-hero">' +
+          '<div class="km-hero-head">' +
+            '<div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">' +
+              '<div class="flex min-w-0 flex-1 items-start gap-3.5">' +
+                '<span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/15 text-[#FDE68A] ring-1 ring-white/25 shadow-sm">' + svgIcon('folder-open', 'h-6 w-6') + '</span>' +
+                '<div class="min-w-0 flex-1">' +
+                  '<div class="km-hero-eyebrow">GOOGLE DRIVE · EVIDENCE REGISTRY</div>' +
+                  '<h1 data-ddi-heading class="km-hero-title">' + esc(headerTitle) + '</h1>' +
+                  '<p class="km-hero-sub">แสดงรายการเอกสารและภาพหลักฐานของโฟลเดอร์ที่เลือก</p>' +
+                '</div>' +
+              '</div>' +
+              '<div class="flex flex-wrap items-center gap-2 shrink-0">' +
+                '<label for="' + esc(selectId) + '" class="text-xs font-semibold text-[#FDE68A]">เลือกโฟลเดอร์:</label>' +
+                '<select id="' + esc(selectId) + '" data-ddi-select class="km-input !mt-0 !w-auto !py-1.5 !text-xs font-semibold cursor-pointer">' +
+                  folders.map(function (item, idx) {
+                    return '<option value="' + idx + '" ' + (idx === selectedIndex ? 'selected' : '') + '>' + esc(item.title) + '</option>';
+                  }).join('') +
+                '</select>' +
+              '</div>' +
             '</div>' +
           '</div>' +
-          '<div class="flex flex-wrap items-center gap-2 shrink-0">' +
-            '<label for="' + esc(selectId) + '" class="text-xs font-bold text-[#431853]">เลือกโฟลเดอร์:</label>' +
-            '<select id="' + esc(selectId) + '" data-ddi-select class="rounded-lg border border-[#D5B9E1] bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#431853] shadow-2xs transition hover:border-[#B98CCA] focus:border-[#742B90] focus:outline-none focus:ring-2 focus:ring-[#742B90]/20 cursor-pointer">' +
-              folders.map(function (item, idx) {
-                return '<option value="' + idx + '" ' + (idx === selectedIndex ? 'selected' : '') + '>' + esc(item.title) + '</option>';
-              }).join('') +
-            '</select>' +
-          '</div>' +
-        '</div>';
+        '</header>';
 
       var innerContent = headerSelectorHtml +
-        '<div data-ddi-status class="' + (embedded
-          ? 'rounded-xl border border-[#D5B9E1] bg-white py-10 text-center text-sm font-medium text-[#6B4A7A] shadow-[0_1px_2px_0_rgba(0,0,0,0.05)]'
-          : 'py-12 text-center text-sm font-medium text-[#6B4A7A]') + '">กำลังซิงค์ข้อมูลจากระบบทะเบียนเอกสารและคลังภาพหลักฐาน...</div>' +
+        '<div data-ddi-status class="km-card km-card-body py-10 text-center text-sm font-medium text-[#6B4A7A]">กำลังซิงค์ข้อมูลจากระบบทะเบียนเอกสารและคลังภาพหลักฐาน...</div>' +
 
-        '<div data-ddi-content-wrapper class="' + (embedded ? 'space-y-6' : 'space-y-8') + ' hidden">' +
-          '<section class="overflow-hidden rounded-2xl border-[1.5px] border-[#B98CCA] bg-white shadow-[0_4px_20px_-2px_rgba(116,43,144,0.08)]">' +
-            '<div class="flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-[#742B90] via-[#8D4AA2] to-[#A56AB7] px-4 py-3 text-white">' +
+        '<div data-ddi-content-wrapper class="' + (embedded ? 'space-y-5' : 'km-page') + ' hidden">' +
+          '<section class="km-card">' +
+            '<div class="km-card-head">' +
               '<div class="min-w-0">' +
-                '<h2 data-ddi-docs-title class="font-display text-sm sm:text-base font-bold text-white">📄 รายการเอกสาร (ใช้การซิงค์ข้อมูล)</h2>' +
+                '<h2 data-ddi-docs-title class="km-h2-white">📄 รายการเอกสาร (ใช้การซิงค์ข้อมูล)</h2>' +
                 '<p data-ddi-docs-meta class="mt-0.5 text-[11px] text-[#F3E8FF] truncate">เชื่อมต่อข้อมูลจากระบบทะเบียนเอกสารและคลังภาพหลักฐาน (Config1)</p>' +
               '</div>' +
               '<div class="flex flex-wrap items-center gap-1.5">' +
-                '<button type="button" data-ddi-widget-sync class="inline-flex items-center gap-1 rounded-xl bg-white/15 px-3 py-1.5 text-xs font-bold text-[#FDE68A] transition hover:bg-white/25 cursor-pointer">' +
-                  '<span data-ddi-widget-sync-icon class="inline-flex">' + svgIcon('refresh-cw', 'h-3.5 w-3.5') + '</span>' +
+                '<button type="button" data-ddi-widget-sync class="km-btn-hero-ghost">' +
+                  '<span data-ddi-widget-sync-icon class="inline-flex text-[#FDE68A]">' + svgIcon('refresh-cw', 'h-3.5 w-3.5') + '</span>' +
                   '<span>ซิงค์ข้อมูล</span>' +
                 '</button>' +
-                '<a data-ddi-open-doc-drive href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-xl bg-[#FBBF24] px-3 py-1.5 text-xs font-bold text-[#2A0F35] shadow transition hover:bg-[#F59E0B]"><span>เปิดโฟลเดอร์เอกสารใน Drive ↗</span></a>' +
+                '<a data-ddi-open-doc-drive href="#" target="_blank" rel="noopener noreferrer" class="km-btn-hero-gold"><span>เปิดโฟลเดอร์เอกสารใน Drive ↗</span></a>' +
               '</div>' +
             '</div>' +
-            '<div class="bg-[#FAF6FB]/80 p-3">' +
-              '<div data-ddi-docs-empty class="hidden rounded-xl border border-[#D5B9E1] bg-[#F4ECF7]/75 py-8 text-center text-sm font-medium text-[#431853]">ไม่พบรายการเอกสารในหมวดหมู่นี้</div>' +
+            '<div class="km-card-body bg-[#FAF6FB]/60">' +
+              '<div data-ddi-docs-empty class="hidden km-subcard bg-[#F4ECF7]/75 py-8 text-center text-sm font-medium text-[#431853]">ไม่พบรายการเอกสารในหมวดหมู่นี้</div>' +
               '<div data-ddi-docs-panel class="hidden"><div data-ddi-docs-tbody class="space-y-2"></div></div>' +
             '</div>' +
           '</section>' +
 
-          '<section class="overflow-hidden rounded-2xl border-[1.5px] border-[#B98CCA] bg-white shadow-[0_4px_20px_-2px_rgba(116,43,144,0.08)]">' +
-            '<div class="flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-[#742B90] via-[#8D4AA2] to-[#A56AB7] px-4 py-3 text-white">' +
+          '<section class="km-card">' +
+            '<div class="km-card-head">' +
               '<div class="flex items-center gap-2 min-w-0">' + svgIcon('camera', 'h-4 w-4 shrink-0 text-[#FDE68A]') +
                 '<div class="min-w-0">' +
-                  '<h2 data-ddi-images-title class="font-display text-sm sm:text-base font-bold text-white">🖼️ ภาพหลักฐาน (ใช้การซิงค์ข้อมูล)</h2>' +
+                  '<h2 data-ddi-images-title class="km-h2-white">🖼️ ภาพหลักฐาน (ใช้การซิงค์ข้อมูล)</h2>' +
                   '<p data-ddi-images-meta class="mt-0.5 text-[11px] text-[#F3E8FF] truncate">เชื่อมต่อข้อมูลจากระบบทะเบียนเอกสารและคลังภาพหลักฐาน (Config2)</p>' +
                 '</div>' +
               '</div>' +
               '<div class="flex flex-wrap items-center gap-1.5">' +
-                '<button type="button" data-ddi-randomize-cover class="inline-flex items-center gap-1 rounded-xl bg-white/15 px-3 py-1.5 text-xs font-bold text-[#FDE68A] transition hover:bg-white/25 cursor-pointer">' + svgIcon('sparkles', 'h-3.5 w-3.5') + '<span>สุ่มหน้าปก</span></button>' +
-                '<button type="button" data-ddi-images-sync class="inline-flex items-center gap-1 rounded-xl bg-white/15 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-white/25 cursor-pointer"><span data-ddi-images-sync-icon class="inline-flex text-[#FDE68A]">' + svgIcon('refresh-cw', 'h-3.5 w-3.5') + '</span><span>ซิงค์ Drive</span></button>' +
-                '<button type="button" data-ddi-open-all-photos class="hidden inline-flex items-center gap-1 rounded-xl bg-white/15 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-white/25 cursor-pointer">' + svgIcon('images', 'h-3.5 w-3.5 text-[#FDE68A]') + '<span data-ddi-open-all-label>ดูรูปทั้งหมด</span></button>' +
-                '<a data-ddi-open-img-drive href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-xl bg-[#FBBF24] px-3 py-1.5 text-xs font-bold text-[#2A0F35] shadow transition hover:bg-[#F59E0B]"><span>เปิดโฟลเดอร์รูปภาพใน Drive ↗</span></a>' +
+                '<button type="button" data-ddi-randomize-cover class="km-btn-hero-ghost">' + svgIcon('sparkles', 'h-3.5 w-3.5 text-[#FDE68A]') + '<span>สุ่มหน้าปก</span></button>' +
+                '<button type="button" data-ddi-images-sync class="km-btn-hero-ghost"><span data-ddi-images-sync-icon class="inline-flex text-[#FDE68A]">' + svgIcon('refresh-cw', 'h-3.5 w-3.5') + '</span><span>ซิงค์ Drive</span></button>' +
+                '<button type="button" data-ddi-open-all-photos class="hidden km-btn-hero-ghost">' + svgIcon('images', 'h-3.5 w-3.5 text-[#FDE68A]') + '<span data-ddi-open-all-label>ดูรูปทั้งหมด</span></button>' +
+                '<a data-ddi-open-img-drive href="#" target="_blank" rel="noopener noreferrer" class="km-btn-hero-gold"><span>เปิดโฟลเดอร์รูปภาพใน Drive ↗</span></a>' +
               '</div>' +
             '</div>' +
-            '<div class="bg-[#FAF6FB]/80 p-3">' +
-              '<div data-ddi-images-empty class="hidden rounded-xl border border-[#D5B9E1] bg-[#F4ECF7]/75 py-8 text-center text-sm font-medium text-[#431853]">ไม่พบรูปภาพในหมวดหมู่นี้</div>' +
+            '<div class="km-card-body bg-[#FAF6FB]/60">' +
+              '<div data-ddi-images-empty class="hidden km-subcard bg-[#F4ECF7]/75 py-8 text-center text-sm font-medium text-[#431853]">ไม่พบรูปภาพในหมวดหมู่นี้</div>' +
               '<div data-ddi-images-panel class="hidden"></div>' +
             '</div>' +
           '</section>' +
@@ -1690,7 +1715,7 @@ export function buildPureHtmlTopicRuntimeJs() {
               '<p data-ddi-widget-modal-subtitle class="text-xs text-[#6B4A7A] mt-0.5">จำนวนภาพทั้งหมด 0 รูป</p>' +
             '</div>' +
             '<div class="flex items-center gap-2 shrink-0">' +
-              '<a data-ddi-widget-modal-drive href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl bg-[#FBBF24] px-3 py-2 text-xs font-bold text-[#2A0F35] shadow-xs transition hover:bg-[#F59E0B]">' + svgIcon('external-link', 'w-3.5 h-3.5') + '<span>เปิดใน Drive</span></a>' +
+              '<a data-ddi-widget-modal-drive href="#" target="_blank" rel="noopener noreferrer" class="km-btn-hero-gold">' + svgIcon('external-link', 'w-3.5 h-3.5') + '<span>เปิดใน Drive</span></a>' +
               '<button type="button" data-ddi-widget-modal-close class="p-2 text-[#6B4A7A] hover:text-[#431853] hover:bg-[#E7D8EF] rounded-lg transition cursor-pointer" aria-label="ปิดหน้าต่าง">' + svgIcon('x', 'w-5 h-5') + '</button>' +
             '</div>' +
           '</div>' +
@@ -1718,7 +1743,7 @@ export function buildPureHtmlTopicRuntimeJs() {
       '</div>';
 
       if (embedded) return innerContent + galleryModalHtml + lightboxHtml;
-      return '<div class="max-w-5xl mx-auto rounded-2xl border border-[#D5B9E1] bg-white p-5 sm:p-7 shadow-[0_1px_2px_0_rgba(0,0,0,0.05)]">' + innerContent + '</div>' + galleryModalHtml + lightboxHtml;
+      return '<div class="km-page max-w-5xl mx-auto">' + innerContent + '</div>' + galleryModalHtml + lightboxHtml;
     }
 
     function mountDriveDocsImagesWidget(host, initialIndex, onSelectChange, options) {
@@ -2456,104 +2481,116 @@ export function buildPureHtmlTopicRuntimeJs() {
       var lightboxPhotos = [];
       var lightboxCurrentIndex = 0;
 
-      host.innerHTML = '<div class="max-w-5xl mx-auto rounded-2xl border border-[#D5B9E1] bg-white p-5 sm:p-7 shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] space-y-5">' +
-        '<div class="rounded-xl border border-[#E7D8EF] bg-[#FAF6FB] px-4 py-3.5">' +
-          '<div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">' +
-            '<div class="flex items-center gap-3 min-w-0">' +
-              '<span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#742B90] to-[#9A5DAE] text-[#FDE68A] shadow-xs">' + svgIcon('folder-sync', 'h-5 w-5') + '</span>' +
-              '<div class="min-w-0">' +
-                '<h1 class="font-display truncate text-base sm:text-lg font-bold text-[#431853]">ระบบทะเบียนเอกสารและคลังภาพหลักฐาน</h1>' +
-                '<p class="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-[#6B4A7A]">' +
-                  '<span class="inline-flex items-center gap-1 font-semibold text-emerald-700"><span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>Real-time Sync</span>' +
-                  '<span aria-hidden="true">•</span>' +
-                  '<span data-ddi-last-sync>รอการเชื่อมต่อฐานข้อมูล...</span>' +
-                '</p>' +
+      host.innerHTML = '<div class="km-page max-w-5xl mx-auto">' +
+        '<header class="km-hero">' +
+          '<div class="km-hero-head">' +
+            '<div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">' +
+              '<div class="flex items-start gap-3.5 min-w-0 flex-1">' +
+                '<span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/15 text-[#FDE68A] ring-1 ring-white/25 shadow-sm">' + svgIcon('folder-sync', 'h-6 w-6') + '</span>' +
+                '<div class="min-w-0 flex-1">' +
+                  '<div class="km-hero-eyebrow">GOOGLE DRIVE · REAL-TIME SYNC</div>' +
+                  '<h1 class="km-hero-title">ระบบทะเบียนเอกสารและคลังภาพหลักฐาน</h1>' +
+                  '<p class="km-hero-sub flex flex-wrap items-center gap-1.5">' +
+                    '<span class="inline-flex items-center gap-1 font-semibold text-[#A7F3D0]"><span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>Real-time Sync</span>' +
+                    '<span aria-hidden="true">•</span>' +
+                    '<span data-ddi-last-sync>รอการเชื่อมต่อฐานข้อมูล...</span>' +
+                  '</p>' +
+                '</div>' +
               '</div>' +
-            '</div>' +
-            '<div class="flex flex-wrap items-center gap-2.5 shrink-0">' +
-              '<label class="inline-flex items-center gap-2 rounded-lg border border-[#D5B9E1] bg-white px-3 py-1.5 cursor-pointer select-none shadow-2xs">' +
-                '<span class="relative inline-flex items-center">' +
-                  '<input type="checkbox" data-ddi-auto-sync aria-label="เปิดหรือปิดการอัปเดตอัตโนมัติทุก 60 วินาที" class="sr-only peer" checked />' +
-                  '<span class="w-9 h-5 bg-[#D5B9E1] rounded-full peer peer-checked:bg-[#742B90] transition-colors after:content-[\\\'\\\'] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-full"></span>' +
-                '</span>' +
-                '<span class="text-xs font-semibold text-[#431853]">อัปเดตอัตโนมัติ (ทุก 60 วิ)</span>' +
-              '</label>' +
-              '<button type="button" data-ddi-manual-sync class="inline-flex items-center gap-1.5 rounded-xl bg-[#814297] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#742B90] cursor-pointer">' +
-                '<span data-ddi-sync-icon class="inline-flex">' + svgIcon('refresh-cw', 'h-3.5 w-3.5') + '</span>' +
-                '<span>ซิงค์ทันที</span>' +
-              '</button>' +
-            '</div>' +
-          '</div>' +
-          '<div class="mt-4 flex flex-wrap gap-2 border-t border-[#E7D8EF] pt-3">' +
-            '<button type="button" data-ddi-tab="part1" class="inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition cursor-pointer bg-gradient-to-r from-[#742B90] to-[#9A5DAE] text-white shadow-xs">' +
-              svgIcon('file-spreadsheet', 'h-4 w-4') + '<span>ส่วนที่ 1: ทะเบียนรายการไฟล์เอกสาร (Config1)</span>' +
-            '</button>' +
-            '<button type="button" data-ddi-tab="part2" class="inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition cursor-pointer border border-[#D5B9E1] bg-white text-[#431853] hover:bg-[#F4ECF7]">' +
-              svgIcon('images', 'h-4 w-4') + '<span>ส่วนที่ 2: คลังภาพหลักฐานตามโฟลเดอร์ (Config2)</span>' +
-            '</button>' +
-          '</div>' +
-        '</div>' +
-
-        '<section data-ddi-panel="part1" class="space-y-4">' +
-          '<div class="rounded-xl border border-[#E7D8EF] bg-[#FAF6FB] p-3.5 flex flex-col sm:flex-row gap-2.5 justify-between items-center">' +
-            '<div class="relative w-full sm:w-80">' +
-              '<span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#814297]">' + svgIcon('search', 'h-4 w-4') + '</span>' +
-              '<input type="text" data-ddi-doc-search aria-label="ค้นหาชื่อไฟล์เอกสาร" placeholder="ค้นหาชื่อไฟล์เอกสาร..." class="w-full rounded-lg border border-[#D5B9E1] bg-white pl-9 pr-3.5 py-2 text-xs sm:text-sm text-[#2A0F35] placeholder:text-[#6B4A7A]/60 focus:border-[#742B90] focus:outline-none focus:ring-2 focus:ring-[#742B90]/20" />' +
-            '</div>' +
-            '<div class="flex items-center gap-2 w-full sm:w-auto">' +
-              '<select data-ddi-doc-cat aria-label="กรองตามหมวดหมู่เอกสาร" class="w-full sm:w-64 rounded-lg border border-[#D5B9E1] bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-[#431853] focus:border-[#742B90] focus:outline-none focus:ring-2 focus:ring-[#742B90]/20 cursor-pointer"><option value="ALL">แสดงทุกหมวดหมู่</option></select>' +
-              '<span data-ddi-doc-total class="whitespace-nowrap rounded-lg border border-[#D5B9E1] bg-white px-3 py-2 text-xs font-bold text-[#431853] tabular-nums">0 รายการ</span>' +
-            '</div>' +
-          '</div>' +
-          '<div class="overflow-hidden rounded-2xl border-[1.5px] border-[#B98CCA] bg-white shadow-[0_4px_20px_-2px_rgba(116,43,144,0.08)]">' +
-            '<div class="flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-[#742B90] via-[#8D4AA2] to-[#A56AB7] px-4 py-3 text-white">' +
-              '<div>' +
-                '<h2 class="font-display text-sm sm:text-base font-bold text-white">📄 ส่วนที่ 1: ทะเบียนรายการไฟล์เอกสาร (Config1)</h2>' +
-                '<p class="text-[11px] text-[#F3E8FF]">ซิงค์รายชื่อไฟล์จริงจากโฟลเดอร์ Google Drive อัตโนมัติ</p>' +
-              '</div>' +
-              '<div class="ml-auto flex flex-wrap items-center gap-2">' +
-                '<span class="rounded-lg bg-white/15 px-2.5 py-1 text-[11px] font-bold text-[#FDE68A]">Google Drive Documents</span>' +
-                '<button type="button" data-ddi-manual-sync class="inline-flex items-center gap-1.5 rounded-xl bg-[#814297] px-3.5 py-2 text-xs font-bold text-white shadow-xs ring-1 ring-white/25 transition hover:bg-[#742B90] cursor-pointer">' +
+              '<div class="flex flex-wrap items-center gap-2 shrink-0">' +
+                '<label class="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-3 py-1.5 cursor-pointer select-none">' +
+                  '<span class="relative inline-flex items-center">' +
+                    '<input type="checkbox" data-ddi-auto-sync aria-label="เปิดหรือปิดการอัปเดตอัตโนมัติทุก 60 วินาที" class="sr-only peer" checked />' +
+                    '<span class="w-9 h-5 bg-white/30 rounded-full peer peer-checked:bg-[#FBBF24] transition-colors after:content-[\\\'\\\'] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-full"></span>' +
+                  '</span>' +
+                  '<span class="text-xs font-semibold text-white">อัปเดตอัตโนมัติ (60 วิ)</span>' +
+                '</label>' +
+                '<button type="button" data-ddi-manual-sync class="km-btn-hero-gold">' +
                   '<span data-ddi-sync-icon class="inline-flex">' + svgIcon('refresh-cw', 'h-3.5 w-3.5') + '</span>' +
                   '<span>ซิงค์ทันที</span>' +
                 '</button>' +
               '</div>' +
             '</div>' +
-            '<div class="overflow-x-auto">' +
-              '<table class="w-full text-left border-collapse">' +
+          '</div>' +
+          '<div class="km-hero-foot flex flex-wrap gap-2">' +
+            '<button type="button" data-ddi-tab="part1" class="km-btn-primary">' +
+              svgIcon('file-spreadsheet', 'h-4 w-4') + '<span>ส่วนที่ 1: ทะเบียนรายการไฟล์เอกสาร (Config1)</span>' +
+            '</button>' +
+            '<button type="button" data-ddi-tab="part2" class="km-btn-secondary">' +
+              svgIcon('images', 'h-4 w-4') + '<span>ส่วนที่ 2: คลังภาพหลักฐานตามโฟลเดอร์ (Config2)</span>' +
+            '</button>' +
+          '</div>' +
+        '</header>' +
+
+        '<section data-ddi-panel="part1" class="km-card">' +
+          '<div class="km-card-head">' +
+            '<div>' +
+              '<h2 class="km-h2-white">📄 ส่วนที่ 1: ทะเบียนรายการไฟล์เอกสาร (Config1)</h2>' +
+              '<p class="text-[11px] text-[#F3E8FF]">ซิงค์รายชื่อไฟล์จริงจากโฟลเดอร์ Google Drive อัตโนมัติ</p>' +
+            '</div>' +
+            '<div class="ml-auto flex flex-wrap items-center gap-2">' +
+              '<span class="rounded-lg bg-white/15 px-2.5 py-1 text-[11px] font-bold text-[#FDE68A]">Google Drive Documents</span>' +
+              '<button type="button" data-ddi-manual-sync class="km-btn-hero-ghost">' +
+                '<span data-ddi-sync-icon class="inline-flex text-[#FDE68A]">' + svgIcon('refresh-cw', 'h-3.5 w-3.5') + '</span>' +
+                '<span>ซิงค์ทันที</span>' +
+              '</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="km-card-body space-y-4">' +
+            '<div class="km-subcard flex flex-col sm:flex-row gap-2.5 justify-between items-center">' +
+              '<div class="relative w-full sm:w-80">' +
+                '<span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#814297]">' + svgIcon('search', 'h-4 w-4') + '</span>' +
+                '<input type="text" data-ddi-doc-search aria-label="ค้นหาชื่อไฟล์เอกสาร" placeholder="ค้นหาชื่อไฟล์เอกสาร..." class="km-input !mt-0 !pl-9 !text-xs sm:!text-sm" />' +
+              '</div>' +
+              '<div class="flex items-center gap-2 w-full sm:w-auto">' +
+                '<select data-ddi-doc-cat aria-label="กรองตามหมวดหมู่เอกสาร" class="km-input !mt-0 w-full sm:!w-64 !text-xs sm:!text-sm font-semibold cursor-pointer"><option value="ALL">แสดงทุกหมวดหมู่</option></select>' +
+                '<span data-ddi-doc-total class="whitespace-nowrap rounded-lg border border-[#D5B9E1] bg-white px-3 py-2 text-xs font-bold text-[#431853] tabular-nums">0 รายการ</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="km-table-wrap">' +
+              '<table class="km-table">' +
                 '<caption class="sr-only">ทะเบียนรายการไฟล์เอกสารจาก Google Drive</caption>' +
-                '<thead><tr class="border-b border-[#D5B9E1] bg-[#F4ECF7]/85 text-xs font-bold text-[#431853]">' +
-                  '<th scope="col" class="py-3 px-3.5 w-14 text-center">ลำดับ</th>' +
-                  '<th scope="col" class="py-3 px-3.5 w-1/4">หมวดหมู่ข้อมูล (Config1)</th>' +
-                  '<th scope="col" class="py-3 px-3.5">ชื่อไฟล์เอกสาร</th>' +
-                  '<th scope="col" class="py-3 px-3.5 w-36">ประเภท / ขนาด</th>' +
-                  '<th scope="col" class="py-3 px-3.5 w-40">วันที่แก้ไขล่าสุด</th>' +
-                  '<th scope="col" class="py-3 px-3.5 w-32 text-center">เปิดดูเอกสาร</th>' +
+                '<thead><tr>' +
+                  '<th scope="col" class="w-14 text-center">ลำดับ</th>' +
+                  '<th scope="col" class="w-1/4">หมวดหมู่ข้อมูล (Config1)</th>' +
+                  '<th scope="col">ชื่อไฟล์เอกสาร</th>' +
+                  '<th scope="col" class="w-36">ประเภท / ขนาด</th>' +
+                  '<th scope="col" class="w-40">วันที่แก้ไขล่าสุด</th>' +
+                  '<th scope="col" class="w-32 text-center">เปิดดูเอกสาร</th>' +
                 '</tr></thead>' +
-                '<tbody data-ddi-doc-tbody class="divide-y divide-[#E7D8EF] text-sm"><tr><td colspan="6" class="py-12 text-center text-sm font-medium text-[#6B4A7A]">กำลังดึงข้อมูลไฟล์เอกสารจริงจาก Google Drive...</td></tr></tbody>' +
+                '<tbody data-ddi-doc-tbody><tr><td colspan="6" class="py-12 text-center text-sm font-medium text-[#6B4A7A]">กำลังดึงข้อมูลไฟล์เอกสารจริงจาก Google Drive...</td></tr></tbody>' +
               '</table>' +
             '</div>' +
           '</div>' +
         '</section>' +
 
-        '<section data-ddi-panel="part2" class="hidden space-y-4">' +
-          '<h2 class="sr-only">ส่วนที่ 2: คลังภาพหลักฐานตามโฟลเดอร์ (Config2)</h2>' +
-          '<div class="rounded-xl border border-[#E7D8EF] bg-[#FAF6FB] p-3.5 flex flex-col lg:flex-row gap-2.5 justify-between items-stretch lg:items-center">' +
-            '<div class="flex flex-col sm:flex-row gap-2.5 flex-1">' +
-              '<div class="relative flex-1 sm:max-w-xs">' +
-                '<span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#814297]">' + svgIcon('search', 'h-4 w-4') + '</span>' +
-                '<input type="text" data-ddi-photo-search aria-label="ค้นหาชื่อหมวดหมู่หรืออัลบั้มภาพ" placeholder="ค้นหาชื่อหมวดหมู่หรืออัลบั้มภาพ..." class="w-full rounded-lg border border-[#D5B9E1] bg-white pl-9 pr-3.5 py-2 text-xs sm:text-sm text-[#2A0F35] placeholder:text-[#6B4A7A]/60 focus:border-[#742B90] focus:outline-none focus:ring-2 focus:ring-[#742B90]/20" />' +
-              '</div>' +
-              '<select data-ddi-photo-cat aria-label="กรองตามหมวดหมู่ภาพหลักฐาน" class="w-full sm:w-64 rounded-lg border border-[#D5B9E1] bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-[#431853] focus:border-[#742B90] focus:outline-none focus:ring-2 focus:ring-[#742B90]/20 cursor-pointer"><option value="ALL">แสดงทุกหมวดหมู่</option></select>' +
+        '<section data-ddi-panel="part2" class="hidden km-card">' +
+          '<div class="km-card-head">' +
+            '<div>' +
+              '<h2 class="km-h2-white">🖼️ ส่วนที่ 2: คลังภาพหลักฐานตามโฟลเดอร์ (Config2)</h2>' +
+              '<p class="text-[11px] text-[#F3E8FF]">แสดงอัลบั้มและภาพหลักฐานจริงจาก Google Drive</p>' +
             '</div>' +
-            '<div class="flex flex-wrap items-center justify-between sm:justify-end gap-2 shrink-0">' +
-              '<span data-ddi-photo-count class="rounded-lg border border-[#D5B9E1] bg-white px-3 py-2 text-xs font-bold text-[#431853] tabular-nums">0 หมวดหมู่</span>' +
-              '<button type="button" data-ddi-part2-randomize class="inline-flex items-center gap-1.5 rounded-xl border border-[#B98CCA] bg-white px-3 py-2 text-xs font-bold text-[#431853] shadow-2xs transition hover:bg-[#F4ECF7] cursor-pointer">' + svgIcon('sparkles', 'h-3.5 w-3.5 text-[#742B90]') + '<span>สุ่มหน้าปก</span></button>' +
-              '<button type="button" data-ddi-manual-sync class="inline-flex items-center gap-1.5 rounded-xl bg-[#814297] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#742B90] cursor-pointer"><span data-ddi-sync-icon class="inline-flex">' + svgIcon('refresh-cw', 'h-3.5 w-3.5 text-[#FDE68A]') + '</span><span>ซิงค์ Drive</span></button>' +
+            '<div class="ml-auto flex flex-wrap items-center gap-2">' +
+              '<span data-ddi-photo-count class="rounded-lg bg-white/15 px-2.5 py-1 text-[11px] font-bold text-[#FDE68A] tabular-nums">0 หมวดหมู่</span>' +
             '</div>' +
           '</div>' +
-          '<div data-ddi-photo-grid class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">' +
-            '<div class="col-span-full py-12 text-center text-sm font-medium text-[#6B4A7A] rounded-2xl border border-[#D5B9E1] bg-[#FAF6FB]">กำลังดึงข้อมูลรูปภาพจริงจากโฟลเดอร์ Google Drive...</div>' +
+          '<div class="km-card-body space-y-4">' +
+            '<div class="km-subcard flex flex-col lg:flex-row gap-2.5 justify-between items-stretch lg:items-center">' +
+              '<div class="flex flex-col sm:flex-row gap-2.5 flex-1">' +
+                '<div class="relative flex-1 sm:max-w-xs">' +
+                  '<span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#814297]">' + svgIcon('search', 'h-4 w-4') + '</span>' +
+                  '<input type="text" data-ddi-photo-search aria-label="ค้นหาชื่อหมวดหมู่หรืออัลบั้มภาพ" placeholder="ค้นหาชื่อหมวดหมู่หรืออัลบั้มภาพ..." class="km-input !mt-0 !pl-9 !text-xs sm:!text-sm" />' +
+                '</div>' +
+                '<select data-ddi-photo-cat aria-label="กรองตามหมวดหมู่ภาพหลักฐาน" class="km-input !mt-0 w-full sm:!w-64 !text-xs sm:!text-sm font-semibold cursor-pointer"><option value="ALL">แสดงทุกหมวดหมู่</option></select>' +
+              '</div>' +
+              '<div class="flex flex-wrap items-center justify-between sm:justify-end gap-2 shrink-0">' +
+                '<button type="button" data-ddi-part2-randomize class="km-btn-secondary">' + svgIcon('sparkles', 'h-3.5 w-3.5 text-[#742B90]') + '<span>สุ่มหน้าปก</span></button>' +
+                '<button type="button" data-ddi-manual-sync class="km-btn-primary"><span data-ddi-sync-icon class="inline-flex text-[#FDE68A]">' + svgIcon('refresh-cw', 'h-3.5 w-3.5') + '</span><span>ซิงค์ Drive</span></button>' +
+              '</div>' +
+            '</div>' +
+            '<div data-ddi-photo-grid class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">' +
+              '<div class="col-span-full py-12 text-center text-sm font-medium text-[#6B4A7A] km-subcard">กำลังดึงข้อมูลรูปภาพจริงจากโฟลเดอร์ Google Drive...</div>' +
+            '</div>' +
           '</div>' +
         '</section>' +
       '</div>' +
@@ -2566,7 +2603,7 @@ export function buildPureHtmlTopicRuntimeJs() {
               '<p data-ddi-modal-subtitle class="text-xs text-[#6B4A7A] mt-0.5">จำนวนภาพทั้งหมด 0 รูป</p>' +
             '</div>' +
             '<div class="flex items-center gap-2 shrink-0">' +
-              '<a data-ddi-modal-drive href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl bg-[#FBBF24] px-3 py-2 text-xs font-bold text-[#2A0F35] shadow-xs transition hover:bg-[#F59E0B]">' + svgIcon('external-link', 'w-3.5 h-3.5') + '<span>เปิดใน Drive</span></a>' +
+              '<a data-ddi-modal-drive href="#" target="_blank" rel="noopener noreferrer" class="km-btn-hero-gold">' + svgIcon('external-link', 'w-3.5 h-3.5') + '<span>เปิดใน Drive</span></a>' +
               '<button type="button" data-ddi-modal-close class="p-2 text-[#6B4A7A] hover:text-[#431853] hover:bg-[#E7D8EF] rounded-lg transition cursor-pointer" aria-label="ปิดหน้าต่าง">' + svgIcon('x', 'w-5 h-5') + '</button>' +
             '</div>' +
           '</div>' +
@@ -2629,9 +2666,7 @@ export function buildPureHtmlTopicRuntimeJs() {
         activeTab = tabName === 'part2' ? 'part2' : 'part1';
         tabBtns.forEach(function (btn) {
           var isSelected = btn.getAttribute('data-ddi-tab') === activeTab;
-          btn.className = isSelected
-            ? 'inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition cursor-pointer bg-gradient-to-r from-[#742B90] to-[#9A5DAE] text-white shadow-xs'
-            : 'inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition cursor-pointer border border-[#D5B9E1] bg-white text-[#431853] hover:bg-[#F4ECF7]';
+          btn.className = isSelected ? 'km-btn-primary' : 'km-btn-secondary';
         });
         if (activeTab === 'part1') {
           if (panelPart1) panelPart1.classList.remove('hidden');
@@ -3341,16 +3376,16 @@ export function buildPureHtmlTopicRuntimeJs() {
       var evRows = topic.evidenceRows || [];
       var evidenceBodyHtml = evRows.length === 0
         ? '<div class="p-8 text-center text-sm text-[#6B4A7A]">ยังไม่มีรายการหลักฐานในหมวดนี้ คลิก “แก้ไขข้อมูล” เพื่อเพิ่มรายการหลักฐาน</div>'
-        : '<div class="overflow-x-auto"><table class="w-full text-left text-sm"><caption class="sr-only">รายการหลักฐานและเอกสารหมวด ' + esc(topic.menuTitle) + '</caption><thead><tr class="border-b border-[#D5B9E1] bg-[#F4ECF7]/75 text-xs font-bold text-[#431853]"><th scope="col" class="w-14 px-5 py-3 text-center">ลำดับ</th><th scope="col" class="px-4 py-3">รายการหลักฐาน / เอกสาร</th><th scope="col" class="px-4 py-3">ประเภท</th><th scope="col" class="px-4 py-3">วันที่บันทึก</th><th scope="col" class="px-4 py-3">สถานะ</th><th scope="col" class="px-5 py-3 text-right">เชื่อมโยงเอกสาร</th></tr></thead><tbody class="divide-y divide-[#E7D8EF]">' +
+        : '<div class="km-table-wrap border-0 rounded-none"><table class="km-table"><caption class="sr-only">รายการหลักฐานและเอกสารหมวด ' + esc(topic.menuTitle) + '</caption><thead><tr><th scope="col" class="w-14 text-center">ลำดับ</th><th scope="col">รายการหลักฐาน / เอกสาร</th><th scope="col">ประเภท</th><th scope="col">วันที่บันทึก</th><th scope="col">สถานะ</th><th scope="col" class="text-right">เชื่อมโยงเอกสาร</th></tr></thead><tbody>' +
           evRows.map(function (ev, index) {
             var href = safeUrl(ev.linkUrl);
-            return '<tr class="transition-colors hover:bg-[#FAF6FB]">' +
-              '<td class="px-5 py-3.5 text-center font-mono text-xs text-[#6B4A7A] tabular-nums">' + (index + 1) + '</td>' +
-              '<td class="px-4 py-3.5"><div class="font-semibold text-black">' + esc(ev.title) + '</div>' + (ev.note ? '<div class="mt-0.5 text-xs text-zinc-500">' + esc(ev.note) + '</div>' : '') + '</td>' +
-              '<td class="px-4 py-3.5 text-xs font-medium text-[#431853]">' + esc(ev.fileType) + '</td>' +
-              '<td class="px-4 py-3.5 font-mono text-xs text-zinc-600 tabular-nums">' + esc(ev.recordedDate) + '</td>' +
-              '<td class="px-4 py-3.5 text-xs font-semibold text-[#431853]">' + esc(ev.status) + '</td>' +
-              '<td class="px-5 py-3.5 text-right">' + (href ? '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-[#742B90] hover:underline"><span>เปิดไฟล์</span>' + svgIcon('external-link', 'h-3.5 w-3.5') + '</a>' : '<span class="text-xs text-zinc-400">—</span>') + '</td>' +
+            return '<tr>' +
+              '<td class="text-center font-mono text-xs text-[#6B4A7A] tabular-nums">' + (index + 1) + '</td>' +
+              '<td><div class="font-semibold text-black">' + esc(ev.title) + '</div>' + (ev.note ? '<div class="mt-0.5 text-xs text-zinc-500">' + esc(ev.note) + '</div>' : '') + '</td>' +
+              '<td class="text-xs font-medium text-[#431853]">' + esc(ev.fileType) + '</td>' +
+              '<td class="font-mono text-xs text-zinc-600 tabular-nums">' + esc(ev.recordedDate) + '</td>' +
+              '<td class="text-xs font-semibold text-[#431853]">' + esc(ev.status) + '</td>' +
+              '<td class="text-right">' + (href ? '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-[#742B90] hover:underline"><span>เปิดไฟล์</span>' + svgIcon('external-link', 'h-3.5 w-3.5') + '</a>' : '<span class="text-xs text-zinc-400">—</span>') + '</td>' +
             '</tr>';
           }).join('') +
         '</tbody></table></div>';
@@ -3377,98 +3412,98 @@ export function buildPureHtmlTopicRuntimeJs() {
       var metrics = topic.studentMetrics || [];
       var metricsHtml = metrics.length > 0
         ? '<div class="grid gap-4 sm:grid-cols-3">' + metrics.map(function (m) {
-            return '<div class="rounded-xl border border-[#D5B9E1] bg-[#F4ECF7]/75 px-4 py-3"><div class="text-xs font-medium text-[#431853]">' + esc(m.label) + '</div><div class="mt-1 text-xl font-bold text-[#742B90] tabular-nums">' + esc(m.value) + '</div></div>';
+            return '<div class="km-subcard bg-[#F4ECF7]/75 px-4 py-3"><div class="km-meta-label text-[#431853]">' + esc(m.label) + '</div><div class="mt-1 text-xl font-bold text-[#742B90] tabular-nums">' + esc(m.value) + '</div></div>';
           }).join('') + '</div>'
         : '';
 
       var bodyHtml = specialHtml
         ? specialHtml +
-          '<div id="topic-drive-docs-images-section" class="space-y-6"></div>' +
-          '<section class="overflow-hidden rounded-xl border border-[#D5B9E1] bg-white shadow-[0_1px_2px_0_rgba(0,0,0,0.05)]">' +
-            '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E7D8EF] bg-[#FAF6FB] px-5 py-3">' +
-              '<div class="flex min-w-0 items-center gap-2">' + svgIcon('sparkles', 'h-4 w-4 text-[#742B90]') + '<h2 class="text-sm font-bold text-[#431853]">บันทึกสะท้อนผลและแนวทางต่อยอดของครู</h2></div>' +
-              (isEmbedMode ? '' : '<button type="button" data-topic-edit="true" class="rounded-lg border border-[#D5B9E1] bg-white px-3 py-1 text-xs font-semibold text-[#742B90] hover:bg-[#F4ECF7]">แก้ไขบันทึก</button>') +
+          '<div id="topic-drive-docs-images-section" class="space-y-5"></div>' +
+          '<section class="km-card">' +
+            '<div class="km-card-head-soft">' +
+              '<div class="flex min-w-0 items-center gap-2">' + svgIcon('sparkles', 'h-4 w-4 text-[#742B90]') + '<h2 class="km-h2">บันทึกสะท้อนผลและแนวทางต่อยอดของครู</h2></div>' +
+              (isEmbedMode ? '' : '<button type="button" data-topic-edit="true" class="km-btn-secondary">แก้ไขบันทึก</button>') +
             '</div>' +
-            '<div class="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4 p-5">' +
-              '<div class="rounded-lg border border-[#E7D8EF] bg-[#FAF6FB]/60 p-4"><h3 class="m-0 text-xs font-bold text-[#065f46]">จุดเด่นและผลลัพธ์เชิงประจักษ์</h3><p class="mt-2 text-xs leading-relaxed whitespace-pre-line ' + (String(topic.reflection || '').trim() ? 'text-slate-700' : 'text-slate-400') + '">' + esc(String(topic.reflection || '').trim() || 'ยังไม่มีข้อมูลบันทึกจุดเด่นในส่วนนี้...') + '</p></div>' +
-              '<div class="rounded-lg border border-[#E7D8EF] bg-[#FAF6FB]/60 p-4"><h3 class="m-0 text-xs font-bold text-[#92400e]">สิ่งที่ควรพัฒนาเพิ่มเติม</h3><p class="mt-2 text-xs leading-relaxed whitespace-pre-line ' + (String(topic.improvementNotes || '').trim() ? 'text-slate-700' : 'text-slate-400') + '">' + esc(String(topic.improvementNotes || '').trim() || 'ยังไม่มีบันทึกประเด็นที่ควรพัฒนาเพิ่มเติม...') + '</p></div>' +
-              '<div class="rounded-lg border border-[#E7D8EF] bg-[#FAF6FB]/60 p-4"><h3 class="m-0 text-xs font-bold text-[#431853]">แนวทางต่อยอดภาคเรียน 2/2569</h3><p class="mt-2 text-xs leading-relaxed whitespace-pre-line ' + (String(topic.nextSteps || '').trim() ? 'text-slate-700' : 'text-slate-400') + '">' + esc(String(topic.nextSteps || '').trim() || 'ยังไม่มีบันทึกแนวทางพัฒนาต่อยอด...') + '</p></div>' +
+            '<div class="km-card-body grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">' +
+              '<div class="km-subcard"><h3 class="km-h3 text-[#065f46]">จุดเด่นและผลลัพธ์เชิงประจักษ์</h3><p class="km-prose mt-2 text-xs whitespace-pre-line ' + (String(topic.reflection || '').trim() ? '' : 'text-zinc-400') + '">' + esc(String(topic.reflection || '').trim() || 'ยังไม่มีข้อมูลบันทึกจุดเด่นในส่วนนี้...') + '</p></div>' +
+              '<div class="km-subcard"><h3 class="km-h3 text-[#92400e]">สิ่งที่ควรพัฒนาเพิ่มเติม</h3><p class="km-prose mt-2 text-xs whitespace-pre-line ' + (String(topic.improvementNotes || '').trim() ? '' : 'text-zinc-400') + '">' + esc(String(topic.improvementNotes || '').trim() || 'ยังไม่มีบันทึกประเด็นที่ควรพัฒนาเพิ่มเติม...') + '</p></div>' +
+              '<div class="km-subcard"><h3 class="km-h3">แนวทางต่อยอดภาคเรียน 2/2569</h3><p class="km-prose mt-2 text-xs whitespace-pre-line ' + (String(topic.nextSteps || '').trim() ? '' : 'text-zinc-400') + '">' + esc(String(topic.nextSteps || '').trim() || 'ยังไม่มีบันทึกแนวทางพัฒนาต่อยอด...') + '</p></div>' +
             '</div>' +
           '</section>'
-        : '<section class="overflow-hidden rounded-xl border border-[#B98CCA] bg-[#F4ECF7]/75 shadow-[0_1px_2px_0_rgba(0,0,0,0.05)]">' +
-            '<div class="flex flex-wrap items-center justify-between gap-2 bg-[#814297] px-5 py-3 text-white">' +
+        : '<section class="km-card">' +
+            '<div class="km-card-head">' +
               '<div class="flex min-w-0 items-center gap-2.5">' +
                 '<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/15 text-[#FDE68A] ring-1 ring-white/25">' + (topicEmoji ? '<span class="text-base leading-none" aria-hidden="true">' + topicEmoji + '</span>' : svgIcon(topicIcon, 'h-4 w-4')) + '</span>' +
-                '<div class="min-w-0"><h2 class="text-sm font-bold leading-tight text-white sm:text-base">คำอธิบายและวัตถุประสงค์ · ' + esc(topic.menuTitle) + '</h2><div class="text-[11px] font-medium text-white/85">เกณฑ์ระบบ KM โรงเรียนนครสวรรค์ (' + esc(topic.indicatorCode) + ')</div></div>' +
+                '<div class="min-w-0"><h2 class="km-h2-white">คำอธิบายและวัตถุประสงค์ · ' + esc(topic.menuTitle) + '</h2><div class="text-[11px] font-medium text-white/85">เกณฑ์ระบบ KM โรงเรียนนครสวรรค์ (' + esc(topic.indicatorCode) + ')</div></div>' +
               '</div>' +
               '<span class="rounded-md border border-white/30 bg-white/15 px-2.5 py-0.5 text-[11px] font-bold text-[#FDE68A] tabular-nums">' + (topic.objectives || []).length + ' วัตถุประสงค์</span>' +
             '</div>' +
-            '<div class="border-t border-[#D5B9E1] bg-white p-6">' +
-              '<p class="text-sm leading-relaxed text-zinc-800">' + esc(topic.description) + '</p>' +
-              '<div class="mt-5 rounded-xl border border-[#D5B9E1] bg-[#F4ECF7]/50 p-4"><h3 class="flex items-center gap-2 text-xs font-bold text-[#431853]">' + svgIcon('check', 'h-3.5 w-3.5 text-[#742B90]') + '<span>วัตถุประสงค์การดำเนินงาน (' + esc(topic.menuTitle) + ')</span></h3><ol class="mt-2.5 list-decimal space-y-2 pl-5 text-sm text-zinc-800">' + (topic.objectives || []).map(function (obj) { return '<li>' + esc(obj) + '</li>'; }).join('') + '</ol></div>' +
+            '<div class="km-card-body">' +
+              '<p class="km-prose">' + esc(topic.description) + '</p>' +
+              '<div class="km-subcard mt-5"><h3 class="km-h3 flex items-center gap-2">' + svgIcon('check', 'h-3.5 w-3.5 text-[#742B90]') + '<span>วัตถุประสงค์การดำเนินงาน (' + esc(topic.menuTitle) + ')</span></h3><ol class="km-prose mt-2.5 list-decimal space-y-2 pl-5">' + (topic.objectives || []).map(function (obj) { return '<li>' + esc(obj) + '</li>'; }).join('') + '</ol></div>' +
             '</div>' +
           '</section>' +
 
-          '<section class="overflow-hidden rounded-xl border border-[#D5B9E1] bg-[#F4ECF7]/75 shadow-[0_1px_2px_0_rgba(0,0,0,0.05)]">' +
-            '<div class="flex flex-wrap items-center justify-between gap-2 bg-[#9A5DAE] px-5 py-3 text-white">' +
-              '<div class="flex min-w-0 items-center gap-2.5"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/15 text-[#FDE68A] ring-1 ring-white/25">' + svgIcon('file-check-2', 'h-4 w-4') + '</span><div class="min-w-0"><h2 class="text-sm font-bold leading-tight text-white sm:text-base">รายการเอกสาร' + esc(topic.menuTitle) + '</h2><p class="text-[11px] font-medium text-white/85 tabular-nums">ทั้งหมด ' + evRows.length + ' รายการ · อัปเดตล่าสุด ' + esc(topic.updatedAt) + '</p></div></div>' +
-              '<div class="flex items-center gap-2"><span class="rounded-md border border-white/30 bg-white/15 px-2 py-0.5 text-[11px] font-bold text-[#FDE68A] tabular-nums">' + evRows.length + '</span>' + (isEmbedMode ? '' : '<button type="button" data-topic-edit="true" class="rounded-lg bg-white/15 px-2.5 py-1 text-xs font-semibold text-[#FDE68A] ring-1 ring-white/25 hover:bg-white/25">+ เพิ่ม/แก้ไขหลักฐาน</button>') + '</div>' +
+          '<section class="km-card">' +
+            '<div class="km-card-head">' +
+              '<div class="flex min-w-0 items-center gap-2.5"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/15 text-[#FDE68A] ring-1 ring-white/25">' + svgIcon('file-check-2', 'h-4 w-4') + '</span><div class="min-w-0"><h2 class="km-h2-white">รายการเอกสาร' + esc(topic.menuTitle) + '</h2><p class="text-[11px] font-medium text-white/85 tabular-nums">ทั้งหมด ' + evRows.length + ' รายการ · อัปเดตล่าสุด ' + esc(topic.updatedAt) + '</p></div></div>' +
+              '<div class="flex items-center gap-2"><span class="rounded-md border border-white/30 bg-white/15 px-2 py-0.5 text-[11px] font-bold text-[#FDE68A] tabular-nums">' + evRows.length + '</span>' + (isEmbedMode ? '' : '<button type="button" data-topic-edit="true" class="km-btn-hero-ghost">+ เพิ่ม/แก้ไขหลักฐาน</button>') + '</div>' +
             '</div>' +
             '<div class="border-t border-[#D5B9E1] bg-white">' + evidenceBodyHtml + '</div>' +
           '</section>' +
 
-          '<section class="overflow-hidden rounded-xl border border-[#D5B9E1] bg-[#F4ECF7]/75 shadow-[0_1px_2px_0_rgba(0,0,0,0.05)]">' +
-            '<div class="flex flex-wrap items-center justify-between gap-2 bg-[#9A5DAE] px-5 py-3 text-white">' +
-              '<div class="flex min-w-0 items-center gap-2.5"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/15 text-[#FDE68A] ring-1 ring-white/25">' + svgIcon('camera', 'h-4 w-4') + '</span><div class="min-w-0"><h2 class="text-sm font-bold leading-tight text-white sm:text-base">ภาพกิจกรรมที่เกี่ยวข้องกับ' + esc(topic.menuTitle) + '</h2><p class="text-[11px] font-medium text-white/85">คลังภาพหลักฐาน ไฟล์ PDF และสื่อนำเสนอที่เกี่ยวข้องกับหัวข้อนี้</p></div></div>' +
-              '<div class="flex items-center gap-2"><span class="rounded-md border border-white/30 bg-white/15 px-2 py-0.5 text-[11px] font-bold text-[#FDE68A] tabular-nums">' + atts.length + '</span>' + (isEmbedMode ? '' : '<button type="button" data-topic-edit="true" class="rounded-lg bg-white/15 px-2.5 py-1 text-xs font-semibold text-[#FDE68A] ring-1 ring-white/25 hover:bg-white/25">อัปโหลด / เชื่อมต่อ Canva</button>') + '</div>' +
+          '<section class="km-card">' +
+            '<div class="km-card-head">' +
+              '<div class="flex min-w-0 items-center gap-2.5"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/15 text-[#FDE68A] ring-1 ring-white/25">' + svgIcon('camera', 'h-4 w-4') + '</span><div class="min-w-0"><h2 class="km-h2-white">ภาพกิจกรรมที่เกี่ยวข้องกับ' + esc(topic.menuTitle) + '</h2><p class="text-[11px] font-medium text-white/85">คลังภาพหลักฐาน ไฟล์ PDF และสื่อนำเสนอที่เกี่ยวข้องกับหัวข้อนี้</p></div></div>' +
+              '<div class="flex items-center gap-2"><span class="rounded-md border border-white/30 bg-white/15 px-2 py-0.5 text-[11px] font-bold text-[#FDE68A] tabular-nums">' + atts.length + '</span>' + (isEmbedMode ? '' : '<button type="button" data-topic-edit="true" class="km-btn-hero-ghost">อัปโหลด / เชื่อมต่อ Canva</button>') + '</div>' +
             '</div>' +
-            '<div class="border-t border-[#D5B9E1] bg-white p-6">' + attachmentsHtml + '</div>' +
+            '<div class="km-card-body">' + attachmentsHtml + '</div>' +
           '</section>' +
 
-          '<div id="topic-drive-docs-images-section" class="space-y-6"></div>' +
+          '<div id="topic-drive-docs-images-section" class="space-y-5"></div>' +
 
-          '<section class="overflow-hidden rounded-xl border border-[#D5B9E1] bg-[#F4ECF7]/75 shadow-[0_1px_2px_0_rgba(0,0,0,0.05)]">' +
-            '<div class="flex flex-wrap items-center justify-between gap-2 bg-[#9A5DAE] px-5 py-3 text-white">' +
-              '<div class="flex min-w-0 items-center gap-2.5"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/15 text-[#FDE68A] ring-1 ring-white/25">' + svgIcon('award', 'h-4 w-4') + '</span><div class="min-w-0"><h2 class="text-sm font-bold leading-tight text-white sm:text-base">ผลลัพธ์ที่เกิดกับนักเรียน</h2><div class="text-[11px] font-medium text-white/85">ตัวชี้วัดและผลสัมฤทธิ์ทางการเรียน</div></div></div>' +
+          '<section class="km-card">' +
+            '<div class="km-card-head">' +
+              '<div class="flex min-w-0 items-center gap-2.5"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/15 text-[#FDE68A] ring-1 ring-white/25">' + svgIcon('award', 'h-4 w-4') + '</span><div class="min-w-0"><h2 class="km-h2-white">ผลลัพธ์ที่เกิดกับนักเรียน</h2><div class="text-[11px] font-medium text-white/85">ตัวชี้วัดและผลสัมฤทธิ์ทางการเรียน</div></div></div>' +
               '<span class="rounded-md border border-white/30 bg-white/15 px-2.5 py-0.5 text-[11px] font-bold text-[#FDE68A] tabular-nums">' + metrics.length + ' ตัวชี้วัด</span>' +
             '</div>' +
-            '<div class="border-t border-[#D5B9E1] bg-white p-6">' + metricsHtml + '<p class="' + (metrics.length > 0 ? 'mt-4 ' : '') + 'text-sm leading-relaxed text-zinc-800">' + esc(topic.studentOutcomes) + '</p></div>' +
+            '<div class="km-card-body">' + metricsHtml + '<p class="km-prose ' + (metrics.length > 0 ? 'mt-4' : '') + '">' + esc(topic.studentOutcomes) + '</p></div>' +
           '</section>' +
 
-          '<section class="overflow-hidden rounded-xl border border-[#D5B9E1] bg-[#F4ECF7]/75 shadow-[0_1px_2px_0_rgba(0,0,0,0.05)]">' +
-            '<div class="flex flex-wrap items-center justify-between gap-2 bg-[#9A5DAE] px-5 py-3 text-white">' +
-              '<div class="flex min-w-0 items-center gap-2.5"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/15 text-[#FDE68A] ring-1 ring-white/25">' + svgIcon('sparkles', 'h-4 w-4') + '</span><div class="min-w-0"><h2 class="text-sm font-bold leading-tight text-white sm:text-base">บทเรียนและการพัฒนาต่อเนื่อง</h2><div class="text-[11px] font-medium text-white/85">การสะท้อนผลและแนวทางพัฒนาต่อยอด</div></div></div>' +
-              (isEmbedMode ? '' : '<button type="button" data-topic-edit="true" class="rounded-lg bg-white/15 px-2.5 py-1 text-xs font-semibold text-[#FDE68A] ring-1 ring-white/25 hover:bg-white/25">แก้ไขข้อมูลส่วนนี้</button>') +
+          '<section class="km-card">' +
+            '<div class="km-card-head">' +
+              '<div class="flex min-w-0 items-center gap-2.5"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/15 text-[#FDE68A] ring-1 ring-white/25">' + svgIcon('sparkles', 'h-4 w-4') + '</span><div class="min-w-0"><h2 class="km-h2-white">บทเรียนและการพัฒนาต่อเนื่อง</h2><div class="text-[11px] font-medium text-white/85">การสะท้อนผลและแนวทางพัฒนาต่อยอด</div></div></div>' +
+              (isEmbedMode ? '' : '<button type="button" data-topic-edit="true" class="km-btn-hero-ghost">แก้ไขข้อมูลส่วนนี้</button>') +
             '</div>' +
-            '<div class="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4 border-t border-[#D5B9E1] bg-white p-6">' +
-              '<div class="rounded-lg border border-[#D5B9E1] bg-[#F4ECF7]/50 p-4"><h3 class="m-0 text-xs font-bold text-[#065f46]">จุดเด่นและความสำเร็จ</h3><p class="mt-2 text-sm leading-relaxed whitespace-pre-line ' + (String(topic.reflection || '').trim() ? 'text-slate-700' : 'text-slate-400') + '">' + esc(String(topic.reflection || '').trim() || 'ระบุจุดเด่นและปัจจัยความสำเร็จของการดำเนินงานในหมวดนี้...') + '</p></div>' +
-              '<div class="rounded-lg border border-[#D5B9E1] bg-[#F4ECF7]/50 p-4"><h3 class="m-0 text-xs font-bold text-[#92400e]">สิ่งที่ควรปรับปรุงพัฒนา</h3><p class="mt-2 text-sm leading-relaxed whitespace-pre-line ' + (String(topic.improvementNotes || '').trim() ? 'text-slate-700' : 'text-slate-400') + '">' + esc(String(topic.improvementNotes || '').trim() || 'ระบุประเด็นปัญหา อุปสรรค หรือสิ่งที่ควรปรับปรุงพัฒนา...') + '</p></div>' +
-              '<div class="rounded-lg border border-[#D5B9E1] bg-[#F4ECF7]/50 p-4"><h3 class="m-0 text-xs font-bold text-[#431853]">แนวทางพัฒนาต่อยอด</h3><p class="mt-2 text-sm leading-relaxed whitespace-pre-line ' + (String(topic.nextSteps || '').trim() ? 'text-slate-700' : 'text-slate-400') + '">' + esc(String(topic.nextSteps || '').trim() || 'ระบุแนวทางพัฒนาต่อยอดหรือการขยายผลในภาคเรียนถัดไป...') + '</p></div>' +
+            '<div class="km-card-body grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">' +
+              '<div class="km-subcard"><h3 class="km-h3 text-[#065f46]">จุดเด่นและความสำเร็จ</h3><p class="km-prose mt-2 whitespace-pre-line ' + (String(topic.reflection || '').trim() ? '' : 'text-zinc-400') + '">' + esc(String(topic.reflection || '').trim() || 'ระบุจุดเด่นและปัจจัยความสำเร็จของการดำเนินงานในหมวดนี้...') + '</p></div>' +
+              '<div class="km-subcard"><h3 class="km-h3 text-[#92400e]">สิ่งที่ควรปรับปรุงพัฒนา</h3><p class="km-prose mt-2 whitespace-pre-line ' + (String(topic.improvementNotes || '').trim() ? '' : 'text-zinc-400') + '">' + esc(String(topic.improvementNotes || '').trim() || 'ระบุประเด็นปัญหา อุปสรรค หรือสิ่งที่ควรปรับปรุงพัฒนา...') + '</p></div>' +
+              '<div class="km-subcard"><h3 class="km-h3">แนวทางพัฒนาต่อยอด</h3><p class="km-prose mt-2 whitespace-pre-line ' + (String(topic.nextSteps || '').trim() ? '' : 'text-zinc-400') + '">' + esc(String(topic.nextSteps || '').trim() || 'ระบุแนวทางพัฒนาต่อยอดหรือการขยายผลในภาคเรียนถัดไป...') + '</p></div>' +
             '</div>' +
           '</section>';
 
-      host.innerHTML = '<article class="space-y-6">' +
-        '<header class="overflow-hidden rounded-xl border border-[#B98CCA] bg-[#F4ECF7] shadow-[0_1px_2px_0_rgba(0,0,0,0.05)]">' +
-          '<div class="bg-[#814297] bg-gradient-to-r from-[#742B90] via-[#814297] to-[#9A5DAE] px-5 py-5 text-white sm:px-6">' +
+      host.innerHTML = '<article class="km-page">' +
+        '<header class="km-hero">' +
+          '<div class="km-hero-head">' +
             '<div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">' +
               '<div class="flex min-w-0 flex-1 items-start gap-3.5">' +
                 '<span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/15 text-[#FDE68A] ring-1 ring-white/25 shadow-sm">' +
                   (topicEmoji ? '<span class="text-2xl leading-none" aria-hidden="true">' + topicEmoji + '</span>' : svgIcon(topicIcon, 'h-6 w-6')) +
                 '</span>' +
                 '<div class="min-w-0 flex-1">' +
-                  '<div class="flex w-full flex-wrap items-center gap-1.5 text-xs font-medium text-white/90">' +
-                    '<span class="flex w-full items-center gap-1">' + svgIcon(categoryIcon, 'h-3.5 w-3.5 shrink-0 text-[#FDE68A]') + ' ' + esc(topic.domainTitle) + ' (' + esc(formatCategoryIndicatorsLabel(topic.domainId, topic.indicatorCountLabel)) + ')</span>' +
+                  '<div class="km-hero-eyebrow">' +
+                    svgIcon(categoryIcon, 'h-3.5 w-3.5 shrink-0 text-[#FDE68A]') + ' <span>' + esc(topic.domainTitle) + ' (' + esc(formatCategoryIndicatorsLabel(topic.domainId, topic.indicatorCountLabel)) + ')</span>' +
                   '</div>' +
-                  '<h1 class="mt-1 font-display text-lg font-bold leading-snug text-white sm:text-xl">' + esc(topic.menuTitle) + '</h1>' +
-                  '<div class="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] font-semibold">' +
+                  '<h1 class="km-hero-title">' + esc(topic.menuTitle) + '</h1>' +
+                  '<div class="km-hero-sub mt-1.5 flex flex-wrap items-center gap-2 text-[11px] font-semibold">' +
                     (topic.indicatorCode ? '<span class="rounded-md border border-white/25 bg-white/15 px-2 py-0.5 text-[#FDE68A]">' + esc(topic.indicatorCode) + '</span>' : '') +
                     '<span class="rounded-md border border-white/25 bg-white/10 px-2 py-0.5 text-white/95 tabular-nums">ปีการศึกษา ' + esc(topic.academicYear) + '</span>' +
                     '<span class="rounded-md border border-white/25 bg-white/15 px-2 py-0.5 text-white">' + esc(topic.status) + '</span>' +
                   '</div>' +
                 '</div>' +
               '</div>' +
-              (isEmbedMode ? '' : ('<button type="button" data-topic-edit="true" class="inline-flex items-center gap-1.5 rounded-lg border border-[#D5B9E1] bg-white/95 px-4 py-2 text-xs font-bold text-[#431853] hover:bg-white shrink-0 whitespace-nowrap">' +
-                svgIcon('edit-3', 'h-3.5 w-3.5 text-[#742B90]') +
+              (isEmbedMode ? '' : ('<button type="button" data-topic-edit="true" class="km-btn-hero-gold shrink-0">' +
+                svgIcon('edit-3', 'h-3.5 w-3.5') +
                 '<span>แก้ไขข้อมูล (edit)</span>' +
               '</button>')) +
             '</div>' +
@@ -3572,16 +3607,16 @@ export function buildPureHtmlTopicRuntimeJs() {
 
       function paintEditForm() {
         var objRowsHtml = draft.objectives.map(function (obj, idx) {
-          return '<div class="flex items-center gap-2"><span class="w-6 text-center font-mono text-xs text-zinc-500 tabular-nums">' + (idx + 1) + '.</span><input type="text" aria-label="วัตถุประสงค์ข้อที่ ' + (idx + 1) + '" data-obj-idx="' + idx + '" value="' + esc(obj) + '" class="flex-1 rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black" placeholder="ระบุวัตถุประสงค์..." /><button type="button" data-del-obj="' + idx + '" aria-label="ลบวัตถุประสงค์ข้อ ' + (idx + 1) + '" class="rounded-lg p-2 text-zinc-400 hover:bg-red-50 hover:text-red-600">' + svgIcon('trash-2', 'h-4 w-4') + '</button></div>';
+          return '<div class="flex items-center gap-2"><span class="w-6 text-center font-mono text-xs text-zinc-500 tabular-nums">' + (idx + 1) + '.</span><input type="text" aria-label="วัตถุประสงค์ข้อที่ ' + (idx + 1) + '" data-obj-idx="' + idx + '" value="' + esc(obj) + '" class="km-input !mt-0 flex-1" placeholder="ระบุวัตถุประสงค์..." /><button type="button" data-del-obj="' + idx + '" aria-label="ลบวัตถุประสงค์ข้อ ' + (idx + 1) + '" class="rounded-lg p-2 text-zinc-400 hover:bg-red-50 hover:text-red-600">' + svgIcon('trash-2', 'h-4 w-4') + '</button></div>';
         }).join('');
 
         var evTypes = ['PDF', 'รูปภาพ', 'Google Docs', 'Google Slides', 'Google Drive', 'Canva', 'เอกสาร'];
         var evidenceRowsHtml = draft.evidenceRows.map(function (ev, idx) {
-          return '<div class="grid gap-3 rounded-lg border border-zinc-200 bg-zinc-50 p-4 sm:grid-cols-12">' +
-            '<div class="sm:col-span-4"><label for="edit-ev-title-' + idx + '" class="block text-[11px] font-medium text-zinc-600">ชื่อรายการที่ ' + (idx + 1) + '</label><input id="edit-ev-title-' + idx + '" type="text" data-ev-id="' + esc(ev.id) + '" data-ev-field="title" value="' + esc(ev.title) + '" placeholder="ชื่อเอกสารหรือหลักฐาน..." class="mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-sm text-black" /></div>' +
-            '<div class="sm:col-span-2"><label for="edit-ev-type-' + idx + '" class="block text-[11px] font-medium text-zinc-600">ประเภท</label><select id="edit-ev-type-' + idx + '" data-ev-id="' + esc(ev.id) + '" data-ev-field="fileType" class="mt-1 w-full rounded-lg border border-zinc-300 bg-white px-2 py-1.5 text-sm text-black">' + evTypes.map(function (ft) { return '<option value="' + ft + '" ' + (ev.fileType === ft ? 'selected' : '') + '>' + ft + '</option>'; }).join('') + '</select></div>' +
-            '<div class="sm:col-span-2"><label for="edit-ev-date-' + idx + '" class="block text-[11px] font-medium text-zinc-600">วันที่บันทึก</label><input id="edit-ev-date-' + idx + '" type="date" data-ev-id="' + esc(ev.id) + '" data-ev-field="recordedDate" value="' + esc(ev.recordedDate) + '" class="mt-1 w-full rounded-lg border border-zinc-300 bg-white px-2 py-1.5 text-xs text-black tabular-nums" /></div>' +
-            '<div class="sm:col-span-3"><label for="edit-ev-url-' + idx + '" class="block text-[11px] font-medium text-zinc-600">URL ลิงก์ Drive / Docs / Canva</label><input id="edit-ev-url-' + idx + '" type="url" data-ev-id="' + esc(ev.id) + '" data-ev-field="linkUrl" value="' + esc(ev.linkUrl) + '" placeholder="https://..." class="mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs text-black" /></div>' +
+          return '<div class="km-subcard grid gap-3 sm:grid-cols-12">' +
+            '<div class="sm:col-span-4"><label for="edit-ev-title-' + idx + '" class="km-label">ชื่อรายการที่ ' + (idx + 1) + '</label><input id="edit-ev-title-' + idx + '" type="text" data-ev-id="' + esc(ev.id) + '" data-ev-field="title" value="' + esc(ev.title) + '" placeholder="ชื่อเอกสารหรือหลักฐาน..." class="km-input text-sm" /></div>' +
+            '<div class="sm:col-span-2"><label for="edit-ev-type-' + idx + '" class="km-label">ประเภท</label><select id="edit-ev-type-' + idx + '" data-ev-id="' + esc(ev.id) + '" data-ev-field="fileType" class="km-input text-sm">' + evTypes.map(function (ft) { return '<option value="' + ft + '" ' + (ev.fileType === ft ? 'selected' : '') + '>' + ft + '</option>'; }).join('') + '</select></div>' +
+            '<div class="sm:col-span-2"><label for="edit-ev-date-' + idx + '" class="km-label">วันที่บันทึก</label><input id="edit-ev-date-' + idx + '" type="date" data-ev-id="' + esc(ev.id) + '" data-ev-field="recordedDate" value="' + esc(ev.recordedDate) + '" class="km-input text-xs tabular-nums" /></div>' +
+            '<div class="sm:col-span-3"><label for="edit-ev-url-' + idx + '" class="km-label">URL ลิงก์ Drive / Docs / Canva</label><input id="edit-ev-url-' + idx + '" type="url" data-ev-id="' + esc(ev.id) + '" data-ev-field="linkUrl" value="' + esc(ev.linkUrl) + '" placeholder="https://..." class="km-input text-xs" /></div>' +
             '<div class="flex items-end justify-end sm:col-span-1"><button type="button" data-del-ev="' + esc(ev.id) + '" aria-label="ลบหลักฐาน" class="rounded-lg p-2 text-zinc-500 hover:bg-red-50 hover:text-red-600">' + svgIcon('trash-2', 'h-4 w-4') + '</button></div>' +
           '</div>';
         }).join('');
@@ -3591,89 +3626,104 @@ export function buildPureHtmlTopicRuntimeJs() {
           var body = att.kind === 'image'
             ? '<img src="' + esc(url) + '" alt="' + esc(att.name) + '" class="aspect-[4/3] w-full rounded object-cover bg-zinc-100" />'
             : att.kind === 'canva'
-              ? '<div class="flex aspect-[4/3] flex-col items-center justify-center gap-1.5 rounded bg-gradient-to-br from-[#00C4CC]/15 to-[#742B90]/15 p-3 text-center">' + svgIcon('palette', 'h-7 w-7 text-[#742B90]') + '<span class="line-clamp-2 text-xs font-bold text-black">' + esc(att.name) + '</span><a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-[#742B90] hover:underline">เปิดตรวจสอบใน Canva</a></div>'
+              ? '<div class="flex aspect-[4/3] flex-col items-center justify-center gap-1.5 rounded bg-gradient-to-br from-[#00C4CC]/15 to-[#742B90]/15 p-3 text-center">' + svgIcon('palette', 'h-7 w-7 text-[#742B90]') + '<span class="line-clamp-2 text-xs font-bold text-[#2A0F35]">' + esc(att.name) + '</span><a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-[#742B90] hover:underline">เปิดตรวจสอบใน Canva</a></div>'
               : '<div class="flex aspect-[4/3] items-center justify-center rounded bg-[#F7F1FA] text-xs font-bold text-[#742B90]">PDF: ' + esc(att.name) + '</div>';
-          return '<div class="rounded-lg border border-zinc-200 p-3 space-y-2">' + body + '<input type="text" aria-label="คำบรรยายภาพ ' + esc(att.name) + '" data-att-caption-idx="' + idx + '" value="' + esc(att.caption) + '" placeholder="คำบรรยายภาพ..." class="w-full rounded border border-zinc-300 px-2.5 py-1.5 text-xs text-black" /><div class="flex items-center justify-between text-[11px] text-zinc-500"><span class="truncate">' + esc(att.name) + '</span><button type="button" data-del-att-edit="' + esc(att.id) + '" class="font-semibold text-red-600 hover:underline shrink-0">ลบภาพ</button></div></div>';
+          return '<div class="rounded-lg border border-[#D5B9E1] bg-white p-3 space-y-2">' + body + '<input type="text" aria-label="คำบรรยายภาพ ' + esc(att.name) + '" data-att-caption-idx="' + idx + '" value="' + esc(att.caption) + '" placeholder="คำบรรยายภาพ..." class="km-input !mt-0 text-xs" /><div class="flex items-center justify-between text-[11px] text-zinc-500"><span class="truncate">' + esc(att.name) + '</span><button type="button" data-del-att-edit="' + esc(att.id) + '" class="font-semibold text-red-600 hover:underline shrink-0">ลบภาพ</button></div></div>';
         }).join('') + '</div>';
 
         var metricsHtml = draft.studentMetrics.map(function (m, idx) {
-          return '<div class="flex gap-2 rounded-lg border border-zinc-200 p-2.5"><div class="flex-1 space-y-1.5"><input type="text" aria-label="ชื่อตัวชี้วัดที่ ' + (idx + 1) + '" data-metric-idx="' + idx + '" data-metric-field="label" placeholder="ชื่อตัวชี้วัด" value="' + esc(m.label) + '" class="w-full rounded border border-zinc-300 px-2 py-1 text-xs text-black" /><input type="text" aria-label="ค่าผลลัพธ์ตัวชี้วัดที่ ' + (idx + 1) + '" data-metric-idx="' + idx + '" data-metric-field="value" placeholder="ค่าผลลัพธ์ (เช่น 29 / 30 คะแนน)" value="' + esc(m.value) + '" class="w-full rounded border border-zinc-300 px-2 py-1 text-xs font-bold text-[#742B90]" /></div><button type="button" data-del-metric="' + idx + '" aria-label="ลบสถิติ" class="self-start p-1 text-zinc-400 hover:text-red-600">' + svgIcon('trash-2', 'h-3.5 w-3.5') + '</button></div>';
+          return '<div class="km-subcard flex gap-2 p-3"><div class="flex-1 space-y-1.5"><input type="text" aria-label="ชื่อตัวชี้วัดที่ ' + (idx + 1) + '" data-metric-idx="' + idx + '" data-metric-field="label" placeholder="ชื่อตัวชี้วัด" value="' + esc(m.label) + '" class="km-input !mt-0 text-xs" /><input type="text" aria-label="ค่าผลลัพธ์ตัวชี้วัดที่ ' + (idx + 1) + '" data-metric-idx="' + idx + '" data-metric-field="value" placeholder="ค่าผลลัพธ์ (เช่น 29 / 30 คะแนน)" value="' + esc(m.value) + '" class="km-input !mt-0 text-xs font-bold text-[#742B90]" /></div><button type="button" data-del-metric="' + idx + '" aria-label="ลบสถิติ" class="self-start p-1 text-zinc-400 hover:text-red-600">' + svgIcon('trash-2', 'h-3.5 w-3.5') + '</button></div>';
         }).join('');
 
-        host.innerHTML = '<form id="topic-edit-form" class="space-y-6">' +
-          '<div class="flex flex-col justify-between gap-4 rounded-xl border border-[#742B90]/30 bg-[#F7F1FA] p-5 sm:flex-row sm:items-center">' +
-            '<div><div class="text-xs font-bold text-[#742B90]">โหมดแก้ไขข้อมูล (บันทึกในเบราว์เซอร์) · ' + esc(draft.domainTitle) + '</div><h1 class="mt-1 text-xl font-bold text-black">แก้ไขหมวด: ' + esc(draft.menuTitle || 'ระบุชื่อหัวข้อ') + '</h1></div>' +
-            '<div class="flex items-center gap-2.5 shrink-0">' +
-              '<button type="button" data-edit-cancel="true" class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-4 py-2 text-xs font-semibold text-black hover:bg-zinc-50">' + svgIcon('arrow-left', 'h-3.5 w-3.5') + '<span>ยกเลิก</span></button>' +
-              '<button type="submit" class="inline-flex items-center gap-1.5 rounded-lg bg-[#742B90] px-5 py-2 text-xs font-semibold text-white hover:bg-[#581E6E]">' + svgIcon('save', 'h-3.5 w-3.5') + '<span>บันทึกข้อมูล</span></button>' +
-            '</div>' +
-          '</div>' +
-
-          '<section class="rounded-xl border border-zinc-200 bg-white p-6 space-y-4">' +
-            '<h2 class="text-base font-bold text-[#742B90]">1. ข้อมูลหน้าปกหัวข้อ และรหัสเมนู (menu_id)</h2>' +
-            '<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">' +
-              '<div class="sm:col-span-2"><label for="edit-menu-title" class="block text-xs font-semibold text-black">ชื่อหัวข้อ / เมนู *</label><input id="edit-menu-title" type="text" value="' + esc(draft.menuTitle) + '" class="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black focus:border-[#742B90] focus:outline-none" />' + (errors.menuTitle ? '<p class="mt-1 text-xs text-red-600">' + esc(errors.menuTitle) + '</p>' : '') + '</div>' +
-              '<div class="sm:col-span-2"><label for="edit-menu-id" class="block text-xs font-semibold text-black">รหัสเมนู (menu_id) *</label><div class="mt-1 flex gap-2"><input id="edit-menu-id" type="text" value="' + esc(draft.id) + '" class="flex-1 rounded-lg border border-zinc-300 px-3 py-2 font-mono text-xs text-black focus:border-[#742B90] focus:outline-none" /><button type="button" id="edit-gen-id-btn" class="rounded-lg border border-[#742B90] bg-[#F7F1FA] px-3 py-2 text-xs font-semibold text-[#742B90] hover:bg-[#efe3f5] whitespace-nowrap">สร้าง ID จากชื่อเมนู</button></div>' + (errors.id ? '<p class="mt-1 text-xs text-red-600">' + esc(errors.id) + '</p>' : '') + '</div>' +
-              '<div class="sm:col-span-2"><label for="edit-category-id" class="block text-xs font-semibold text-black">หมวดหมู่เมนู</label><select id="edit-category-id" class="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black">' + categories.map(function (cat) { return '<option value="' + esc(cat.id) + '" ' + (draft.domainId === cat.id ? 'selected' : '') + '>' + esc(cat.title) + ' (' + esc(formatCategoryIndicatorsLabel(cat.id, cat.indicatorsLabel)) + ')</option>'; }).join('') + '</select></div>' +
-              '<div><label for="edit-academic-year" class="block text-xs font-semibold text-black">ปีการศึกษา *</label><input id="edit-academic-year" type="text" value="' + esc(draft.academicYear) + '" class="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black tabular-nums" />' + (errors.academicYear ? '<p class="mt-1 text-xs text-red-600">' + esc(errors.academicYear) + '</p>' : '') + '</div>' +
-              '<div><label for="edit-fiscal-year" class="block text-xs font-semibold text-black">ปีงบประมาณ *</label><input id="edit-fiscal-year" type="text" value="' + esc(draft.fiscalYear) + '" class="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black tabular-nums" />' + (errors.fiscalYear ? '<p class="mt-1 text-xs text-red-600">' + esc(errors.fiscalYear) + '</p>' : '') + '</div>' +
-              '<div class="sm:col-span-2"><label for="edit-indicator-code" class="block text-xs font-semibold text-black">รหัสตัวชี้วัด</label><input id="edit-indicator-code" type="text" value="' + esc(draft.indicatorCode) + '" class="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black" /></div>' +
-              '<div class="sm:col-span-2"><label for="edit-status" class="block text-xs font-semibold text-black">สถานะความสมบูรณ์</label><select id="edit-status" class="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black"><option value="ครบถ้วน" ' + (draft.status === 'ครบถ้วน' ? 'selected' : '') + '>ครบถ้วน</option><option value="กำลังดำเนินการ" ' + (draft.status === 'กำลังดำเนินการ' ? 'selected' : '') + '>กำลังดำเนินการ</option><option value="รอตรวจสอบ" ' + (draft.status === 'รอตรวจสอบ' ? 'selected' : '') + '>รอตรวจสอบ</option></select></div>' +
-            '</div>' +
-          '</section>' +
-
-          '<section class="rounded-xl border border-zinc-200 bg-white p-6 space-y-4">' +
-            '<h2 class="text-base font-bold text-[#742B90]">2. คำอธิบายและวัตถุประสงค์</h2>' +
-            '<div><label for="edit-description" class="block text-xs font-semibold text-black">คำอธิบายหัวข้อ *</label><textarea id="edit-description" rows="3" class="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black focus:border-[#742B90] focus:outline-none">' + esc(draft.description) + '</textarea>' + (errors.description ? '<p class="mt-1 text-xs text-red-600">' + esc(errors.description) + '</p>' : '') + '</div>' +
-            '<div class="space-y-2"><div class="flex items-center justify-between"><span class="text-xs font-semibold text-black">รายการวัตถุประสงค์ *</span><button type="button" id="edit-add-obj" class="inline-flex items-center gap-1 text-xs font-semibold text-[#742B90] hover:underline">' + svgIcon('plus', 'h-3.5 w-3.5') + '<span>เพิ่มวัตถุประสงค์</span></button></div>' + objRowsHtml + (errors.objectives ? '<p class="text-xs text-red-600">' + esc(errors.objectives) + '</p>' : '') + '</div>' +
-          '</section>' +
-
-          '<section class="rounded-xl border border-zinc-200 bg-white p-6 space-y-4">' +
-            '<div class="flex items-center justify-between"><h2 class="text-base font-bold text-[#742B90]">3. ตารางสรุปรายการหลักฐาน</h2><button type="button" id="edit-add-ev" class="inline-flex items-center gap-1.5 rounded-lg bg-[#742B90] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#581E6E]">' + svgIcon('file-plus', 'h-3.5 w-3.5') + '<span>เพิ่มรายการหลักฐาน</span></button></div>' +
-            '<div class="space-y-3">' + evidenceRowsHtml + '</div>' +
-          '</section>' +
-
-          '<section class="rounded-xl border border-zinc-200 bg-white p-6 space-y-5">' +
-            '<div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">' +
-              '<h2 class="text-base font-bold text-[#742B90]">4. ภาพหลักฐาน / PDF และลิงก์ Google Workspace &amp; Canva</h2>' +
-              '<label for="edit-local-upload" class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#742B90] bg-white px-3.5 py-2 text-xs font-semibold text-[#742B90] hover:bg-[#F7F1FA]">' + svgIcon('image', 'h-4 w-4') + '<span>อัปโหลดรูปภาพ / PDF (ในเครื่อง)</span><input id="edit-local-upload" type="file" accept="image/*,.pdf" class="sr-only" /></label>' +
-            '</div>' +
-            '<div class="rounded-lg border border-zinc-200 bg-zinc-50/80 p-4 space-y-2.5">' +
-              '<div class="flex items-center gap-2 text-xs font-bold text-black">' + svgIcon('palette', 'h-4 w-4 text-[#00C4CC]') + '<span>เชื่อมต่องานออกแบบและภาพหลักฐานจาก Canva</span></div>' +
-              '<div class="grid gap-2.5 sm:grid-cols-12">' +
-                '<input id="canva-link-input" type="url" aria-label="ลิงก์งานออกแบบ Canva" placeholder="วางลิงก์ Canva (เช่น https://www.canva.com/design/.../view)" value="' + esc(canvaLinkInput) + '" class="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-xs text-black sm:col-span-6 focus:border-[#742B90] focus:outline-none" />' +
-                '<input id="canva-title-input" type="text" aria-label="ชื่อภาพหลักฐานหรือสื่อ Canva" placeholder="ชื่อภาพหลักฐาน / สื่อ Canva (ไม่บังคับ)" value="' + esc(canvaTitleInput) + '" class="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-xs text-black sm:col-span-4 focus:border-[#742B90] focus:outline-none" />' +
-                '<button type="button" id="edit-add-canva" class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#742B90] px-3 py-2 text-xs font-semibold text-white hover:bg-[#581E6E] sm:col-span-2">' + svgIcon('plus', 'h-3.5 w-3.5') + '<span>เพิ่มจาก Canva</span></button>' +
+        host.innerHTML = '<form id="topic-edit-form" class="km-page">' +
+          '<header class="km-hero">' +
+            '<div class="km-hero-head">' +
+              '<div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">' +
+                '<div class="min-w-0 flex-1">' +
+                  '<div class="km-hero-eyebrow">โหมดแก้ไขข้อมูล (บันทึกในเบราว์เซอร์) · ' + esc(draft.domainTitle) + '</div>' +
+                  '<h1 class="km-hero-title">แก้ไขหมวด: ' + esc(draft.menuTitle || 'ระบุชื่อหัวข้อ') + '</h1>' +
+                '</div>' +
+                '<div class="flex items-center gap-2.5 shrink-0">' +
+                  '<button type="button" data-edit-cancel="true" class="km-btn-hero-ghost">' + svgIcon('arrow-left', 'h-3.5 w-3.5') + '<span>ยกเลิก</span></button>' +
+                  '<button type="submit" class="km-btn-hero-gold">' + svgIcon('save', 'h-3.5 w-3.5') + '<span>บันทึกข้อมูล</span></button>' +
+                '</div>' +
               '</div>' +
-              (canvaError ? '<p class="text-xs text-red-600">' + esc(canvaError) + '</p>' : '') +
             '</div>' +
-            attGridHtml +
-            '<div class="grid gap-3 border-t border-zinc-100 pt-4 sm:grid-cols-2">' +
-              '<div><label for="edit-drive-url" class="block text-xs font-semibold text-black">ลิงก์โฟลเดอร์ Google Drive</label><input id="edit-drive-url" type="url" value="' + esc(draft.workspaceLinks.driveFolderUrl) + '" class="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-xs text-black" /></div>' +
-              '<div><label for="edit-docs-url" class="block text-xs font-semibold text-black">ลิงก์ Google Docs</label><input id="edit-docs-url" type="url" value="' + esc(draft.workspaceLinks.docsUrl) + '" class="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-xs text-black" /></div>' +
-              '<div><label for="edit-slides-url" class="block text-xs font-semibold text-black">ลิงก์ Google Slides</label><input id="edit-slides-url" type="url" value="' + esc(draft.workspaceLinks.slidesUrl) + '" class="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-xs text-black" /></div>' +
-              '<div><label for="edit-canva-url" class="block text-xs font-semibold text-black">ลิงก์ Canva</label><input id="edit-canva-url" type="url" placeholder="https://www.canva.com/design/..." value="' + esc(draft.workspaceLinks.canvaUrl || '') + '" class="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-xs text-black" /></div>' +
-            '</div>' +
-          '</section>' +
+          '</header>' +
 
-          '<section class="rounded-xl border border-zinc-200 bg-white p-6 space-y-4">' +
-            '<div class="flex items-center justify-between"><h2 class="text-base font-bold text-[#742B90]">5. ผลลัพธ์ที่เกิดกับนักเรียน</h2><button type="button" id="edit-add-metric" class="text-xs font-semibold text-[#742B90] hover:underline">+ เพิ่มตัวเลขสถิติ</button></div>' +
-            '<div class="grid gap-3 sm:grid-cols-3">' + metricsHtml + '</div>' +
-            '<textarea id="edit-outcomes" aria-label="สรุปผลลัพธ์ที่เกิดกับนักเรียน" rows="3" placeholder="สรุปผลลัพธ์เชิงคุณภาพและเชิงปริมาณที่เกิดกับผู้เรียน..." class="w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black">' + esc(draft.studentOutcomes) + '</textarea>' +
-          '</section>' +
-
-          '<section class="rounded-xl border border-slate-200 bg-white p-6 text-slate-900">' +
-            '<div class="border-b border-slate-200 pb-4"><span class="block text-xs font-medium text-slate-500">06. บทเรียนและการพัฒนาต่อเนื่อง</span><h2 class="mt-1 text-lg font-semibold text-slate-900">การสะท้อนผลและแนวทางพัฒนาต่อยอด</h2></div>' +
-            '<div class="mt-4 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">' +
-              '<div class="rounded-lg border border-slate-200 bg-slate-50/70 p-4"><h3 class="m-0 text-xs font-semibold text-[#065f46]">จุดเด่นและความสำเร็จ</h3><textarea id="edit-reflection" rows="4" class="mt-2 w-full rounded-md border border-slate-200 bg-white px-2.5 py-2 text-sm leading-relaxed text-slate-700 focus:border-[#742B90] focus:outline-none">' + esc(draft.reflection) + '</textarea></div>' +
-              '<div class="rounded-lg border border-slate-200 bg-slate-50/70 p-4"><h3 class="m-0 text-xs font-semibold text-[#92400e]">สิ่งที่ควรปรับปรุงพัฒนา</h3><textarea id="edit-improvement" rows="4" class="mt-2 w-full rounded-md border border-slate-200 bg-white px-2.5 py-2 text-sm leading-relaxed text-slate-700 focus:border-[#742B90] focus:outline-none">' + esc(draft.improvementNotes || '') + '</textarea></div>' +
-              '<div class="rounded-lg border border-slate-200 bg-slate-50/70 p-4"><h3 class="m-0 text-xs font-semibold text-[#1e3a8a]">แนวทางพัฒนาต่อยอด</h3><textarea id="edit-next-steps" rows="4" class="mt-2 w-full rounded-md border border-slate-200 bg-white px-2.5 py-2 text-sm leading-relaxed text-slate-700 focus:border-[#742B90] focus:outline-none">' + esc(draft.nextSteps) + '</textarea></div>' +
+          '<section class="km-card">' +
+            '<div class="km-card-head-soft"><h2 class="km-h2">1. ข้อมูลหน้าปกหัวข้อ และรหัสเมนู (menu_id)</h2></div>' +
+            '<div class="km-card-body grid gap-4 sm:grid-cols-2 lg:grid-cols-4">' +
+              '<div class="sm:col-span-2"><label for="edit-menu-title" class="km-label">ชื่อหัวข้อ / เมนู *</label><input id="edit-menu-title" type="text" value="' + esc(draft.menuTitle) + '" class="km-input" />' + (errors.menuTitle ? '<p class="mt-1 text-xs text-red-600">' + esc(errors.menuTitle) + '</p>' : '') + '</div>' +
+              '<div class="sm:col-span-2"><label for="edit-menu-id" class="km-label">รหัสเมนู (menu_id) *</label><div class="mt-1 flex gap-2"><input id="edit-menu-id" type="text" value="' + esc(draft.id) + '" class="km-input !mt-0 flex-1 font-mono text-xs" /><button type="button" id="edit-gen-id-btn" class="km-btn-secondary">สร้าง ID จากชื่อเมนู</button></div>' + (errors.id ? '<p class="mt-1 text-xs text-red-600">' + esc(errors.id) + '</p>' : '') + '</div>' +
+              '<div class="sm:col-span-2"><label for="edit-category-id" class="km-label">หมวดหมู่เมนู</label><select id="edit-category-id" class="km-input">' + categories.map(function (cat) { return '<option value="' + esc(cat.id) + '" ' + (draft.domainId === cat.id ? 'selected' : '') + '>' + esc(cat.title) + ' (' + esc(formatCategoryIndicatorsLabel(cat.id, cat.indicatorsLabel)) + ')</option>'; }).join('') + '</select></div>' +
+              '<div><label for="edit-academic-year" class="km-label">ปีการศึกษา *</label><input id="edit-academic-year" type="text" value="' + esc(draft.academicYear) + '" class="km-input tabular-nums" />' + (errors.academicYear ? '<p class="mt-1 text-xs text-red-600">' + esc(errors.academicYear) + '</p>' : '') + '</div>' +
+              '<div><label for="edit-fiscal-year" class="km-label">ปีงบประมาณ *</label><input id="edit-fiscal-year" type="text" value="' + esc(draft.fiscalYear) + '" class="km-input tabular-nums" />' + (errors.fiscalYear ? '<p class="mt-1 text-xs text-red-600">' + esc(errors.fiscalYear) + '</p>' : '') + '</div>' +
+              '<div class="sm:col-span-2"><label for="edit-indicator-code" class="km-label">รหัสตัวชี้วัด</label><input id="edit-indicator-code" type="text" value="' + esc(draft.indicatorCode) + '" class="km-input" /></div>' +
+              '<div class="sm:col-span-2"><label for="edit-status" class="km-label">สถานะความสมบูรณ์</label><select id="edit-status" class="km-input"><option value="ครบถ้วน" ' + (draft.status === 'ครบถ้วน' ? 'selected' : '') + '>ครบถ้วน</option><option value="กำลังดำเนินการ" ' + (draft.status === 'กำลังดำเนินการ' ? 'selected' : '') + '>กำลังดำเนินการ</option><option value="รอตรวจสอบ" ' + (draft.status === 'รอตรวจสอบ' ? 'selected' : '') + '>รอตรวจสอบ</option></select></div>' +
             '</div>' +
           '</section>' +
 
-          '<div class="flex items-center justify-end gap-3 border-t border-zinc-200 pt-4">' +
-            '<button type="button" data-edit-cancel="true" class="rounded-lg border border-zinc-300 bg-white px-5 py-2.5 text-sm font-medium text-black hover:bg-zinc-50">ยกเลิก</button>' +
-            '<button type="submit" class="inline-flex items-center gap-2 rounded-lg bg-[#742B90] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#581E6E]">' + svgIcon('save', 'h-4 w-4') + '<span>บันทึกการเปลี่ยนแปลง</span></button>' +
+          '<section class="km-card">' +
+            '<div class="km-card-head-soft"><h2 class="km-h2">2. คำอธิบายและวัตถุประสงค์</h2></div>' +
+            '<div class="km-card-body space-y-4">' +
+              '<div><label for="edit-description" class="km-label">คำอธิบายหัวข้อ *</label><textarea id="edit-description" rows="3" class="km-input">' + esc(draft.description) + '</textarea>' + (errors.description ? '<p class="mt-1 text-xs text-red-600">' + esc(errors.description) + '</p>' : '') + '</div>' +
+              '<div class="space-y-2"><div class="flex items-center justify-between"><span class="km-label">รายการวัตถุประสงค์ *</span><button type="button" id="edit-add-obj" class="inline-flex items-center gap-1 text-xs font-semibold text-[#742B90] hover:underline">' + svgIcon('plus', 'h-3.5 w-3.5') + '<span>เพิ่มวัตถุประสงค์</span></button></div>' + objRowsHtml + (errors.objectives ? '<p class="text-xs text-red-600">' + esc(errors.objectives) + '</p>' : '') + '</div>' +
+            '</div>' +
+          '</section>' +
+
+          '<section class="km-card">' +
+            '<div class="km-card-head-soft"><h2 class="km-h2">3. ตารางสรุปรายการหลักฐาน</h2><button type="button" id="edit-add-ev" class="km-btn-primary">' + svgIcon('file-plus', 'h-3.5 w-3.5') + '<span>เพิ่มรายการหลักฐาน</span></button></div>' +
+            '<div class="km-card-body space-y-3">' + evidenceRowsHtml + '</div>' +
+          '</section>' +
+
+          '<section class="km-card">' +
+            '<div class="km-card-head-soft">' +
+              '<h2 class="km-h2">4. ภาพหลักฐาน / PDF และลิงก์ Google Workspace &amp; Canva</h2>' +
+              '<label for="edit-local-upload" class="km-btn-secondary cursor-pointer">' + svgIcon('image', 'h-4 w-4') + '<span>อัปโหลดรูปภาพ / PDF (ในเครื่อง)</span><input id="edit-local-upload" type="file" accept="image/*,.pdf" class="sr-only" /></label>' +
+            '</div>' +
+            '<div class="km-card-body space-y-5">' +
+              '<div class="km-subcard space-y-2.5">' +
+                '<div class="flex items-center gap-2 text-xs font-bold text-[#431853]">' + svgIcon('palette', 'h-4 w-4 text-[#00C4CC]') + '<span>เชื่อมต่องานออกแบบและภาพหลักฐานจาก Canva</span></div>' +
+                '<div class="grid gap-2.5 sm:grid-cols-12">' +
+                  '<input id="canva-link-input" type="url" aria-label="ลิงก์งานออกแบบ Canva" placeholder="วางลิงก์ Canva (เช่น https://www.canva.com/design/.../view)" value="' + esc(canvaLinkInput) + '" class="km-input !mt-0 text-xs sm:col-span-6" />' +
+                  '<input id="canva-title-input" type="text" aria-label="ชื่อภาพหลักฐานหรือสื่อ Canva" placeholder="ชื่อภาพหลักฐาน / สื่อ Canva (ไม่บังคับ)" value="' + esc(canvaTitleInput) + '" class="km-input !mt-0 text-xs sm:col-span-4" />' +
+                  '<button type="button" id="edit-add-canva" class="km-btn-primary sm:col-span-2">' + svgIcon('plus', 'h-3.5 w-3.5') + '<span>เพิ่มจาก Canva</span></button>' +
+                '</div>' +
+                (canvaError ? '<p class="text-xs text-red-600">' + esc(canvaError) + '</p>' : '') +
+              '</div>' +
+              attGridHtml +
+              '<div class="grid gap-3 border-t border-[#E7D8EF] pt-4 sm:grid-cols-2">' +
+                '<div><label for="edit-drive-url" class="km-label">ลิงก์โฟลเดอร์ Google Drive</label><input id="edit-drive-url" type="url" value="' + esc(draft.workspaceLinks.driveFolderUrl) + '" class="km-input text-xs" /></div>' +
+                '<div><label for="edit-docs-url" class="km-label">ลิงก์ Google Docs</label><input id="edit-docs-url" type="url" value="' + esc(draft.workspaceLinks.docsUrl) + '" class="km-input text-xs" /></div>' +
+                '<div><label for="edit-slides-url" class="km-label">ลิงก์ Google Slides</label><input id="edit-slides-url" type="url" value="' + esc(draft.workspaceLinks.slidesUrl) + '" class="km-input text-xs" /></div>' +
+                '<div><label for="edit-canva-url" class="km-label">ลิงก์ Canva</label><input id="edit-canva-url" type="url" placeholder="https://www.canva.com/design/..." value="' + esc(draft.workspaceLinks.canvaUrl || '') + '" class="km-input text-xs" /></div>' +
+              '</div>' +
+            '</div>' +
+          '</section>' +
+
+          '<section class="km-card">' +
+            '<div class="km-card-head-soft"><h2 class="km-h2">5. ผลลัพธ์ที่เกิดกับนักเรียน</h2><button type="button" id="edit-add-metric" class="km-btn-secondary">+ เพิ่มตัวเลขสถิติ</button></div>' +
+            '<div class="km-card-body space-y-4">' +
+              '<div class="grid gap-3 sm:grid-cols-3">' + metricsHtml + '</div>' +
+              '<textarea id="edit-outcomes" aria-label="สรุปผลลัพธ์ที่เกิดกับนักเรียน" rows="3" placeholder="สรุปผลลัพธ์เชิงคุณภาพและเชิงปริมาณที่เกิดกับผู้เรียน..." class="km-input">' + esc(draft.studentOutcomes) + '</textarea>' +
+            '</div>' +
+          '</section>' +
+
+          '<section class="km-card">' +
+            '<div class="km-card-head-soft">' +
+              '<div><span class="block text-xs font-bold text-[#742B90]">06. บทเรียนและการพัฒนาต่อเนื่อง</span><h2 class="km-h2 mt-0.5">การสะท้อนผลและแนวทางพัฒนาต่อยอด</h2></div>' +
+            '</div>' +
+            '<div class="km-card-body grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">' +
+              '<div class="km-subcard"><h3 class="km-h3 text-[#065f46]">จุดเด่นและความสำเร็จ</h3><textarea id="edit-reflection" rows="4" aria-label="จุดเด่นและความสำเร็จ" class="km-input text-sm leading-relaxed">' + esc(draft.reflection) + '</textarea></div>' +
+              '<div class="km-subcard"><h3 class="km-h3 text-[#92400e]">สิ่งที่ควรปรับปรุงพัฒนา</h3><textarea id="edit-improvement" rows="4" aria-label="สิ่งที่ควรปรับปรุงพัฒนา" class="km-input text-sm leading-relaxed">' + esc(draft.improvementNotes || '') + '</textarea></div>' +
+              '<div class="km-subcard"><h3 class="km-h3">แนวทางพัฒนาต่อยอด</h3><textarea id="edit-next-steps" rows="4" aria-label="แนวทางพัฒนาต่อยอด" class="km-input text-sm leading-relaxed">' + esc(draft.nextSteps) + '</textarea></div>' +
+            '</div>' +
+          '</section>' +
+
+          '<div class="flex items-center justify-end gap-3 border-t border-[#E7D8EF] pt-4">' +
+            '<button type="button" data-edit-cancel="true" class="km-btn-secondary">ยกเลิก</button>' +
+            '<button type="submit" class="km-btn-primary">' + svgIcon('save', 'h-4 w-4') + '<span>บันทึกการเปลี่ยนแปลง</span></button>' +
           '</div>' +
         '</form>';
 

@@ -3,7 +3,7 @@ import {
   filterModulesByPdca,
   PDCA_STAGES,
 } from '../utils/dashboardMetrics.js';
-import { escapeHtml, safeUrl, schoolLogoHtml } from './dom.js';
+import { escapeHtml, renderPageHeroHeaderHtml, safeUrl } from './dom.js';
 import { iconSvg } from './icons.js';
 
 function renderGaugeSvg(percent) {
@@ -339,94 +339,74 @@ export function mountDashboardView(container, actions) {
       )
       .join('');
 
-    container.innerHTML = `<div class="space-y-5">
-      <section class="overflow-hidden rounded-2xl border-[1.5px] border-[#B98CCA] bg-white shadow-[0_4px_20px_-2px_rgba(116,43,144,0.08)]">
-        <div class="bg-gradient-to-r from-[#531D69] via-[#742B90] to-[#9A5DAE] px-5 py-4 text-white">
-          <div class="flex flex-col justify-between gap-3 md:flex-row md:items-center">
-            <div class="flex items-center gap-3">
-              ${schoolLogoHtml('h-11 w-11 shrink-0 rounded-full bg-white p-0.5 shadow-sm')}
-              <div>
-                <div class="text-xs font-medium text-purple-100">${escapeHtml(state.profile.schoolName)} · ${escapeHtml(state.profile.affiliation)}</div>
-                <h1 class="font-display text-lg font-bold tracking-tight text-white sm:text-2xl">
-                  ระบบแฟ้มงานครูและ Dashboard ผลงานรายบุคคล
-                </h1>
-                <p class="text-xs text-[#FDE68A]">
-                  Integrated Teacher Portfolio : เชื่อมโยงงาน 12 หมวด สู่การพัฒนาคุณภาพผู้เรียนอย่างเป็นระบบ
-                </p>
-              </div>
-            </div>
-            <div class="flex flex-wrap items-center gap-2 shrink-0">
-              <button
-                type="button"
-                data-nav="profile-personal"
-                class="whitespace-nowrap rounded-lg border border-white/25 bg-white/15 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/25"
-              >ประวัติครูผู้สอน</button>
-              <a
-                href="${escapeHtml(driveUrl)}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#FBBF24] px-3.5 py-2 text-xs font-bold text-[#2A0F35] transition hover:bg-[#F59E0B]"
-              >
-                ${iconSvg('folder-open', 'h-3.5 w-3.5')}
-                <span>Google Drive</span>
-              </a>
-            </div>
-          </div>
+    const heroFooterStripHtml = `<div class="km-hero-foot flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <div class="flex items-center gap-3.5">
+        ${
+          avatarSrc
+            ? `<img
+                src="${escapeHtml(avatarSrc)}"
+                alt="${escapeHtml(state.profile.fullName)}"
+                referrerpolicy="no-referrer"
+                class="h-14 w-14 shrink-0 rounded-xl border border-[#B98CCA] object-cover object-top bg-white"
+              />`
+            : `<div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-[#B98CCA] bg-white text-[#742B90]">
+                ${iconSvg('user', 'h-6 w-6')}
+              </div>`
+        }
+        <div>
+          <div class="font-display text-base font-bold text-[#2A0F35]">${escapeHtml(state.profile.fullName)}</div>
+          <div class="text-xs font-medium text-zinc-700">${escapeHtml(positionLine)} · ${escapeHtml(state.profile.subjectGroup)}</div>
+          <div class="mt-0.5 text-[11px] text-zinc-500">ภาคเรียนที่ 2 ปีการศึกษา 2569 · เกณฑ์การประเมิน ว9/2564 (PA)</div>
         </div>
+      </div>
 
-        <div class="flex flex-col justify-between gap-4 border-t border-[#E7D8EF] bg-[#FAF6FB] px-5 py-3.5 sm:flex-row sm:items-center">
-          <div class="flex items-center gap-3.5">
-            ${
-              avatarSrc
-                ? `<img
-                    src="${escapeHtml(avatarSrc)}"
-                    alt="${escapeHtml(state.profile.fullName)}"
-                    referrerpolicy="no-referrer"
-                    class="h-14 w-14 shrink-0 rounded-xl border border-[#B98CCA] object-cover object-top bg-white"
-                  />`
-                : `<div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-[#B98CCA] bg-white text-[#742B90]">
-                    ${iconSvg('user', 'h-6 w-6')}
-                  </div>`
-            }
-            <div>
-              <div class="font-display text-base font-bold text-[#2A0F35]">${escapeHtml(state.profile.fullName)}</div>
-              <div class="text-xs font-medium text-zinc-700">${escapeHtml(positionLine)} · ${escapeHtml(state.profile.subjectGroup)}</div>
-              <div class="mt-0.5 text-[11px] text-zinc-500">ภาคเรียนที่ 2 ปีการศึกษา 2569 · เกณฑ์การประเมิน ว9/2564 (PA)</div>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-4 text-xs tabular-nums">
-            <div class="border-l border-[#D5B9E1] pl-3">
-              <div class="text-[11px] text-zinc-500">หมวดงานในระบบ</div>
-              <div class="font-bold text-[#742B90]">${summary.totalModules} หมวดงาน</div>
-            </div>
-            <div class="border-l border-[#D5B9E1] pl-3">
-              <div class="text-[11px] text-zinc-500">ความก้าวหน้าหลักฐาน</div>
-              <div class="font-bold text-[#742B90]">${summary.completedEvidence}/${summary.totalEvidence} รายการ (${summary.overallProgressPercent}%)</div>
-            </div>
-            <div class="border-l border-[#D5B9E1] pl-3">
-              <div class="text-[11px] text-zinc-500">ผลตรวจแผนฯ 2 วิชา</div>
-              <div class="font-bold text-emerald-700">29 / 30 (ดีมาก)</div>
-            </div>
-          </div>
+      <div class="flex flex-wrap items-center gap-4 text-xs tabular-nums">
+        <div class="border-l border-[#D5B9E1] pl-3">
+          <div class="text-[11px] text-zinc-500">หมวดงานในระบบ</div>
+          <div class="font-bold text-[#742B90]">${summary.totalModules} หมวดงาน</div>
         </div>
-      </section>
+        <div class="border-l border-[#D5B9E1] pl-3">
+          <div class="text-[11px] text-zinc-500">ความก้าวหน้าหลักฐาน</div>
+          <div class="font-bold text-[#742B90]">${summary.completedEvidence}/${summary.totalEvidence} รายการ (${summary.overallProgressPercent}%)</div>
+        </div>
+        <div class="border-l border-[#D5B9E1] pl-3">
+          <div class="text-[11px] text-zinc-500">ผลตรวจแผนฯ 2 วิชา</div>
+          <div class="font-bold text-emerald-700">29 / 30 (ดีมาก)</div>
+        </div>
+      </div>
+    </div>`;
+
+    container.innerHTML = `<div class="km-page">
+      ${renderPageHeroHeaderHtml({
+        tag: 'section',
+        bannerUrl: state.profile.bannerUrl,
+        eyebrowHtml: `${escapeHtml(state.profile.schoolName)} · ${escapeHtml(state.profile.affiliation)}`,
+        titleHtml: 'ระบบแฟ้มงานครูและ Dashboard ผลงานรายบุคคล',
+        subtitleHtml:
+          'Integrated Teacher Portfolio : เชื่อมโยงงาน 12 หมวด สู่การพัฒนาคุณภาพผู้เรียนอย่างเป็นระบบ',
+        actionsHtml: `<button type="button" data-nav="profile-personal" class="km-btn-hero-ghost">ประวัติครูผู้สอน</button>
+          <a href="${escapeHtml(driveUrl)}" target="_blank" rel="noopener noreferrer" class="km-btn-hero-gold">
+            ${iconSvg('folder-open', 'h-3.5 w-3.5')}
+            <span>Google Drive</span>
+          </a>`,
+        footerStripHtml: heroFooterStripHtml,
+      })}
 
       <div class="grid gap-5 lg:grid-cols-12">
-        <section class="overflow-hidden rounded-2xl border border-[#D5B9E1] bg-white lg:col-span-8">
-          <div class="flex flex-col justify-between gap-3 bg-gradient-to-r from-[#742B90] to-[#9A5DAE] px-4 py-3 text-white sm:flex-row sm:items-center">
+        <section class="km-card lg:col-span-8">
+          <div class="km-card-head">
             <div class="flex items-center gap-2">
               ${iconSvg('layers', 'h-4 w-4 shrink-0 text-[#FDE68A]')}
-              <h2 class="font-display text-sm font-bold">ภาพรวมระบบ (Integrated Model) : 12 หมวดงานสู่ผลลัพธ์ผู้เรียน</h2>
+              <h2 class="km-h2-white">ภาพรวมระบบ (Integrated Model) : 12 หมวดงานสู่ผลลัพธ์ผู้เรียน</h2>
             </div>
             <span class="text-xs font-medium text-purple-100 tabular-nums">แสดง ${visibleModules.length} / ${summary.totalModules} หมวด</span>
           </div>
 
           ${renderPdcaCycleDiagram(activePhase)}
 
-          <div class="p-4">
+          <div class="km-card-body">
             <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-bold text-[#2A0F35]">แฟ้มงานครูทั้ง 12 หมวด (คลิกเพื่อเปิดรายละเอียดและหลักฐาน)</span>
+              <h3 class="km-h3">แฟ้มงานครูทั้ง 12 หมวด (คลิกเพื่อเปิดรายละเอียดและหลักฐาน)</h3>
               <div class="flex flex-wrap items-center gap-1 rounded-lg bg-[#F6EFF9] p-1" role="group" aria-label="ตัวกรองวงจร PDCA+E">
                 ${filterTabsHtml}
               </div>
@@ -439,12 +419,14 @@ export function mountDashboardView(container, actions) {
         </section>
 
         <aside class="space-y-4 lg:col-span-4">
-          <section class="overflow-hidden rounded-2xl border border-[#D5B9E1] bg-white">
-            <div class="flex items-center gap-2 bg-gradient-to-r from-[#742B90] to-[#9A5DAE] px-4 py-2.5 text-white">
-              ${iconSvg('layout-dashboard', 'h-4 w-4 shrink-0 text-[#FDE68A]')}
-              <h2 class="font-display text-sm font-bold">Dashboard สรุปผลการดำเนินงาน</h2>
+          <section class="km-card">
+            <div class="km-card-head">
+              <div class="flex items-center gap-2">
+                ${iconSvg('layout-dashboard', 'h-4 w-4 shrink-0 text-[#FDE68A]')}
+                <h2 class="km-h2-white">Dashboard สรุปผลการดำเนินงาน</h2>
+              </div>
             </div>
-            <div class="grid items-center gap-3 p-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+            <div class="km-card-body grid items-center gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               <div>
                 ${renderGaugeSvg(summary.overallProgressPercent)}
                 <div class="mt-1 text-center text-[11px] text-zinc-500 tabular-nums">
@@ -472,44 +454,52 @@ export function mountDashboardView(container, actions) {
             </div>
           </section>
 
-          <section class="overflow-hidden rounded-2xl border border-[#D5B9E1] bg-white">
-            <div class="flex items-center gap-2 bg-gradient-to-r from-[#742B90] to-[#9A5DAE] px-4 py-2.5 text-white">
-              ${iconSvg('award', 'h-4 w-4 shrink-0 text-[#FDE68A]')}
-              <h2 class="font-display text-sm font-bold">ตัวชี้วัดตาม PA (3 ด้าน)</h2>
+          <section class="km-card">
+            <div class="km-card-head">
+              <div class="flex items-center gap-2">
+                ${iconSvg('award', 'h-4 w-4 shrink-0 text-[#FDE68A]')}
+                <h2 class="km-h2-white">ตัวชี้วัดตาม PA (3 ด้าน)</h2>
+              </div>
             </div>
-            <div class="space-y-2.5 p-3.5">
+            <div class="km-card-body space-y-2.5">
               ${paRowsHtml}
             </div>
           </section>
 
-          <section class="overflow-hidden rounded-2xl border border-[#D5B9E1] bg-white">
-            <div class="flex items-center gap-2 bg-gradient-to-r from-[#742B90] to-[#9A5DAE] px-4 py-2.5 text-white">
-              ${iconSvg('student-works', 'h-4 w-4 shrink-0 text-[#FDE68A]')}
-              <h2 class="font-display text-sm font-bold">ผลลัพธ์ผู้เรียนและงานสอน (Outcome)</h2>
+          <section class="km-card">
+            <div class="km-card-head">
+              <div class="flex items-center gap-2">
+                ${iconSvg('student-works', 'h-4 w-4 shrink-0 text-[#FDE68A]')}
+                <h2 class="km-h2-white">ผลลัพธ์ผู้เรียนและงานสอน (Outcome)</h2>
+              </div>
             </div>
-            <div class="grid grid-cols-1 gap-2.5 p-3.5 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+            <div class="km-card-body grid grid-cols-1 gap-2.5 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
               ${outcomeTilesHtml}
             </div>
           </section>
 
-          <section class="overflow-hidden rounded-2xl border border-[#D5B9E1] bg-white">
-            <div class="flex items-center gap-2 bg-gradient-to-r from-[#742B90] to-[#9A5DAE] px-4 py-2.5 text-white">
-              ${iconSvg('file-text', 'h-4 w-4 shrink-0 text-[#FDE68A]')}
-              <h2 class="font-display text-sm font-bold">รายงานและเอกสารสำคัญ</h2>
+          <section class="km-card">
+            <div class="km-card-head">
+              <div class="flex items-center gap-2">
+                ${iconSvg('file-text', 'h-4 w-4 shrink-0 text-[#FDE68A]')}
+                <h2 class="km-h2-white">รายงานและเอกสารสำคัญ</h2>
+              </div>
             </div>
-            <div class="grid grid-cols-2 gap-2 p-3.5 sm:grid-cols-3">
+            <div class="km-card-body grid grid-cols-2 gap-2 sm:grid-cols-3">
               ${reportsHtml}
             </div>
           </section>
         </aside>
       </div>
 
-      <section class="overflow-hidden rounded-2xl border border-[#D5B9E1] bg-[#FAF6FB]">
-        <div class="flex items-center gap-2 bg-gradient-to-r from-[#742B90] to-[#9A5DAE] px-4 py-2.5 text-white">
-          ${iconSvg('sparkles', 'h-4 w-4 shrink-0 text-[#FDE68A]')}
-          <h2 class="font-display text-sm font-bold">ผลที่เกิดขึ้นอย่างเป็นระบบ</h2>
+      <section class="km-card bg-[#FAF6FB]">
+        <div class="km-card-head">
+          <div class="flex items-center gap-2">
+            ${iconSvg('sparkles', 'h-4 w-4 shrink-0 text-[#FDE68A]')}
+            <h2 class="km-h2-white">ผลที่เกิดขึ้นอย่างเป็นระบบ</h2>
+          </div>
         </div>
-        <div class="grid grid-cols-1 gap-3 p-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="km-card-body grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           ${systemicFlowHtml}
         </div>
       </section>

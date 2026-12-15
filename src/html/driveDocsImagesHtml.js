@@ -7,7 +7,7 @@ import {
   pickFolderCoverPhoto,
   syncDriveRegistryData,
 } from '../utils/driveAlbums.js';
-import { escapeHtml, safeUrl } from './dom.js';
+import { escapeHtml, renderPageHeroHeaderHtml, safeUrl } from './dom.js';
 import { iconSvg } from './icons.js';
 import { safeStorageGet } from '../utils/safeStorage.js';
 
@@ -38,51 +38,39 @@ function renderDriveDocsImagesInnerHtml(
 ) {
   const headerSelectorHtml = embedded
     ? ''
-    : `<div class="mb-5 flex flex-col gap-3 rounded-xl border border-[#E7D8EF] bg-[#FAF6FB] px-4 py-3 md:flex-row md:items-center md:justify-between">
-      <div class="flex items-center gap-3 min-w-0">
-        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#742B90] to-[#9A5DAE] text-[#FDE68A] shadow-xs">
-          ${iconSvg('folder-open', 'h-5 w-5')}
-        </span>
-        <div class="min-w-0">
-          <h1 data-ddi-heading class="font-display truncate text-base sm:text-lg font-bold text-[#431853]">
-            ${escapeHtml(initialFolder?.title || 'คลังเอกสารและภาพหลักฐาน')}
-          </h1>
-          <p class="mt-0.5 text-xs text-[#6B4A7A]">
-            แสดงรายการเอกสารและภาพหลักฐานของโฟลเดอร์ที่เลือก
-          </p>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2 shrink-0">
-        <label for="${escapeHtml(selectId)}" class="text-xs font-bold text-[#431853]">เลือกโฟลเดอร์:</label>
-        <select
-          id="${escapeHtml(selectId)}"
-          data-ddi-select
-          class="rounded-lg border border-[#D5B9E1] bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#431853] shadow-2xs transition hover:border-[#B98CCA] focus:border-[#742B90] focus:outline-none focus:ring-2 focus:ring-[#742B90]/20 cursor-pointer"
-        >
-          ${FOLDERS.map(
-            (item, idx) =>
-              `<option value="${idx}" ${idx === selectedIndex ? 'selected' : ''}>${escapeHtml(item.title)}</option>`
-          ).join('')}
-        </select>
-      </div>
-    </div>`;
+    : renderPageHeroHeaderHtml({
+        tag: 'header',
+        eyebrowHtml: 'GOOGLE DRIVE · EVIDENCE REGISTRY',
+        titleHtml: escapeHtml(initialFolder?.title || 'คลังเอกสารและภาพหลักฐาน'),
+        titleAttrs: 'data-ddi-heading',
+        subtitleHtml: 'แสดงรายการเอกสารและภาพหลักฐานของโฟลเดอร์ที่เลือก',
+        mediaHtml: `<span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/15 text-[#FDE68A] ring-1 ring-white/25 shadow-sm">
+          ${iconSvg('folder-open', 'h-6 w-6')}
+        </span>`,
+        actionsHtml: `<label for="${escapeHtml(selectId)}" class="text-xs font-semibold text-[#FDE68A]">เลือกโฟลเดอร์:</label>
+          <select
+            id="${escapeHtml(selectId)}"
+            data-ddi-select
+            class="km-input !mt-0 !w-auto !py-1.5 !text-xs font-semibold cursor-pointer"
+          >
+            ${FOLDERS.map(
+              (item, idx) =>
+                `<option value="${idx}" ${idx === selectedIndex ? 'selected' : ''}>${escapeHtml(item.title)}</option>`
+            ).join('')}
+          </select>`,
+      });
 
   const innerContent = `${headerSelectorHtml}
 
-    <div data-ddi-status class="${
-      embedded
-        ? 'rounded-xl border border-[#D5B9E1] bg-white py-10 text-center text-sm font-medium text-[#6B4A7A] shadow-[0_1px_2px_0_rgba(0,0,0,0.05)]'
-        : 'py-12 text-center text-sm font-medium text-[#6B4A7A]'
-    }">
+    <div data-ddi-status class="km-card km-card-body py-10 text-center text-sm font-medium text-[#6B4A7A]">
       กำลังซิงค์ข้อมูลจากระบบทะเบียนเอกสารและคลังภาพหลักฐาน...
     </div>
 
-    <div data-ddi-content-wrapper class="${embedded ? 'space-y-6' : 'space-y-8'} hidden">
-      <section class="overflow-hidden rounded-2xl border-[1.5px] border-[#B98CCA] bg-white shadow-[0_4px_20px_-2px_rgba(116,43,144,0.08)]">
-        <div class="flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-[#742B90] via-[#8D4AA2] to-[#A56AB7] px-4 py-3 text-white">
+    <div data-ddi-content-wrapper class="space-y-5 hidden">
+      <section class="km-card">
+        <div class="km-card-head">
           <div class="min-w-0">
-            <h2 data-ddi-docs-title class="font-display text-sm sm:text-base font-bold text-white">
+            <h2 data-ddi-docs-title class="km-h2-white">
               📄 รายการเอกสาร (ใช้การซิงค์ข้อมูล)
             </h2>
             <p data-ddi-docs-meta class="mt-0.5 text-[11px] text-[#F3E8FF] truncate">
@@ -90,28 +78,18 @@ function renderDriveDocsImagesInnerHtml(
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              data-ddi-widget-sync
-              class="inline-flex items-center gap-1 rounded-xl bg-white/15 px-3 py-1.5 text-xs font-bold text-[#FDE68A] transition hover:bg-white/25 cursor-pointer"
-            >
-              <span data-ddi-widget-sync-icon class="inline-flex">${iconSvg('refresh-cw', 'h-3.5 w-3.5')}</span>
+            <button type="button" data-ddi-widget-sync class="km-btn-hero-ghost">
+              <span data-ddi-widget-sync-icon class="inline-flex text-[#FDE68A]">${iconSvg('refresh-cw', 'h-3.5 w-3.5')}</span>
               <span>ซิงค์ข้อมูล</span>
             </button>
-            <a
-              data-ddi-open-doc-drive
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 rounded-xl bg-[#FBBF24] px-3 py-1.5 text-xs font-bold text-[#2A0F35] shadow transition hover:bg-[#F59E0B]"
-            >
+            <a data-ddi-open-doc-drive href="#" target="_blank" rel="noopener noreferrer" class="km-btn-hero-gold">
               <span>เปิดโฟลเดอร์เอกสารใน Drive ↗</span>
             </a>
           </div>
         </div>
 
-        <div class="bg-[#FAF6FB]/80 p-3">
-          <div data-ddi-docs-empty class="hidden rounded-xl border border-[#D5B9E1] bg-[#F4ECF7]/75 py-8 text-center text-sm font-medium text-[#431853]">
+        <div class="km-card-body bg-[#FAF6FB]/60">
+          <div data-ddi-docs-empty class="hidden km-subcard bg-[#F4ECF7]/75 py-8 text-center text-sm font-medium text-[#431853]">
             ไม่พบรายการเอกสารในหมวดหมู่นี้
           </div>
 
@@ -121,12 +99,12 @@ function renderDriveDocsImagesInnerHtml(
         </div>
       </section>
 
-      <section class="overflow-hidden rounded-2xl border-[1.5px] border-[#B98CCA] bg-white shadow-[0_4px_20px_-2px_rgba(116,43,144,0.08)]">
-        <div class="flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-[#742B90] via-[#8D4AA2] to-[#A56AB7] px-4 py-3 text-white">
+      <section class="km-card">
+        <div class="km-card-head">
           <div class="flex items-center gap-2 min-w-0">
             ${iconSvg('camera', 'h-4 w-4 shrink-0 text-[#FDE68A]')}
             <div class="min-w-0">
-              <h2 data-ddi-images-title class="font-display text-sm sm:text-base font-bold text-white">
+              <h2 data-ddi-images-title class="km-h2-white">
                 🖼️ ภาพหลักฐาน (ใช้การซิงค์ข้อมูล)
               </h2>
               <p data-ddi-images-meta class="mt-0.5 text-[11px] text-[#F3E8FF] truncate">
@@ -135,44 +113,26 @@ function renderDriveDocsImagesInnerHtml(
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              data-ddi-randomize-cover
-              class="inline-flex items-center gap-1 rounded-xl bg-white/15 px-3 py-1.5 text-xs font-bold text-[#FDE68A] transition hover:bg-white/25 cursor-pointer"
-            >
-              ${iconSvg('sparkles', 'h-3.5 w-3.5')}
+            <button type="button" data-ddi-randomize-cover class="km-btn-hero-ghost">
+              ${iconSvg('sparkles', 'h-3.5 w-3.5 text-[#FDE68A]')}
               <span>สุ่มหน้าปก</span>
             </button>
-            <button
-              type="button"
-              data-ddi-images-sync
-              class="inline-flex items-center gap-1 rounded-xl bg-white/15 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-white/25 cursor-pointer"
-            >
+            <button type="button" data-ddi-images-sync class="km-btn-hero-ghost">
               <span data-ddi-images-sync-icon class="inline-flex text-[#FDE68A]">${iconSvg('refresh-cw', 'h-3.5 w-3.5')}</span>
               <span>ซิงค์ Drive</span>
             </button>
-            <button
-              type="button"
-              data-ddi-open-all-photos
-              class="hidden inline-flex items-center gap-1 rounded-xl bg-white/15 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-white/25 cursor-pointer"
-            >
+            <button type="button" data-ddi-open-all-photos class="hidden km-btn-hero-ghost">
               ${iconSvg('images', 'h-3.5 w-3.5 text-[#FDE68A]')}
               <span data-ddi-open-all-label>ดูรูปทั้งหมด</span>
             </button>
-            <a
-              data-ddi-open-img-drive
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 rounded-xl bg-[#FBBF24] px-3 py-1.5 text-xs font-bold text-[#2A0F35] shadow transition hover:bg-[#F59E0B]"
-            >
+            <a data-ddi-open-img-drive href="#" target="_blank" rel="noopener noreferrer" class="km-btn-hero-gold">
               <span>เปิดโฟลเดอร์รูปภาพใน Drive ↗</span>
             </a>
           </div>
         </div>
 
-        <div class="bg-[#FAF6FB]/80 p-3">
-          <div data-ddi-images-empty class="hidden rounded-xl border border-[#D5B9E1] bg-[#F4ECF7]/75 py-8 text-center text-sm font-medium text-[#431853]">
+        <div class="km-card-body bg-[#FAF6FB]/60">
+          <div data-ddi-images-empty class="hidden km-subcard bg-[#F4ECF7]/75 py-8 text-center text-sm font-medium text-[#431853]">
             ไม่พบรูปภาพในหมวดหมู่นี้
           </div>
 
@@ -261,7 +221,7 @@ function renderDriveDocsImagesInnerHtml(
     return `${innerContent}${galleryModalHtml}${lightboxHtml}`;
   }
 
-  return `<div class="max-w-5xl mx-auto rounded-2xl border border-[#D5B9E1] bg-white p-5 sm:p-7 shadow-[0_1px_2px_0_rgba(0,0,0,0.05)]">
+  return `<div class="km-page">
     ${innerContent}
   </div>
   ${galleryModalHtml}
@@ -1173,137 +1133,112 @@ export function mountDriveDocsImagesView(host, actions) {
   let lightboxPhotos = [];
   let lightboxCurrentIndex = 0;
 
-  host.innerHTML = `<div class="max-w-5xl mx-auto rounded-2xl border border-[#D5B9E1] bg-white p-5 sm:p-7 shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] space-y-5">
-    <!-- Top Header / Real-time Sync Controls & Tabs (NSSC Purple Theme) -->
-    <div class="rounded-xl border border-[#E7D8EF] bg-[#FAF6FB] px-4 py-3.5">
-      <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <div class="flex items-center gap-3 min-w-0">
-          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#742B90] to-[#9A5DAE] text-[#FDE68A] shadow-xs">
-            ${iconSvg('folder-sync', 'h-5 w-5')}
+  const heroFooterTabsHtml = `<div class="km-hero-foot flex flex-wrap gap-2">
+    <button type="button" data-ddi-tab="part1" class="km-btn-primary">
+      ${iconSvg('file-spreadsheet', 'h-4 w-4')}
+      <span>ส่วนที่ 1: ทะเบียนรายการไฟล์เอกสาร (Config1)</span>
+    </button>
+    <button type="button" data-ddi-tab="part2" class="km-btn-secondary">
+      ${iconSvg('images', 'h-4 w-4')}
+      <span>ส่วนที่ 2: คลังภาพหลักฐานตามโฟลเดอร์ (Config2)</span>
+    </button>
+  </div>`;
+
+  host.innerHTML = `<div class="km-page">
+    ${renderPageHeroHeaderHtml({
+      tag: 'header',
+      eyebrowHtml: 'GOOGLE DRIVE · REAL-TIME SYNC REGISTRY',
+      titleHtml: 'ระบบทะเบียนเอกสารและคลังภาพหลักฐาน',
+      subtitleHtml: `<span class="inline-flex items-center gap-1.5">
+        <span class="inline-flex items-center gap-1 font-semibold text-[#FDE68A]">
+          <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Real-time Sync
+        </span>
+        <span aria-hidden="true">•</span>
+        <span data-ddi-last-sync>รอการเชื่อมต่อฐานข้อมูล...</span>
+      </span>`,
+      mediaHtml: `<span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/15 text-[#FDE68A] ring-1 ring-white/25 shadow-sm">
+        ${iconSvg('folder-sync', 'h-6 w-6')}
+      </span>`,
+      actionsHtml: `<label class="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/15 px-3 py-1.5 cursor-pointer select-none">
+          <span class="relative inline-flex items-center">
+            <input type="checkbox" data-ddi-auto-sync aria-label="เปิดหรือปิดการอัปเดตอัตโนมัติทุก 60 วินาที" class="sr-only peer" checked />
+            <span class="w-9 h-5 bg-white/30 rounded-full peer peer-checked:bg-[#FBBF24] transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-full"></span>
           </span>
-          <div class="min-w-0">
-            <h1 class="font-display truncate text-base sm:text-lg font-bold text-[#431853]">
-              ระบบทะเบียนเอกสารและคลังภาพหลักฐาน
-            </h1>
-            <p class="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-[#6B4A7A]">
-              <span class="inline-flex items-center gap-1 font-semibold text-emerald-700">
-                <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                Real-time Sync
-              </span>
-              <span aria-hidden="true">•</span>
-              <span data-ddi-last-sync>รอการเชื่อมต่อฐานข้อมูล...</span>
-            </p>
-          </div>
+          <span class="text-xs font-semibold text-white">อัปเดตอัตโนมัติ (ทุก 60 วิ)</span>
+        </label>
+        <button type="button" data-ddi-manual-sync class="km-btn-hero-gold">
+          <span data-ddi-sync-icon class="inline-flex">${iconSvg('refresh-cw', 'h-3.5 w-3.5')}</span>
+          <span>ซิงค์ทันที</span>
+        </button>`,
+      footerStripHtml: heroFooterTabsHtml,
+    })}
+
+    <!-- ==================== PART 1: DOCUMENTS TABLE ==================== -->
+    <section data-ddi-panel="part1" class="km-card">
+      <div class="km-card-head">
+        <div>
+          <h2 class="km-h2-white">
+            📄 ส่วนที่ 1: ทะเบียนรายการไฟล์เอกสาร (Config1)
+          </h2>
+          <p class="text-[11px] text-[#F3E8FF]">ซิงค์รายชื่อไฟล์จริงจากโฟลเดอร์ Google Drive อัตโนมัติ</p>
         </div>
-
-        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-          <label class="inline-flex items-center gap-2 rounded-lg border border-[#D5B9E1] bg-white px-3 py-1.5 cursor-pointer select-none shadow-2xs">
-            <span class="relative inline-flex items-center">
-              <input type="checkbox" data-ddi-auto-sync aria-label="เปิดหรือปิดการอัปเดตอัตโนมัติทุก 60 วินาที" class="sr-only peer" checked />
-              <span class="w-9 h-5 bg-[#D5B9E1] rounded-full peer peer-checked:bg-[#742B90] transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-full"></span>
-            </span>
-            <span class="text-xs font-semibold text-[#431853]">อัปเดตอัตโนมัติ (ทุก 60 วิ)</span>
-          </label>
-
-          <button
-            type="button"
-            data-ddi-manual-sync
-            class="inline-flex items-center gap-1.5 rounded-xl bg-[#814297] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#742B90] cursor-pointer"
-          >
-            <span data-ddi-sync-icon class="inline-flex">${iconSvg('refresh-cw', 'h-3.5 w-3.5')}</span>
+        <div class="ml-auto flex flex-wrap items-center gap-2">
+          <span class="rounded-lg bg-white/15 px-2.5 py-1 text-[11px] font-bold text-[#FDE68A]">
+            Google Drive Documents
+          </span>
+          <button type="button" data-ddi-manual-sync class="km-btn-hero-ghost">
+            <span data-ddi-sync-icon class="inline-flex text-[#FDE68A]">${iconSvg('refresh-cw', 'h-3.5 w-3.5')}</span>
             <span>ซิงค์ทันที</span>
           </button>
         </div>
       </div>
 
-      <div class="mt-4 flex flex-wrap gap-2 border-t border-[#E7D8EF] pt-3">
-        <button
-          type="button"
-          data-ddi-tab="part1"
-          class="inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition cursor-pointer bg-gradient-to-r from-[#742B90] to-[#9A5DAE] text-white shadow-xs"
-        >
-          ${iconSvg('file-spreadsheet', 'h-4 w-4')}
-          <span>ส่วนที่ 1: ทะเบียนรายการไฟล์เอกสาร (Config1)</span>
-        </button>
-        <button
-          type="button"
-          data-ddi-tab="part2"
-          class="inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition cursor-pointer border border-[#D5B9E1] bg-white text-[#431853] hover:bg-[#F4ECF7]"
-        >
-          ${iconSvg('images', 'h-4 w-4')}
-          <span>ส่วนที่ 2: คลังภาพหลักฐานตามโฟลเดอร์ (Config2)</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- ==================== PART 1: DOCUMENTS TABLE ==================== -->
-    <section data-ddi-panel="part1" class="space-y-4">
-      <div class="rounded-xl border border-[#E7D8EF] bg-[#FAF6FB] p-3.5 flex flex-col sm:flex-row gap-2.5 justify-between items-center">
-        <div class="relative w-full sm:w-80">
-          <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#814297]">
-            ${iconSvg('search', 'h-4 w-4')}
-          </span>
-          <input
-            type="text"
-            data-ddi-doc-search
-            aria-label="ค้นหาชื่อไฟล์เอกสาร"
-            placeholder="ค้นหาชื่อไฟล์เอกสาร..."
-            class="w-full rounded-lg border border-[#D5B9E1] bg-white pl-9 pr-3.5 py-2 text-xs sm:text-sm text-[#2A0F35] placeholder:text-[#6B4A7A]/60 focus:border-[#742B90] focus:outline-none focus:ring-2 focus:ring-[#742B90]/20"
-          />
-        </div>
-        <div class="flex items-center gap-2 w-full sm:w-auto">
-          <select
-            data-ddi-doc-cat
-            aria-label="เลือกหมวดหมู่เอกสาร"
-            class="w-full sm:w-64 rounded-lg border border-[#D5B9E1] bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-[#431853] focus:border-[#742B90] focus:outline-none focus:ring-2 focus:ring-[#742B90]/20 cursor-pointer"
-          >
-            <option value="ALL">แสดงทุกหมวดหมู่</option>
-          </select>
-          <span
-            data-ddi-doc-total
-            class="whitespace-nowrap rounded-lg border border-[#D5B9E1] bg-white px-3 py-2 text-xs font-bold text-[#431853] tabular-nums"
-          >
-            0 รายการ
-          </span>
-        </div>
-      </div>
-
-      <div class="overflow-hidden rounded-2xl border-[1.5px] border-[#B98CCA] bg-white shadow-[0_4px_20px_-2px_rgba(116,43,144,0.08)]">
-        <div class="flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-[#742B90] via-[#8D4AA2] to-[#A56AB7] px-4 py-3 text-white">
-          <div>
-            <h2 class="font-display text-sm sm:text-base font-bold text-white">
-              📄 ส่วนที่ 1: ทะเบียนรายการไฟล์เอกสาร (Config1)
-            </h2>
-            <p class="text-[11px] text-[#F3E8FF]">ซิงค์รายชื่อไฟล์จริงจากโฟลเดอร์ Google Drive อัตโนมัติ</p>
-          </div>
-          <div class="ml-auto flex flex-wrap items-center gap-2">
-            <span class="rounded-lg bg-white/15 px-2.5 py-1 text-[11px] font-bold text-[#FDE68A]">
-              Google Drive Documents
+      <div class="km-card-body space-y-4">
+        <div class="km-subcard flex flex-col sm:flex-row gap-2.5 justify-between items-center">
+          <div class="relative w-full sm:w-80">
+            <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#814297]">
+              ${iconSvg('search', 'h-4 w-4')}
             </span>
-            <button
-              type="button"
-              data-ddi-manual-sync
-              class="inline-flex items-center gap-1.5 rounded-xl bg-[#814297] px-3.5 py-2 text-xs font-bold text-white shadow-xs ring-1 ring-white/25 transition hover:bg-[#742B90] cursor-pointer"
+            <input
+              type="text"
+              data-ddi-doc-search
+              aria-label="ค้นหาชื่อไฟล์เอกสาร"
+              placeholder="ค้นหาชื่อไฟล์เอกสาร..."
+              class="km-input !mt-0 !pl-9 !text-xs sm:!text-sm"
+            />
+          </div>
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <select
+              data-ddi-doc-cat
+              aria-label="เลือกหมวดหมู่เอกสาร"
+              class="km-input !mt-0 w-full sm:!w-64 !text-xs sm:!text-sm font-semibold cursor-pointer"
             >
-              <span data-ddi-sync-icon class="inline-flex">${iconSvg('refresh-cw', 'h-3.5 w-3.5')}</span>
-              <span>ซิงค์ทันที</span>
-            </button>
+              <option value="ALL">แสดงทุกหมวดหมู่</option>
+            </select>
+            <span
+              data-ddi-doc-total
+              class="whitespace-nowrap rounded-lg border border-[#D5B9E1] bg-white px-3 py-2 text-xs font-bold text-[#431853] tabular-nums"
+            >
+              0 รายการ
+            </span>
           </div>
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
+
+        <div class="km-table-wrap">
+          <table class="km-table">
             <caption class="sr-only">ส่วนที่ 1: ทะเบียนรายการไฟล์เอกสาร (Config1)</caption>
             <thead>
-              <tr class="border-b border-[#D5B9E1] bg-[#F4ECF7]/85 text-xs font-bold text-[#431853]">
-                <th scope="col" class="py-3 px-3.5 w-14 text-center">ลำดับ</th>
-                <th scope="col" class="py-3 px-3.5 w-1/4">หมวดหมู่ข้อมูล (Config1)</th>
-                <th scope="col" class="py-3 px-3.5">ชื่อไฟล์เอกสาร</th>
-                <th scope="col" class="py-3 px-3.5 w-36">ประเภท / ขนาด</th>
-                <th scope="col" class="py-3 px-3.5 w-40">วันที่แก้ไขล่าสุด</th>
-                <th scope="col" class="py-3 px-3.5 w-32 text-center">เปิดดูเอกสาร</th>
+              <tr>
+                <th scope="col" class="w-14 text-center">ลำดับ</th>
+                <th scope="col" class="w-1/4">หมวดหมู่ข้อมูล (Config1)</th>
+                <th scope="col">ชื่อไฟล์เอกสาร</th>
+                <th scope="col" class="w-36">ประเภท / ขนาด</th>
+                <th scope="col" class="w-40">วันที่แก้ไขล่าสุด</th>
+                <th scope="col" class="w-32 text-center">เปิดดูเอกสาร</th>
               </tr>
             </thead>
-            <tbody data-ddi-doc-tbody class="divide-y divide-[#E7D8EF] text-sm">
+            <tbody data-ddi-doc-tbody>
               <tr>
                 <td colspan="6" class="py-12 text-center text-sm font-medium text-[#6B4A7A]">
                   กำลังดึงข้อมูลไฟล์เอกสารจริงจาก Google Drive...
@@ -1316,59 +1251,60 @@ export function mountDriveDocsImagesView(host, actions) {
     </section>
 
     <!-- ==================== PART 2: PHOTO GALLERY BY FOLDER ==================== -->
-    <section data-ddi-panel="part2" class="hidden space-y-4">
-      <h2 class="sr-only">ส่วนที่ 2: คลังภาพหลักฐานตามโฟลเดอร์ (Config2)</h2>
-      <div class="rounded-xl border border-[#E7D8EF] bg-[#FAF6FB] p-3.5 flex flex-col lg:flex-row gap-2.5 justify-between items-stretch lg:items-center">
-        <div class="flex flex-col sm:flex-row gap-2.5 flex-1">
-          <div class="relative flex-1 sm:max-w-xs">
-            <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#814297]">
-              ${iconSvg('search', 'h-4 w-4')}
-            </span>
-            <input
-              type="text"
-              data-ddi-photo-search
-              aria-label="ค้นหาชื่อหมวดหมู่หรืออัลบั้มภาพ"
-              placeholder="ค้นหาชื่อหมวดหมู่หรืออัลบั้มภาพ..."
-              class="w-full rounded-lg border border-[#D5B9E1] bg-white pl-9 pr-3.5 py-2 text-xs sm:text-sm text-[#2A0F35] placeholder:text-[#6B4A7A]/60 focus:border-[#742B90] focus:outline-none focus:ring-2 focus:ring-[#742B90]/20"
-            />
-          </div>
-          <select
-            data-ddi-photo-cat
-            aria-label="เลือกหมวดหมู่ภาพหลักฐาน"
-            class="w-full sm:w-64 rounded-lg border border-[#D5B9E1] bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-[#431853] focus:border-[#742B90] focus:outline-none focus:ring-2 focus:ring-[#742B90]/20 cursor-pointer"
-          >
-            <option value="ALL">แสดงทุกหมวดหมู่</option>
-          </select>
+    <section data-ddi-panel="part2" class="hidden km-card">
+      <div class="km-card-head">
+        <div>
+          <h2 class="km-h2-white">
+            🖼️ ส่วนที่ 2: คลังภาพหลักฐานตามโฟลเดอร์ (Config2)
+          </h2>
+          <p class="text-[11px] text-[#F3E8FF]">แสดงอัลบั้มและภาพหลักฐานจริงจาก Google Drive</p>
         </div>
-        <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2 shrink-0">
-          <span
-            data-ddi-photo-count
-            class="rounded-lg border border-[#D5B9E1] bg-white px-3 py-2 text-xs font-bold text-[#431853] tabular-nums"
-          >
+        <div class="ml-auto flex flex-wrap items-center gap-2">
+          <span data-ddi-photo-count class="rounded-lg bg-white/15 px-2.5 py-1 text-[11px] font-bold text-[#FDE68A] tabular-nums">
             0 หมวดหมู่
           </span>
-          <button
-            type="button"
-            data-ddi-part2-randomize
-            class="inline-flex items-center gap-1.5 rounded-xl border border-[#B98CCA] bg-white px-3 py-2 text-xs font-bold text-[#431853] shadow-2xs transition hover:bg-[#F4ECF7] cursor-pointer"
-          >
-            ${iconSvg('sparkles', 'h-3.5 w-3.5 text-[#742B90]')}
-            <span>สุ่มหน้าปก</span>
-          </button>
-          <button
-            type="button"
-            data-ddi-manual-sync
-            class="inline-flex items-center gap-1.5 rounded-xl bg-[#814297] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#742B90] cursor-pointer"
-          >
-            <span data-ddi-sync-icon class="inline-flex">${iconSvg('refresh-cw', 'h-3.5 w-3.5 text-[#FDE68A]')}</span>
-            <span>ซิงค์ Drive</span>
-          </button>
         </div>
       </div>
 
-      <div data-ddi-photo-grid class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <div class="col-span-full py-12 text-center text-sm font-medium text-[#6B4A7A] rounded-2xl border border-[#D5B9E1] bg-[#FAF6FB]">
-          กำลังดึงข้อมูลรูปภาพจริงจากโฟลเดอร์ Google Drive...
+      <div class="km-card-body space-y-4">
+        <div class="km-subcard flex flex-col lg:flex-row gap-2.5 justify-between items-stretch lg:items-center">
+          <div class="flex flex-col sm:flex-row gap-2.5 flex-1">
+            <div class="relative flex-1 sm:max-w-xs">
+              <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#814297]">
+                ${iconSvg('search', 'h-4 w-4')}
+              </span>
+              <input
+                type="text"
+                data-ddi-photo-search
+                aria-label="ค้นหาชื่อหมวดหมู่หรืออัลบั้มภาพ"
+                placeholder="ค้นหาชื่อหมวดหมู่หรืออัลบั้มภาพ..."
+                class="km-input !mt-0 !pl-9 !text-xs sm:!text-sm"
+              />
+            </div>
+            <select
+              data-ddi-photo-cat
+              aria-label="เลือกหมวดหมู่ภาพหลักฐาน"
+              class="km-input !mt-0 w-full sm:!w-64 !text-xs sm:!text-sm font-semibold cursor-pointer"
+            >
+              <option value="ALL">แสดงทุกหมวดหมู่</option>
+            </select>
+          </div>
+          <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2 shrink-0">
+            <button type="button" data-ddi-part2-randomize class="km-btn-secondary">
+              ${iconSvg('sparkles', 'h-3.5 w-3.5 text-[#742B90]')}
+              <span>สุ่มหน้าปก</span>
+            </button>
+            <button type="button" data-ddi-manual-sync class="km-btn-primary">
+              <span data-ddi-sync-icon class="inline-flex text-[#FDE68A]">${iconSvg('refresh-cw', 'h-3.5 w-3.5')}</span>
+              <span>ซิงค์ Drive</span>
+            </button>
+          </div>
+        </div>
+
+        <div data-ddi-photo-grid class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="col-span-full py-12 text-center text-sm font-medium text-[#6B4A7A] km-subcard">
+            กำลังดึงข้อมูลรูปภาพจริงจากโฟลเดอร์ Google Drive...
+          </div>
         </div>
       </div>
     </section>
@@ -1524,9 +1460,7 @@ export function mountDriveDocsImagesView(host, actions) {
     activeTab = tabName === 'part2' ? 'part2' : 'part1';
     tabBtns.forEach((btn) => {
       const isSelected = btn.getAttribute('data-ddi-tab') === activeTab;
-      btn.className = isSelected
-        ? 'inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition cursor-pointer bg-gradient-to-r from-[#742B90] to-[#9A5DAE] text-white shadow-xs'
-        : 'inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition cursor-pointer border border-[#D5B9E1] bg-white text-[#431853] hover:bg-[#F4ECF7]';
+      btn.className = isSelected ? 'km-btn-primary' : 'km-btn-secondary';
     });
     if (activeTab === 'part1') {
       panelPart1?.classList.remove('hidden');
@@ -1716,10 +1650,10 @@ export function mountDriveDocsImagesView(host, actions) {
         : folderData.status;
 
     const cardHeadingTag = isAlbumCard ? 'h3' : 'h2';
-    return `<article class="overflow-hidden rounded-2xl border border-[#D5B9E1] bg-white shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] flex flex-col justify-between transition hover:border-[#B98CCA] hover:shadow-[0_4px_20px_-2px_rgba(116,43,144,0.12)]">
-      <div class="${isAlbumCard ? 'bg-gradient-to-r from-[#5B2072] to-[#8D4AA2]' : 'bg-gradient-to-r from-[#742B90] via-[#8D4AA2] to-[#A56AB7]'} px-4 py-3 text-white flex items-start justify-between gap-2">
+    return `<article class="km-card flex flex-col justify-between transition hover:border-[#B98CCA]">
+      <div class="km-card-head items-start">
         <div class="min-w-0">
-          <${cardHeadingTag} class="font-display font-bold text-white text-sm sm:text-base line-clamp-1" title="${escapeHtml(headerTitle)}">
+          <${cardHeadingTag} class="${isAlbumCard ? 'km-h3 text-white' : 'km-h2-white'} line-clamp-1" title="${escapeHtml(headerTitle)}">
             ${isAlbumCard ? `📁 ${escapeHtml(headerTitle)}` : escapeHtml(headerTitle)}
           </${cardHeadingTag}>
           <p class="text-xs text-[#F3E8FF] truncate mt-0.5" title="${escapeHtml(subtitleLabel)}">
@@ -1872,10 +1806,10 @@ export function mountDriveDocsImagesView(host, actions) {
             .map((sub, subIdx) => ({ ...sub, subIdx }))
             .filter((sub) => catMatched || sub.name.toLowerCase().includes(keyword));
 
-          return `<div class="col-span-full overflow-hidden rounded-2xl border-[1.5px] border-[#B98CCA] bg-white shadow-[0_4px_20px_-2px_rgba(116,43,144,0.08)]">
-            <div class="bg-gradient-to-r from-[#742B90] via-[#8D4AA2] to-[#A56AB7] px-4 py-3 text-white flex flex-wrap items-center justify-between gap-2">
+          return `<div class="col-span-full km-card">
+            <div class="km-card-head">
               <div class="min-w-0">
-                <h2 class="font-display font-bold text-white text-sm sm:text-base line-clamp-1">
+                <h2 class="km-h2-white line-clamp-1">
                   ${escapeHtml(folder.categoryName)}
                 </h2>
                 <p class="text-xs text-[#F3E8FF] truncate mt-0.5">
@@ -1885,30 +1819,21 @@ export function mountDriveDocsImagesView(host, actions) {
               <div class="flex flex-wrap items-center gap-2 shrink-0">
                 ${
                   folder.photos && folder.photos.length > 0
-                    ? `<button
-                        type="button"
-                        data-ddi-gallery="${idx}"
-                        class="inline-flex items-center gap-1 rounded-xl bg-white/15 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-white/25 cursor-pointer"
-                      >
+                    ? `<button type="button" data-ddi-gallery="${idx}" class="km-btn-hero-ghost">
                         <span>🖼️ ดูรวมทั้งหมวด (${folder.photoCount})</span>
                       </button>`
                     : ''
                 }
                 ${
                   safeFolderHref !== '#'
-                    ? `<a
-                        href="${escapeHtml(safeFolderHref)}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1 rounded-xl bg-[#FBBF24] px-3 py-1.5 text-xs font-bold text-[#2A0F35] shadow-xs transition hover:bg-[#F59E0B]"
-                      >
+                    ? `<a href="${escapeHtml(safeFolderHref)}" target="_blank" rel="noopener noreferrer" class="km-btn-hero-gold">
                         <span>เปิดโฟลเดอร์ใน Drive ↗</span>
                       </a>`
                     : ''
                 }
               </div>
             </div>
-            <div class="p-4 bg-[#FAF6FB]/60 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="km-card-body bg-[#FAF6FB]/60 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               ${visibleSubfolders
                 .map((sub) =>
                   renderSinglePhotoCard(

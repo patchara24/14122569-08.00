@@ -21,7 +21,7 @@ import {
   SCHEDULE_PERIODS,
 } from '../utils/homeHelpers.js';
 import { computeDashboardMetrics } from '../utils/kmLogic.js';
-import { escapeHtml, readFileAsDataUrl, safeUrl } from './dom.js';
+import { escapeHtml, readFileAsDataUrl, renderPageHeroHeaderHtml, safeUrl } from './dom.js';
 import { getCategoryIcon, getTopicEmoji, getTopicIcon, iconSvg } from './icons.js';
 import { safeStorageGet } from '../utils/safeStorage.js';
 
@@ -361,14 +361,14 @@ export function mountHomeMainView(container, actions) {
       </button>`;
     };
 
-    const domainSectionHtml = `<section aria-label="หมวดหมู่งานและแฟ้มหลักฐาน" class="space-y-4">
+    const domainSectionHtml = `<section aria-label="หมวดหมู่งานและแฟ้มหลักฐาน" class="space-y-5">
       ${sortedCategories
         .map((cat, idx) => {
           const domTopics = state.topics.filter((t) => t.domainId === cat.id);
           const iconName = getCategoryIcon(cat.id, idx);
-          return `<section class="overflow-hidden rounded-2xl border border-[#D5B9E1] bg-white shadow-sm">
-            <div class="flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-[#742B90] to-[#9A5DAE] px-4 py-3 text-white">
-              <h2 class="m-0 flex min-w-0 items-center gap-2 text-sm font-bold">
+          return `<section class="km-card">
+            <div class="km-card-head">
+              <h2 class="km-h2-white flex min-w-0 items-center gap-2">
                 ${iconSvg(iconName, 'h-4 w-4 shrink-0 text-[#FDE68A]')}
                 <span class="truncate">${escapeHtml(cat.title)}</span>
               </h2>
@@ -377,7 +377,7 @@ export function mountHomeMainView(container, actions) {
                 <span class="rounded-md bg-white px-2 py-0.5 text-[#431853] tabular-nums">${domTopics.length} เมนู</span>
               </div>
             </div>
-            <div class="grid gap-2.5 p-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="grid gap-2.5 p-4 sm:grid-cols-2 lg:grid-cols-4">
               ${
                 domTopics.length === 0
                   ? `<div class="col-span-full py-4 text-center text-xs text-zinc-500">ยังไม่มีเมนูย่อยในหมวดนี้</div>`
@@ -389,18 +389,18 @@ export function mountHomeMainView(container, actions) {
         .join('')}
     </section>`;
 
-    const pdfStripHtml = `<section class="overflow-hidden rounded-2xl border border-[#D5B9E1] bg-white shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E7D8EF] bg-[#FAF6FB] px-4 py-3">
-        <h2 class="m-0 flex items-center gap-2 text-sm font-bold text-[#431853]">
+    const pdfStripHtml = `<section class="km-card">
+      <div class="km-card-head-soft">
+        <h2 class="km-h2 flex items-center gap-2">
           ${iconSvg('file-text', 'h-4 w-4 text-[#742B90]')}
           <span>เอกสารต้นฉบับจริง (ไฟล์ PDF ต้นฉบับ · ภาคเรียนที่ 2/2569)</span>
         </h2>
-        <button type="button" data-open-topic="d3-tsar" class="inline-flex items-center gap-1 rounded-lg border border-[#D5B9E1] bg-white px-3 py-1 text-xs font-semibold text-[#742B90] hover:bg-[#F4ECF7]">
+        <button type="button" data-open-topic="d3-tsar" class="km-btn-secondary">
           <span>เปิดคลังเอกสาร PDF ทั้งหมด</span>
           ${iconSvg('arrow-right', 'h-3.5 w-3.5')}
         </button>
       </div>
-      <div class="grid gap-3 p-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4">
         ${REAL_PDF_DOCUMENTS.map(
           (doc) => {
             const detailAttr =
@@ -411,16 +411,16 @@ export function mountHomeMainView(container, actions) {
                   : doc.id === 'pdf-syllabus-s23105'
                     ? 'data-open-syllabus="S23105"'
                     : 'data-open-syllabus="S22107"';
-            return `<article class="flex flex-col justify-between rounded-xl border border-[#E7D8EF] bg-[#FAF6FB]/60 p-3.5">
+            return `<article class="flex flex-col justify-between rounded-xl border border-[#E7D8EF] bg-[#FAF6FB]/75 p-4">
             <div>
-              <div class="flex items-center justify-between gap-2 text-[11px] font-bold text-[#742B90]">
+              <div class="flex items-center justify-between gap-2 text-xs font-bold text-[#742B90]">
                 <span>${escapeHtml(doc.subjectCode)}</span>
-                <span class="rounded border border-[#D5B9E1] bg-white px-1.5 py-0.5 tabular-nums">${doc.pageCount} หน้า</span>
+                <span class="rounded border border-[#D5B9E1] bg-white px-2 py-0.5 text-[11px] tabular-nums">${doc.pageCount} หน้า</span>
               </div>
-              <h3 class="mt-1 text-xs font-bold leading-snug text-[#2A0F35]">${escapeHtml(doc.title)}</h3>
-              <p class="mt-1 text-[11px] leading-relaxed text-zinc-600">${escapeHtml(doc.summary)}</p>
+              <h3 class="km-h3 mt-1.5">${escapeHtml(doc.title)}</h3>
+              <p class="km-prose mt-1 text-xs text-zinc-600">${escapeHtml(doc.summary)}</p>
             </div>
-            <div class="mt-3 flex items-center justify-between border-t border-[#E7D8EF] pt-2.5 text-[11px] font-semibold">
+            <div class="mt-3 flex items-center justify-between border-t border-[#E7D8EF] pt-2.5 text-xs font-semibold">
               <a href="${escapeHtml(safeUrl(doc.url))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[#742B90] hover:underline">
                 <span>เปิดอ่าน PDF</span>
                 ${iconSvg('external-link', 'h-3 w-3')}
@@ -565,9 +565,9 @@ export function mountHomeMainView(container, actions) {
     const rootDriveUrl =
       activityConfig2FolderUrl ||
       getDriveFolderUrl(state.sync.driveFolderId.trim() || ACTIVITY_ROOT_FOLDER_ID);
-    const photosHtml = `<section class="overflow-hidden rounded-2xl border border-[#D5B9E1] bg-white shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-[#742B90] to-[#9A5DAE] px-4 py-3 text-white">
-        <h2 class="m-0 flex items-center gap-2 text-sm font-bold">
+    const photosHtml = `<section class="km-card">
+      <div class="km-card-head">
+        <h2 class="km-h2-white flex items-center gap-2">
           ${iconSvg('camera', 'h-4 w-4 text-[#FDE68A]')}
           <span>ภาพกิจกรรมและหลักฐานประกอบการเรียนรู้</span>
           <span id="home-albums-count-badge" class="rounded-md border border-white/30 bg-white/15 px-2 py-0.5 text-[11px] font-bold text-[#FDE68A] tabular-nums">
@@ -575,104 +575,118 @@ export function mountHomeMainView(container, actions) {
           </span>
         </h2>
         <div class="flex flex-wrap items-center gap-1.5">
-          <button type="button" id="home-randomize-albums-btn" class="inline-flex items-center gap-1 rounded-lg bg-white/15 px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-white/25">
+          <button type="button" id="home-randomize-albums-btn" class="km-btn-hero-ghost">
             ${iconSvg('sparkles', 'h-3.5 w-3.5 text-[#FDE68A]')}
             <span>สุ่มหน้าปก</span>
           </button>
-          <button type="button" id="home-sync-albums-btn" class="inline-flex items-center gap-1 rounded-lg bg-white/15 px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-white/25">
+          <button type="button" id="home-sync-albums-btn" class="km-btn-hero-ghost">
             ${iconSvg('refresh-cw', `h-3.5 w-3.5 text-[#FDE68A] ${isSyncingAlbums ? 'animate-spin' : ''}`)}
             <span>ซิงค์ Drive</span>
           </button>
-          <a id="home-open-drive-btn" href="${escapeHtml(rootDriveUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-white/20 px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-white/30">
+          <a id="home-open-drive-btn" href="${escapeHtml(rootDriveUrl)}" target="_blank" rel="noopener noreferrer" class="km-btn-hero-gold">
             <span>เปิด Google Drive</span>
             ${iconSvg('external-link', 'h-3.5 w-3.5')}
           </a>
         </div>
       </div>
-      <div id="activityGalleryGrid" class="grid grid-cols-2 gap-3 p-3 sm:grid-cols-3 md:grid-cols-4"></div>
+      <div id="activityGalleryGrid" class="grid grid-cols-2 gap-3 p-4 sm:grid-cols-3 md:grid-cols-4"></div>
     </section>`;
 
-    container.innerHTML = `<div class="space-y-6">
-      <section class="overflow-hidden rounded-2xl border-[1.5px] border-[#B98CCA] bg-white shadow-[0_4px_20px_-2px_rgba(116,43,144,0.08)]">
-        <h1 class="sr-only">หน้าแรก ระบบจัดการความรู้ (KM) ${escapeHtml(state.profile.schoolName)} · ${escapeHtml(state.profile.fullName)}</h1>
-        <div class="relative aspect-[2170/725] w-full overflow-hidden bg-[#5B2072]">
-          <img
-            src="/assets/aistudio/Nakhonsawan_Teacher_Banner_29300ee6.png"
-            alt=""
-            aria-hidden="true"
-            class="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-md"
-          />
-          <img
-            src="/assets/aistudio/Nakhonsawan_Teacher_Banner_29300ee6.png"
-            alt="แบนเนอร์ระบบจัดการความรู้ Teacher KMS ${escapeHtml(state.profile.fullName)} โรงเรียนนครสวรรค์"
-            class="relative z-10 h-full w-full object-cover object-center"
-          />
-        </div>
+    const homeHeroHtml = renderPageHeroHeaderHtml({
+      tag: 'section',
+      eyebrowHtml: `${iconSvg('home', 'h-3.5 w-3.5 text-[#FDE68A]')}<span>${escapeHtml(state.profile.schoolName)} · ${escapeHtml(state.profile.affiliation)}</span>`,
+      titleHtml: `ระบบจัดการความรู้ (KM) · ${escapeHtml(state.profile.fullName)}`,
+      subtitleHtml: `<p class="m-0">${escapeHtml(state.profile.subjectGroup)} · ภาคเรียนที่ 2 ปีการศึกษา 2569</p>`,
+      actionsHtml: `<div class="flex flex-wrap items-center gap-2">
+        <button type="button" data-nav="dashboard" class="km-btn-hero-ghost">
+          ${iconSvg('layout-dashboard', 'h-3.5 w-3.5 text-[#FDE68A]')}
+          <span>Dashboard ภาพรวม</span>
+        </button>
+        <button type="button" data-nav="profile-personal" class="km-btn-hero-gold">
+          ${iconSvg('user', 'h-3.5 w-3.5')}
+          <span>ประวัติครูผู้สอน</span>
+        </button>
+      </div>`,
+      footerStripHtml: `<div class="relative aspect-[2170/725] w-full overflow-hidden border-t border-[#D5B9E1] bg-[#5B2072]">
+        <img
+          src="/assets/aistudio/Nakhonsawan_Teacher_Banner_29300ee6.png"
+          alt=""
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-md"
+        />
+        <img
+          src="/assets/aistudio/Nakhonsawan_Teacher_Banner_29300ee6.png"
+          alt="แบนเนอร์ระบบจัดการความรู้ Teacher KMS ${escapeHtml(state.profile.fullName)} โรงเรียนนครสวรรค์"
+          class="relative z-10 h-full w-full object-cover object-center"
+        />
+      </div>
+      <div class="km-hero-foot grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+        <button type="button" data-nav="profile-personal" class="group flex items-center gap-2.5 rounded-xl border border-purple-200 bg-purple-50/90 px-3 py-2 text-left transition hover:border-purple-300 hover:bg-purple-100/80">
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#742B90] to-[#A855F7] text-white shadow-xs transition-transform group-hover:scale-105">
+            ${iconSvg('user', 'h-4 w-4')}
+          </span>
+          <span class="block min-w-0 flex-1">
+            <span class="block truncate text-xs font-bold leading-tight text-[#3B0764]">${escapeHtml(state.profile.fullName)}</span>
+            <span class="mt-0.5 block truncate text-[11px] font-medium leading-tight text-purple-800/85">ครูผู้สอน · ${escapeHtml(subjectGroupShort)}</span>
+          </span>
+        </button>
 
-        <div class="grid grid-cols-1 gap-2 border-t border-[#D5B9E1] bg-[#FAF6FB] p-2 sm:grid-cols-2 lg:grid-cols-4">
-          <button type="button" data-nav="profile-personal" class="group flex items-center gap-2.5 rounded-xl border border-purple-200 bg-purple-50/90 px-3 py-2 text-left transition hover:border-purple-300 hover:bg-purple-100/80">
-            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#742B90] to-[#A855F7] text-white shadow-xs transition-transform group-hover:scale-105">
-              ${iconSvg('user', 'h-4 w-4')}
-            </span>
-            <span class="block min-w-0 flex-1">
-              <span class="block truncate text-xs font-bold leading-tight text-[#3B0764]">${escapeHtml(state.profile.fullName)}</span>
-              <span class="mt-0.5 block truncate text-[11px] font-medium leading-tight text-purple-800/85">ครูผู้สอน · ${escapeHtml(subjectGroupShort)}</span>
-            </span>
-          </button>
+        <button type="button" data-nav="home-schedule" class="group flex items-center gap-2.5 rounded-xl border border-sky-200 bg-sky-50/90 px-3 py-2 text-left transition hover:border-sky-300 hover:bg-sky-100/80">
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-sky-500 to-indigo-600 text-white shadow-xs transition-transform group-hover:scale-105">
+            ${iconSvg('calendar', 'h-4 w-4')}
+          </span>
+          <span class="block min-w-0 flex-1">
+            <span class="block truncate text-xs font-bold leading-tight text-sky-950 tabular-nums">ตารางสอน 2/2569 (${teachingPeriodCount} คาบ)</span>
+            <span class="mt-0.5 block truncate text-[11px] font-medium leading-tight text-sky-800/85 tabular-nums">รวม ${state.schedule.length} รายการ · ${metrics.totalTeachingHours} ชม./สัปดาห์</span>
+          </span>
+        </button>
 
-          <button type="button" data-nav="home-schedule" class="group flex items-center gap-2.5 rounded-xl border border-sky-200 bg-sky-50/90 px-3 py-2 text-left transition hover:border-sky-300 hover:bg-sky-100/80">
-            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-sky-500 to-indigo-600 text-white shadow-xs transition-transform group-hover:scale-105">
-              ${iconSvg('calendar', 'h-4 w-4')}
-            </span>
-            <span class="block min-w-0 flex-1">
-              <span class="block truncate text-xs font-bold leading-tight text-sky-950 tabular-nums">ตารางสอน 2/2569 (${teachingPeriodCount} คาบ)</span>
-              <span class="mt-0.5 block truncate text-[11px] font-medium leading-tight text-sky-800/85 tabular-nums">รวม ${state.schedule.length} รายการ · ${metrics.totalTeachingHours} ชม./สัปดาห์</span>
-            </span>
-          </button>
+        <button type="button" data-open-syllabus="S22107" class="group flex items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50/90 px-3 py-2 text-left transition hover:border-emerald-300 hover:bg-emerald-100/80">
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-xs transition-transform group-hover:scale-105">
+            ${iconSvg('book-open', 'h-4 w-4')}
+          </span>
+          <span class="block min-w-0 flex-1">
+            <span class="block truncate text-xs font-bold leading-tight text-emerald-950">รายวิชา ส22107</span>
+            <span class="mt-0.5 block truncate text-[11px] font-medium leading-tight text-emerald-800/85 tabular-nums">เศรษฐศาสตร์ 2 (ม.2 · ${s22Count} คาบ)</span>
+          </span>
+        </button>
 
-          <button type="button" data-open-syllabus="S22107" class="group flex items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50/90 px-3 py-2 text-left transition hover:border-emerald-300 hover:bg-emerald-100/80">
-            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-xs transition-transform group-hover:scale-105">
-              ${iconSvg('book-open', 'h-4 w-4')}
-            </span>
-            <span class="block min-w-0 flex-1">
-              <span class="block truncate text-xs font-bold leading-tight text-emerald-950">รายวิชา ส22107</span>
-              <span class="mt-0.5 block truncate text-[11px] font-medium leading-tight text-emerald-800/85 tabular-nums">เศรษฐศาสตร์ 2 (ม.2 · ${s22Count} คาบ)</span>
-            </span>
-          </button>
+        <button type="button" data-open-syllabus="S23105" class="group flex items-center gap-2.5 rounded-xl border border-amber-200 bg-amber-50/90 px-3 py-2 text-left transition hover:border-amber-300 hover:bg-amber-100/80">
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-xs transition-transform group-hover:scale-105">
+            ${iconSvg('award', 'h-4 w-4')}
+          </span>
+          <span class="block min-w-0 flex-1">
+            <span class="block truncate text-xs font-bold leading-tight text-amber-950">รายวิชา ส23105</span>
+            <span class="mt-0.5 block truncate text-[11px] font-medium leading-tight text-amber-900/85 tabular-nums">ศาสนา ศีลธรรมฯ 6 (ม.3 · ${s23Count} คาบ)</span>
+          </span>
+        </button>
+      </div>`,
+    });
 
-          <button type="button" data-open-syllabus="S23105" class="group flex items-center gap-2.5 rounded-xl border border-amber-200 bg-amber-50/90 px-3 py-2 text-left transition hover:border-amber-300 hover:bg-amber-100/80">
-            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-xs transition-transform group-hover:scale-105">
-              ${iconSvg('award', 'h-4 w-4')}
-            </span>
-            <span class="block min-w-0 flex-1">
-              <span class="block truncate text-xs font-bold leading-tight text-amber-950">รายวิชา ส23105</span>
-              <span class="mt-0.5 block truncate text-[11px] font-medium leading-tight text-amber-900/85 tabular-nums">ศาสนา ศีลธรรมฯ 6 (ม.3 · ${s23Count} คาบ)</span>
-            </span>
-          </button>
-        </div>
-      </section>
+    container.innerHTML = `<div class="km-page">
+      ${homeHeroHtml}
 
-      <div class="grid gap-6 lg:grid-cols-12">
-        <section class="overflow-hidden rounded-2xl border border-[#D5B9E1] bg-white shadow-sm lg:col-span-7">
-          <div class="flex items-center justify-between gap-2 bg-gradient-to-r from-[#742B90] to-[#9A5DAE] px-4 py-3 text-white">
-            <h2 class="m-0 flex items-center gap-2 text-sm font-bold">
+      <div class="grid gap-5 lg:grid-cols-12">
+        <section class="km-card lg:col-span-7">
+          <div class="km-card-head">
+            <h2 class="km-h2-white flex items-center gap-2">
               ${iconSvg('calendar', 'h-4 w-4 text-[#FDE68A]')}
               <span>ตารางสอน ภาคเรียนที่ 2 ปีการศึกษา 2569</span>
             </h2>
-            <button type="button" data-nav="home-schedule" class="shrink-0 whitespace-nowrap rounded-lg bg-white/15 px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-white/25">ดูทั้งหมด</button>
+            <button type="button" data-nav="home-schedule" class="km-btn-hero-ghost shrink-0">ดูทั้งหมด</button>
           </div>
-          <div class="overflow-x-auto p-3">${briefScheduleHtml}</div>
+          <div class="overflow-x-auto p-4">${briefScheduleHtml}</div>
         </section>
 
-        <section class="overflow-hidden rounded-2xl border border-[#D5B9E1] bg-white shadow-sm lg:col-span-5">
-          <div class="flex items-center justify-between gap-2 bg-gradient-to-r from-[#742B90] to-[#9A5DAE] px-4 py-3 text-white">
-            <h2 class="m-0 flex items-center gap-2 text-sm font-bold">
+        <section class="km-card lg:col-span-5">
+          <div class="km-card-head">
+            <h2 class="km-h2-white flex items-center gap-2">
               ${iconSvg('clipboard-list', 'h-4 w-4 text-[#FDE68A]')}
               <span>ภาระงานครูประจำสัปดาห์ (${metrics.totalTeachingHours} ชม./สัปดาห์)</span>
             </h2>
-            <button type="button" data-nav="home-workload" class="shrink-0 whitespace-nowrap rounded-lg bg-white/15 px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-white/25">ดูทั้งหมด</button>
+            <button type="button" data-nav="home-workload" class="km-btn-hero-ghost shrink-0">ดูทั้งหมด</button>
           </div>
-          <div class="space-y-2.5 p-3">
+          <div class="space-y-2.5 p-4">
             ${workloadListHtml}
           </div>
         </section>
@@ -812,33 +826,33 @@ export function mountScheduleView(container, actions) {
     }).join('');
 
     const modalHtml = editingSlot
-      ? `<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true" aria-labelledby="sch-modal-title">
-          <form id="sch-cell-form" class="w-full max-w-md space-y-4 rounded-xl border border-zinc-200 bg-white p-6 shadow-xl">
-            <h2 id="sch-modal-title" class="text-base font-bold text-black">
+      ? `<div class="fixed inset-0 z-50 flex items-center justify-center bg-[#2A0F35]/60 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="sch-modal-title">
+          <form id="sch-cell-form" class="w-full max-w-md space-y-4 rounded-2xl border border-[#B98CCA] bg-white p-6 shadow-xl">
+            <h2 id="sch-modal-title" class="km-h2">
               แก้ไขตารางสอน · วัน${escapeHtml(editingSlot.day)} คาบที่ ${editingSlot.period} (${escapeHtml(editingSlot.timeRange)})
             </h2>
             <div id="sch-cell-err" class="hidden rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700"></div>
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label for="sch-code" class="block text-xs font-medium text-zinc-700">รหัสวิชา / กิจกรรม</label>
-                <input id="sch-code" type="text" value="${escapeHtml(editingSlot.subjectCode)}" class="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black" />
+                <label for="sch-code" class="km-label">รหัสวิชา / กิจกรรม</label>
+                <input id="sch-code" type="text" value="${escapeHtml(editingSlot.subjectCode)}" class="km-input" />
               </div>
               <div>
-                <label for="sch-room" class="block text-xs font-medium text-zinc-700">ห้องเรียน</label>
-                <input id="sch-room" type="text" value="${escapeHtml(editingSlot.room)}" class="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black" />
+                <label for="sch-room" class="km-label">ห้องเรียน</label>
+                <input id="sch-room" type="text" value="${escapeHtml(editingSlot.room)}" class="km-input" />
               </div>
             </div>
             <div>
-              <label for="sch-name" class="block text-xs font-medium text-zinc-700">ชื่อรายวิชา / กิจกรรม</label>
-              <input id="sch-name" type="text" value="${escapeHtml(editingSlot.subjectName)}" class="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black" />
+              <label for="sch-name" class="km-label">ชื่อรายวิชา / กิจกรรม</label>
+              <input id="sch-name" type="text" value="${escapeHtml(editingSlot.subjectName)}" class="km-input" />
             </div>
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label for="sch-class" class="block text-xs font-medium text-zinc-700">ชั้นเรียน</label>
-                <input id="sch-class" type="text" value="${escapeHtml(editingSlot.classroom)}" class="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black" />
+                <label for="sch-class" class="km-label">ชั้นเรียน</label>
+                <input id="sch-class" type="text" value="${escapeHtml(editingSlot.classroom)}" class="km-input" />
               </div>
               <div class="flex items-end pb-2">
-                <label for="sch-activity" class="flex items-center gap-2 text-xs font-medium text-black">
+                <label for="sch-activity" class="flex items-center gap-2 text-xs font-semibold text-[#431853]">
                   <input id="sch-activity" type="checkbox" ${editingSlot.isActivity ? 'checked' : ''} class="h-4 w-4 accent-[#742B90]" />
                   คาบกิจกรรม / PLC
                 </label>
@@ -851,76 +865,76 @@ export function mountScheduleView(container, actions) {
                   : '<span></span>'
               }
               <div class="flex gap-2">
-                <button type="button" id="sch-cancel-cell" class="rounded-lg border border-zinc-300 px-4 py-2 text-xs font-medium text-black">ยกเลิก</button>
-                <button type="submit" class="rounded-lg bg-[#742B90] px-4 py-2 text-xs font-semibold text-white hover:bg-[#581E6E]">บันทึก</button>
+                <button type="button" id="sch-cancel-cell" class="km-btn-secondary">ยกเลิก</button>
+                <button type="submit" class="km-btn-primary">บันทึก</button>
               </div>
             </div>
           </form>
         </div>`
       : '';
 
-    container.innerHTML = `<div class="space-y-6">
-      <div class="flex flex-col justify-between gap-4 border-b border-zinc-200 pb-4 sm:flex-row sm:items-end">
-        <div>
-          <div class="text-xs font-semibold text-[#742B90]">PROFILE · ตารางสอนภาคเรียนที่ 2 ปีการศึกษา 2569 · จำนวนคาบสอน 17 คาบ</div>
-          <h1 class="mt-1 text-2xl font-bold text-black">ตารางสอน ${escapeHtml(state.profile.fullName)}</h1>
-          <p class="mt-1 text-sm text-zinc-600">
-            ${escapeHtml(state.profile.subjectGroup)}${
-              isEmbed ? '' : ' · คลิกที่ช่องคาบเรียนใดก็ได้เพื่อเพิ่มหรือแก้ไขรายวิชา หรือแนบภาพต้นฉบับตารางสอน'
-            }
-          </p>
-        </div>
-        ${
-          isEmbed
-            ? ''
-            : `<label for="sch-ref-upload" class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#742B90] bg-white px-4 py-2 text-xs font-semibold text-[#742B90] hover:bg-[#F7F1FA] whitespace-nowrap shrink-0">
-          ${iconSvg('upload', 'h-4 w-4')}
-          <span>แนบไฟล์ภาพตารางสอน</span>
-          <input id="sch-ref-upload" type="file" accept="image/*" class="sr-only" />
-        </label>`
-        }
-      </div>
+    const scheduleHeroHtml = renderPageHeroHeaderHtml({
+      eyebrowHtml: `${iconSvg('calendar', 'h-3.5 w-3.5 text-[#FDE68A]')}<span>PROFILE · ตารางสอนภาคเรียนที่ 2 ปีการศึกษา 2569 · จำนวนคาบสอน 17 คาบ</span>`,
+      titleHtml: `ตารางสอน ${escapeHtml(state.profile.fullName)}`,
+      subtitleHtml: `<p class="m-0">${escapeHtml(state.profile.subjectGroup)}${
+        isEmbed ? '' : ' · คลิกที่ช่องคาบเรียนใดก็ได้เพื่อเพิ่มหรือแก้ไขรายวิชา หรือแนบภาพต้นฉบับตารางสอน'
+      }</p>`,
+      actionsHtml: isEmbed
+        ? ''
+        : `<label for="sch-ref-upload" class="km-btn-hero-gold">
+            ${iconSvg('upload', 'h-4 w-4')}
+            <span>แนบไฟล์ภาพตารางสอน</span>
+            <input id="sch-ref-upload" type="file" accept="image/*" class="sr-only" />
+          </label>`,
+    });
+
+    container.innerHTML = `<div class="km-page">
+      ${scheduleHeroHtml}
 
       ${refImageHtml}
 
-      <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#D5B9E1] bg-[#FAF6FB] p-3">
-        <span class="text-xs font-bold text-[#431853]">ตัวกรองไฮไลต์รายวิชา (ภาคเรียนที่ 2/2569):</span>
-        <div class="flex flex-wrap gap-1.5 text-xs">
-          ${[
-            { id: 'all', label: `ทั้งหมด (${state.schedule.length})` },
-            { id: 'ส22107', label: `ส22107 เศรษฐศาสตร์ 2 ม.2 (${s22Count})` },
-            { id: 'ส23105', label: `ส23105 ศาสนาฯ 6 ม.3 (${s23Count})` },
-            { id: 'other', label: `ส20232 / กิจกรรม (${otherCount})` },
-          ]
-            .map(
-              (f) => `<button type="button" data-detail-sch-filter="${f.id}" class="rounded-lg border px-3 py-1.5 font-semibold transition ${
-                detailFilter === f.id
-                  ? 'border-[#742B90] bg-[#742B90] text-white'
-                  : 'border-[#D5B9E1] bg-white text-[#431853] hover:bg-[#F4ECF7]'
-              }">${escapeHtml(f.label)}</button>`
-            )
-            .join('')}
+      <section class="km-card">
+        <div class="km-card-head-soft">
+          <h2 class="km-h2">ตารางสอนรายคาบ (จันทร์ – ศุกร์)</h2>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="font-semibold text-[#6B4A7A]">ตัวกรอง:</span>
+            ${[
+              { id: 'all', label: `ทั้งหมด (${state.schedule.length})` },
+              { id: 'ส22107', label: `ส22107 ม.2 (${s22Count})` },
+              { id: 'ส23105', label: `ส23105 ม.3 (${s23Count})` },
+              { id: 'other', label: `ส20232 / กิจกรรม (${otherCount})` },
+            ]
+              .map(
+                (f) => `<button type="button" data-detail-sch-filter="${f.id}" class="rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
+                  detailFilter === f.id
+                    ? 'border-[#742B90] bg-[#742B90] text-white'
+                    : 'border-[#D5B9E1] bg-white text-[#431853] hover:bg-[#F4ECF7]'
+                }">${escapeHtml(f.label)}</button>`
+              )
+              .join('')}
+          </div>
         </div>
-      </div>
-
-      <div class="overflow-x-auto rounded-xl border border-zinc-200 bg-white">
-        <table class="w-full min-w-[1080px] border-collapse text-xs">
-          <caption class="sr-only">ตารางสอนรายคาบ ภาคเรียนที่ 2 ปีการศึกษา 2569</caption>
-          <thead>
-            <tr class="bg-[#742B90] text-white">
-              <th scope="col" class="w-24 border-r border-white/20 px-3 py-3 text-left font-semibold whitespace-nowrap">วัน / คาบ</th>
-              ${SCHEDULE_PERIODS.map(
-                (p) => `<th scope="col" class="border-r border-white/20 px-2 py-3 text-center font-semibold last:border-r-0">
-                  <span class="block tabular-nums whitespace-nowrap">${p.num}</span>
-                  <span class="mt-0.5 block font-mono text-[11px] font-normal text-white/85 tabular-nums whitespace-nowrap">${p.time}</span>
-                </th>`
-              ).join('')}
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-zinc-200">${tableRowsHtml}</tbody>
-        </table>
-      </div>
-      <p class="text-xs text-zinc-600">หมายเหตุ: ตารางเรียน ทดลองใช้งาน ระหว่างวันที่ 26 - 30 ตุลาคม 2569 (ปรับปรุงแก้ไข ณ วันที่ 24 ต.ค. 69)</p>
+        <div class="km-card-body space-y-3">
+          <div class="km-table-wrap">
+            <table class="km-table min-w-[1080px]">
+              <caption class="sr-only">ตารางสอนรายคาบ ภาคเรียนที่ 2 ปีการศึกษา 2569</caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="w-24 border-r border-white/20 text-left whitespace-nowrap">วัน / คาบ</th>
+                  ${SCHEDULE_PERIODS.map(
+                    (p) => `<th scope="col" class="border-r border-white/20 px-2 py-2.5 text-center last:border-r-0">
+                      <span class="block tabular-nums whitespace-nowrap">${p.num}</span>
+                      <span class="mt-0.5 block font-mono text-[11px] font-normal text-white/85 tabular-nums whitespace-nowrap">${p.time}</span>
+                    </th>`
+                  ).join('')}
+                </tr>
+              </thead>
+              <tbody>${tableRowsHtml}</tbody>
+            </table>
+          </div>
+          <p class="text-xs text-zinc-600">หมายเหตุ: ตารางเรียน ทดลองใช้งาน ระหว่างวันที่ 26 - 30 ตุลาคม 2569 (ปรับปรุงแก้ไข ณ วันที่ 24 ต.ค. 69)</p>
+        </div>
+      </section>
       ${modalHtml}
     </div>`;
 
@@ -1038,15 +1052,15 @@ export function mountWorkloadView(container, actions) {
 
     const rowsHtml = workload
       .map(
-        (item) => `<tr class="hover:bg-zinc-50">
-          <td class="px-5 py-3.5 font-medium text-[#742B90]">${escapeHtml(item.category)}</td>
-          <td class="px-4 py-3.5 font-semibold text-black">${escapeHtml(item.taskTitle)}</td>
-          <td class="px-4 py-3.5 text-xs text-zinc-600">${escapeHtml(item.detail)}</td>
-          <td class="px-4 py-3.5 text-right font-mono font-semibold text-black tabular-nums">${item.hoursPerWeek}</td>
+        (item) => `<tr>
+          <td class="font-semibold text-[#742B90]">${escapeHtml(item.category)}</td>
+          <td class="font-bold text-[#2A0F35]">${escapeHtml(item.taskTitle)}</td>
+          <td class="text-zinc-600">${escapeHtml(item.detail)}</td>
+          <td class="text-right font-mono font-bold text-[#2A0F35] tabular-nums">${item.hoursPerWeek}</td>
           ${
             isEmbed
               ? ''
-              : `<td class="px-4 py-3.5 text-right">
+              : `<td class="text-right">
             <button type="button" data-wl-del="${escapeHtml(item.id)}" aria-label="ลบภาระงาน ${escapeHtml(item.taskTitle)}" class="rounded-lg p-1.5 text-zinc-400 hover:bg-red-50 hover:text-red-600">
               ${iconSvg('trash-2', 'h-4 w-4')}
             </button>
@@ -1058,55 +1072,68 @@ export function mountWorkloadView(container, actions) {
 
     const addFormHtml = isEmbed
       ? ''
-      : `<form id="wl-add-form" class="rounded-xl border border-zinc-200 bg-white p-5 space-y-4">
-      <h2 class="text-sm font-bold text-black">เพิ่มรายการภาระงาน</h2>
-      <div id="wl-err" class="hidden rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700"></div>
-      <div class="grid gap-3 sm:grid-cols-4">
-        <select id="wl-cat" aria-label="หมวดภาระงาน" class="rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black">
-          <option value="1. งานสอนตามตารางสอน">1. งานสอนตามตารางสอน</option>
-          <option value="2. งานส่งเสริมและสนับสนุนการจัดการเรียนรู้">2. งานส่งเสริมและสนับสนุนการจัดการเรียนรู้</option>
-          <option value="3. งานพัฒนาตนเองและวิชาชีพ (PLC)">3. งานพัฒนาตนเองและวิชาชีพ (PLC)</option>
-          <option value="4. งานตอบสนองนโยบายและจุดเน้นโรงเรียน">4. งานตอบสนองนโยบายและจุดเน้นโรงเรียน</option>
-        </select>
-        <input id="wl-title" type="text" aria-label="ชื่องานหรือรายวิชา" placeholder="ชื่องาน / รายวิชา" class="rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black" />
-        <input id="wl-detail" type="text" aria-label="รายละเอียดเพิ่มเติม" placeholder="รายละเอียดเพิ่มเติม" class="rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black" />
-        <div class="flex gap-2">
-          <input id="wl-hours" type="number" min="0.5" step="0.5" value="2" aria-label="จำนวนชั่วโมงต่อสัปดาห์" class="w-24 rounded-lg border border-zinc-300 px-3 py-2 text-sm text-black tabular-nums" />
-          <button type="submit" class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#742B90] px-4 py-2 text-xs font-semibold text-white hover:bg-[#581E6E]">
-            ${iconSvg('plus', 'h-4 w-4')}
-            <span>เพิ่ม</span>
-          </button>
-        </div>
+      : `<section class="km-card">
+      <div class="km-card-head-soft">
+        <h2 class="km-h2">เพิ่มรายการภาระงาน</h2>
       </div>
-    </form>`;
+      <form id="wl-add-form" class="km-card-body space-y-4">
+        <div id="wl-err" class="hidden rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700"></div>
+        <div class="grid gap-3 sm:grid-cols-4">
+          <select id="wl-cat" aria-label="หมวดภาระงาน" class="km-input mt-0">
+            <option value="1. งานสอนตามตารางสอน">1. งานสอนตามตารางสอน</option>
+            <option value="2. งานส่งเสริมและสนับสนุนการจัดการเรียนรู้">2. งานส่งเสริมและสนับสนุนการจัดการเรียนรู้</option>
+            <option value="3. งานพัฒนาตนเองและวิชาชีพ (PLC)">3. งานพัฒนาตนเองและวิชาชีพ (PLC)</option>
+            <option value="4. งานตอบสนองนโยบายและจุดเน้นโรงเรียน">4. งานตอบสนองนโยบายและจุดเน้นโรงเรียน</option>
+          </select>
+          <input id="wl-title" type="text" aria-label="ชื่องานหรือรายวิชา" placeholder="ชื่องาน / รายวิชา" class="km-input mt-0" />
+          <input id="wl-detail" type="text" aria-label="รายละเอียดเพิ่มเติม" placeholder="รายละเอียดเพิ่มเติม" class="km-input mt-0" />
+          <div class="flex gap-2">
+            <input id="wl-hours" type="number" min="0.5" step="0.5" value="2" aria-label="จำนวนชั่วโมงต่อสัปดาห์" class="km-input mt-0 w-24 tabular-nums" />
+            <button type="submit" class="km-btn-primary flex-1">
+              ${iconSvg('plus', 'h-4 w-4')}
+              <span>เพิ่ม</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>`;
 
-    container.innerHTML = `<div class="space-y-6">
-      <div class="flex flex-col justify-between gap-3 border-b border-zinc-200 pb-4 sm:flex-row sm:items-end">
-        <div>
-          <div class="text-xs font-semibold text-[#742B90]">PROFILE · ภาระงานครู</div>
-          <h1 class="mt-1 text-2xl font-bold text-black">สรุปภาระงานตามมาตรฐานตำแหน่ง (ก.ค.ศ.)</h1>
-        </div>
-        <div class="flex items-center gap-2 rounded-lg border border-zinc-200 bg-[#F7F1FA] px-4 py-2 text-sm font-bold text-[#742B90] tabular-nums">
-          ${iconSvg('clock', 'h-4 w-4')}
-          <span>รวม ${totalHours} ชั่วโมง / สัปดาห์</span>
-        </div>
-      </div>
+    const workloadHeroHtml = renderPageHeroHeaderHtml({
+      eyebrowHtml: `${iconSvg('clipboard-list', 'h-3.5 w-3.5 text-[#FDE68A]')}<span>PROFILE · ภาระงานครู</span>`,
+      titleHtml: 'สรุปภาระงานตามมาตรฐานตำแหน่ง (ก.ค.ศ.)',
+      subtitleHtml: '<p class="m-0">ชั่วโมงปฏิบัติงานสอนและงานสนับสนุนการจัดการเรียนรู้รายสัปดาห์</p>',
+      actionsHtml: `<div class="km-btn-hero-gold cursor-default tabular-nums">
+        ${iconSvg('clock', 'h-4 w-4')}
+        <span>รวม ${totalHours} ชั่วโมง / สัปดาห์</span>
+      </div>`,
+    });
 
-      <div class="overflow-x-auto rounded-xl border border-zinc-200 bg-white">
-        <table class="w-full text-left text-sm">
-          <caption class="sr-only">สรุปภาระงานครูประจำสัปดาห์ตามมาตรฐานตำแหน่ง ก.ค.ศ.</caption>
-          <thead>
-            <tr class="border-b border-zinc-200 bg-zinc-50 text-xs font-semibold text-zinc-700">
-              <th scope="col" class="px-5 py-3">หมวดภาระงาน</th>
-              <th scope="col" class="px-4 py-3">รายการปฏิบัติงาน</th>
-              <th scope="col" class="px-4 py-3">รายละเอียด</th>
-              <th scope="col" class="px-4 py-3 text-right">ชม./สัปดาห์</th>
-              ${isEmbed ? '' : '<th scope="col" class="px-4 py-3 text-right">ลบ</th>'}
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-zinc-100">${rowsHtml}</tbody>
-        </table>
-      </div>
+    container.innerHTML = `<div class="km-page">
+      ${workloadHeroHtml}
+
+      <section class="km-card">
+        <div class="km-card-head-soft">
+          <h2 class="km-h2">รายการภาระงานประจำสัปดาห์</h2>
+          <span class="text-xs font-semibold text-[#742B90] tabular-nums">${workload.length} รายการ</span>
+        </div>
+        <div class="km-card-body">
+          <div class="km-table-wrap">
+            <table class="km-table">
+              <caption class="sr-only">สรุปภาระงานครูประจำสัปดาห์ตามมาตรฐานตำแหน่ง ก.ค.ศ.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">หมวดภาระงาน</th>
+                  <th scope="col">รายการปฏิบัติงาน</th>
+                  <th scope="col">รายละเอียด</th>
+                  <th scope="col" class="text-right">ชม./สัปดาห์</th>
+                  ${isEmbed ? '' : '<th scope="col" class="text-right">ลบ</th>'}
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        </div>
+      </section>
       ${addFormHtml}
     </div>`;
 

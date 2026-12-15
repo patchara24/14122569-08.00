@@ -231,14 +231,16 @@ export function buildGoogleSitesInstallGuideHtml(state, catalog, options = {}) {
       margin: 0 auto;
     }
     .hero {
-      background: linear-gradient(120deg, #431853 0%, #742B90 60%, #9A5DAE 100%);
+      background: linear-gradient(95deg, #431853 0%, #672482 52%, #814297 100%);
       color: #FFFFFF;
-      border-radius: 18px;
-      padding: 28px 30px;
-      box-shadow: 0 10px 30px -8px rgba(67, 24, 83, 0.35);
+      border: 1.5px solid #B98CCA;
+      border-radius: 16px;
+      padding: 24px 28px;
+      box-shadow: 0 4px 20px -2px rgba(116, 43, 144, 0.12);
     }
     .hero-eyebrow {
-      font-size: 12px;
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.06em;
       color: #FDE68A;
@@ -246,13 +248,13 @@ export function buildGoogleSitesInstallGuideHtml(state, catalog, options = {}) {
     }
     .hero h1 {
       font-family: 'Prompt', 'Sarabun', sans-serif;
-      font-size: 26px;
+      font-size: 24px;
       margin: 6px 0 8px;
       line-height: 1.3;
     }
     .hero p {
       margin: 0;
-      font-size: 15px;
+      font-size: 14.5px;
       color: #F3E8FF;
     }
     .meta-grid {
@@ -275,19 +277,20 @@ export function buildGoogleSitesInstallGuideHtml(state, catalog, options = {}) {
     }
     .card {
       background: #FFFFFF;
-      border: 1.5px solid #D5B9E1;
+      border: 1px solid #D5B9E1;
       border-radius: 16px;
-      padding: 22px 24px;
+      padding: 20px 24px;
       margin-top: 20px;
-      box-shadow: 0 4px 18px -4px rgba(116, 43, 144, 0.08);
+      box-shadow: 0 1px 3px rgba(67, 24, 83, 0.06);
     }
     .card h2 {
       font-family: 'Prompt', 'Sarabun', sans-serif;
-      font-size: 19px;
+      font-size: 16px;
+      font-weight: 700;
       color: #431853;
-      margin: 0 0 12px;
-      padding-bottom: 8px;
-      border-bottom: 1.5px solid #F3E8FF;
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #E7D8EF;
     }
     .tree {
       background: #18181B;
@@ -306,14 +309,14 @@ export function buildGoogleSitesInstallGuideHtml(state, catalog, options = {}) {
     }
     .step {
       border: 1px solid #E7D8EF;
-      border-left: 5px solid #742B90;
+      border-left: 4px solid #742B90;
       border-radius: 12px;
       padding: 14px 18px;
       background: #FAF6FB;
     }
     .step-title {
       font-family: 'Prompt', 'Sarabun', sans-serif;
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 700;
       color: #431853;
       margin: 0 0 6px;
@@ -351,7 +354,7 @@ export function buildGoogleSitesInstallGuideHtml(state, catalog, options = {}) {
     }
     .table-wrap {
       overflow-x: auto;
-      border: 1px solid #E4E4E7;
+      border: 1px solid #D5B9E1;
       border-radius: 12px;
     }
     table {
@@ -366,19 +369,26 @@ export function buildGoogleSitesInstallGuideHtml(state, catalog, options = {}) {
       padding: 10px 14px;
       background: #FAF6FB;
       color: #431853;
-      border-bottom: 1px solid #E4E4E7;
+      border-bottom: 1px solid #E7D8EF;
     }
     th, td {
-      padding: 9px 11px;
-      border-bottom: 1px solid #E4E4E7;
+      padding: 10px 12px;
+      border-bottom: 1px solid #E7D8EF;
       text-align: left;
       vertical-align: top;
     }
+    thead tr {
+      background: linear-gradient(90deg, #5B2072 0%, #742B90 60%, #814297 100%);
+      color: #FFFFFF;
+    }
     thead th {
-      background: #F4ECF7;
-      color: #431853;
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+      background: transparent;
+      color: #FFFFFF;
+      font-size: 12px;
       font-weight: 700;
       white-space: nowrap;
+      border-bottom: 0;
     }
     tbody tr:hover { background: #FAF6FB; }
     td.num { text-align: center; font-weight: 700; color: #742B90; font-family: monospace; }

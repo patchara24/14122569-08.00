@@ -12,7 +12,7 @@ import {
   buildGoogleSitesZipBlob,
   DEFAULT_GOOGLE_SITES_ZIP_FILENAME,
 } from '../utils/googleSitesZip.js';
-import { escapeHtml, safeUrl } from './dom.js';
+import { escapeHtml, renderPageHeroHeaderHtml, safeUrl } from './dom.js';
 import { iconSvg } from './icons.js';
 
 let gsBannerOverride = '';
@@ -143,217 +143,199 @@ export function mountGoogleSitesExportView(container, actions) {
     const diagramHtml = renderGoogleSitesMenuStructureDiagramHtml(catalog, gsSelectedEntryKey);
     const safeSitesPreviewUrl = gsSitesBaseUrl.trim() ? safeUrl(gsSitesBaseUrl.trim(), '') : '';
 
-    container.innerHTML = `<div class="space-y-6">
-      <!-- Header -->
-      <div class="flex flex-col justify-between gap-4 border-b border-zinc-200 pb-4 lg:flex-row lg:items-end">
-        <div>
-          <div class="text-xs font-semibold text-[#742B90]">GOOGLE SITES · SEPARATED MENU &amp; CONTENT EMBED SYSTEM</div>
-          <h1 class="mt-1 text-2xl font-bold text-black">ส่งขึ้น Google Sites แบบแยกหน้าเมนูและเนื้อหา</h1>
-          <p class="mt-1 text-sm text-zinc-600">
-            คัดลอกโค้ด HTML + CSS + JS แบบแยกส่วนระหว่าง <strong>“เมนูนำทาง”</strong> กับ <strong>“เนื้อหาเฉพาะหน้า”</strong> พร้อมรูปภาพโครงสร้างเมนูและสารบัญให้ฝังโค้ดได้ทันทีโดยไม่ต้องเขียนพารามิเตอร์เอง
-          </p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <button
-            type="button"
-            id="gs-download-zip-btn"
-            ${gsZipBusy ? 'disabled' : ''}
-            class="inline-flex items-center gap-1.5 rounded-lg bg-[#742B90] px-4 py-2 text-xs font-semibold text-white hover:bg-[#581E6E] disabled:opacity-60"
-          >
+    container.innerHTML = `<div class="km-page">
+      ${renderPageHeroHeaderHtml({
+        tag: 'header',
+        bannerUrl: state.profile.bannerUrl,
+        eyebrowHtml: 'GOOGLE SITES · SEPARATED MENU &amp; CONTENT EMBED SYSTEM',
+        titleHtml: 'ส่งขึ้น Google Sites แบบแยกหน้าเมนูและเนื้อหา',
+        subtitleHtml:
+          'คัดลอกโค้ด HTML + CSS + JS แบบแยกส่วนระหว่าง “เมนูนำทาง” กับ “เนื้อหาเฉพาะหน้า” พร้อมรูปภาพโครงสร้างเมนูและสารบัญให้ฝังโค้ดได้ทันทีโดยไม่ต้องเขียนพารามิเตอร์เอง',
+        actionsHtml: `<button type="button" id="gs-download-zip-btn" ${gsZipBusy ? 'disabled' : ''} class="km-btn-hero-gold">
             ${iconSvg('download', 'h-4 w-4')}
             <span>${gsZipBusy ? 'กำลังสร้างไฟล์ ZIP...' : `ดาวน์โหลด ZIP ทั้งชุด (${catalog.entries.length + 8} ไฟล์)`}</span>
           </button>
-          <a
-            href="/km-google-sites.html"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-lg border border-[#742B90] bg-white px-3.5 py-2 text-xs font-semibold text-[#742B90] hover:bg-[#F7F1FA]"
-          >
+          <a href="/km-google-sites.html" target="_blank" rel="noopener noreferrer" class="km-btn-hero-ghost">
             ${iconSvg('external-link', 'h-3.5 w-3.5')}
             <span>เปิดดูแบบรวมทั้งระบบ</span>
           </a>
-          <button type="button" id="gs-download-html-btn" class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-xs font-semibold text-black hover:bg-zinc-50">
+          <button type="button" id="gs-download-html-btn" class="km-btn-hero-ghost">
             ${iconSvg('download', 'h-4 w-4')}
             <span>โหลดไฟล์รวม (${fullKb} KB)</span>
-          </button>
-        </div>
-      </div>
+          </button>`,
+      })}
 
       ${gsNotice ? `<div role="status" class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">${escapeHtml(gsNotice)}</div>` : ''}
       ${gsError ? `<div role="alert" class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">${escapeHtml(gsError)}</div>` : ''}
 
       <!-- 0. Complete ZIP Package & Installation Guide Banner -->
-      <section class="rounded-2xl border-[1.5px] border-[#742B90] bg-gradient-to-br from-[#FAF6FB] via-white to-[#F4ECF7]/70 p-5 shadow-[0_6px_24px_-4px_rgba(116,43,144,0.12)] space-y-4">
-        <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+      <section class="km-card">
+        <div class="km-card-head-soft">
           <div>
-            <div class="inline-flex items-center gap-1.5 rounded-md bg-[#742B90] px-2.5 py-1 text-[11px] font-bold text-white">
-              ${iconSvg('layers', 'h-3.5 w-3.5')}
-              <span>ALL-IN-ONE ZIP BUNDLE · แยกหน้าเมนู + เนื้อหา + คู่มือติดตั้งละเอียด</span>
-            </div>
-            <h2 class="mt-2 text-lg font-bold text-black">ดาวน์โหลดแพ็กเกจไฟล์ HTML ทั้งชุดพร้อมคู่มือติดตั้ง (.ZIP)</h2>
-            <p class="mt-0.5 text-xs text-zinc-600">
+            <div class="text-xs font-bold text-[#742B90]">ALL-IN-ONE ZIP BUNDLE · แยกหน้าเมนู + เนื้อหา + คู่มือติดตั้งละเอียด</div>
+            <h2 class="km-h2 mt-0.5">ดาวน์โหลดแพ็กเกจไฟล์ HTML ทั้งชุดพร้อมคู่มือติดตั้ง (.ZIP)</h2>
+            <p class="km-prose mt-0.5 text-xs">
               รวมไฟล์ <strong>เมนูนำทาง (แนวนอน &amp; แนวตั้ง)</strong> + <strong>ไฟล์เนื้อหาแยกหน้าครบทั้ง ${catalog.entries.length} หน้า</strong> + <strong>คู่มือการติดตั้งอย่างละเอียด (HTML &amp; TXT)</strong> + ไฟล์รวมและ Apps Script ไว้ในไฟล์เดียว
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button
-              type="button"
-              id="gs-download-zip-card-btn"
-              ${gsZipBusy ? 'disabled' : ''}
-              class="inline-flex items-center gap-1.5 rounded-xl bg-[#742B90] px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#581E6E] disabled:opacity-60"
-            >
+            <button type="button" id="gs-download-zip-card-btn" ${gsZipBusy ? 'disabled' : ''} class="km-btn-primary">
               ${iconSvg('download', 'h-4 w-4')}
               <span>${gsZipBusy ? 'กำลังบีบอัดไฟล์ ZIP...' : `ดาวน์โหลด ${DEFAULT_GOOGLE_SITES_ZIP_FILENAME}`}</span>
             </button>
-            <button type="button" id="gs-toggle-guide-preview-btn" class="inline-flex items-center gap-1.5 rounded-xl border border-[#742B90] bg-white px-3.5 py-2.5 text-xs font-semibold text-[#742B90] hover:bg-[#F7F1FA]">
+            <button type="button" id="gs-toggle-guide-preview-btn" class="km-btn-secondary">
               ${iconSvg('book-open', 'h-4 w-4')}
               <span>${gsShowGuidePreview ? 'ซ่อนตัวอย่างคู่มือติดตั้ง' : 'อ่านคู่มือติดตั้งอย่างละเอียด'}</span>
             </button>
-            <button type="button" id="gs-download-guide-html-btn" class="inline-flex items-center gap-1.5 rounded-xl border border-zinc-300 bg-white px-3 py-2.5 text-xs font-semibold text-black hover:bg-zinc-50">
+            <button type="button" id="gs-download-guide-html-btn" class="km-btn-secondary">
               ${iconSvg('file-text', 'h-3.5 w-3.5')}
               <span>โหลดคู่มือ (.html)</span>
             </button>
-            <button type="button" id="gs-download-guide-txt-btn" class="inline-flex items-center gap-1.5 rounded-xl border border-zinc-300 bg-white px-3 py-2.5 text-xs font-semibold text-black hover:bg-zinc-50">
+            <button type="button" id="gs-download-guide-txt-btn" class="km-btn-secondary">
               ${iconSvg('file-text', 'h-3.5 w-3.5')}
               <span>โหลดคู่มือ (.txt)</span>
             </button>
           </div>
         </div>
 
-        <div class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4 text-xs">
-          <div class="rounded-xl border border-[#D5B9E1] bg-white p-3">
-            <div class="font-bold text-[#742B90]">00 · คู่มือติดตั้งละเอียด (2 ไฟล์)</div>
-            <p class="mt-1 text-[11px] text-zinc-600">ไฟล์คู่มือเปิดดูในเบราว์เซอร์ (พร้อมตารางจับคู่ 22 หน้า) และไฟล์ข้อความ .txt</p>
+        <div class="km-card-body space-y-4">
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-xs">
+            <div class="km-subcard">
+              <div class="font-bold text-[#742B90]">00 · คู่มือติดตั้งละเอียด (2 ไฟล์)</div>
+              <p class="mt-1 text-[11px] leading-relaxed text-zinc-600">ไฟล์คู่มือเปิดดูในเบราว์เซอร์ (พร้อมตารางจับคู่ 22 หน้า) และไฟล์ข้อความ .txt</p>
+            </div>
+            <div class="km-subcard">
+              <div class="font-bold text-[#742B90]">01-เมนูนำทาง/ (2 ไฟล์)</div>
+              <p class="mt-1 text-[11px] leading-relaxed text-zinc-600">มีทั้ง <code>km-menu-horizontal.html</code> (แนวนอน) และ <code>km-menu-vertical.html</code> (แนวตั้ง)</p>
+            </div>
+            <div class="km-subcard border-emerald-200 bg-emerald-50/40">
+              <div class="font-bold text-emerald-800">02-เนื้อหาแยกหน้า/ (${catalog.entries.length} ไฟล์)</div>
+              <p class="mt-1 text-[11px] leading-relaxed text-zinc-600">แยกไฟล์ .html ล็อกเนื้อหาเฉพาะหน้าครบทุกเมนู วางใน Google Sites ได้เลย</p>
+            </div>
+            <div class="km-subcard">
+              <div class="font-bold text-[#431853]">03-รวม &amp; 04-Apps Script (4 ไฟล์)</div>
+              <p class="mt-1 text-[11px] leading-relaxed text-zinc-600">ไฟล์รวมทั้งระบบ, <code>Code.gs</code>, <code>Index.html</code> และ <code>README-Apps-Script.txt</code></p>
+            </div>
           </div>
-          <div class="rounded-xl border border-[#D5B9E1] bg-white p-3">
-            <div class="font-bold text-[#742B90]">01-เมนูนำทาง/ (2 ไฟล์)</div>
-            <p class="mt-1 text-[11px] text-zinc-600">มีทั้ง <code>km-menu-horizontal.html</code> (แนวนอน) และ <code>km-menu-vertical.html</code> (แนวตั้ง)</p>
-          </div>
-          <div class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-3">
-            <div class="font-bold text-emerald-800">02-เนื้อหาแยกหน้า/ (${catalog.entries.length} ไฟล์)</div>
-            <p class="mt-1 text-[11px] text-zinc-600">แยกไฟล์ .html ล็อกเนื้อหาเฉพาะหน้าครบทุกเมนู วางใน Google Sites ได้เลย</p>
-          </div>
-          <div class="rounded-xl border border-zinc-200 bg-white p-3">
-            <div class="font-bold text-black">03-รวม &amp; 04-Apps Script (4 ไฟล์)</div>
-            <p class="mt-1 text-[11px] text-zinc-600">ไฟล์รวมทั้งระบบ, <code>Code.gs</code>, <code>Index.html</code> และ <code>README-Apps-Script.txt</code></p>
-          </div>
-        </div>
 
-        ${
-          gsShowGuidePreview
-            ? `<div class="rounded-xl border border-[#D5B9E1] bg-white p-3 space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-bold text-[#742B90]">ตัวอย่างคู่มือการติดตั้ง (00-คู่มือการติดตั้ง-Google-Sites.html)</span>
-                  <span class="text-[11px] text-zinc-500">รวมอยู่ภายในไฟล์ ZIP แล้ว</span>
-                </div>
-                <iframe
-                  title="ตัวอย่างคู่มือการติดตั้ง Google Sites"
-                  srcdoc="${escapeHtml(buildGoogleSitesInstallGuideHtml(state, catalog, getExportPackageOptions()))}"
-                  class="h-[520px] w-full rounded-lg border border-zinc-200 bg-white"
-                ></iframe>
-              </div>`
-            : ''
-        }
+          ${
+            gsShowGuidePreview
+              ? `<div class="km-subcard bg-white space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-[#742B90]">ตัวอย่างคู่มือการติดตั้ง (00-คู่มือการติดตั้ง-Google-Sites.html)</span>
+                    <span class="text-[11px] text-zinc-500">รวมอยู่ภายในไฟล์ ZIP แล้ว</span>
+                  </div>
+                  <iframe
+                    title="ตัวอย่างคู่มือการติดตั้ง Google Sites"
+                    srcdoc="${escapeHtml(buildGoogleSitesInstallGuideHtml(state, catalog, getExportPackageOptions()))}"
+                    class="h-[520px] w-full rounded-lg border border-[#D5B9E1] bg-white"
+                  ></iframe>
+                </div>`
+              : ''
+          }
+        </div>
       </section>
 
       <!-- 1. Visual Sitemap / Menu Structure Diagram -->
       ${diagramHtml}
 
       <!-- 2. Part 1: Separated Menu Embed Widget -->
-      <section class="rounded-2xl border-[1.5px] border-[#B98CCA] bg-[#FAF6FB]/65 p-5 space-y-4">
-        <div class="flex flex-col justify-between gap-3 border-b border-[#D5B9E1] pb-3 sm:flex-row sm:items-center">
+      <section class="km-card">
+        <div class="km-card-head-soft">
           <div>
             <div class="text-xs font-bold text-[#742B90]">ส่วนที่ 1 · โค้ดแถบเมนูนำทางแยก (MENU EMBED CODE)</div>
-            <h2 class="mt-0.5 text-lg font-bold text-black">สร้างโค้ดเมนูสำหรับวางบนหัวเว็บหรือแถบข้างของ Google Sites</h2>
-            <p class="mt-0.5 text-xs text-zinc-600">ไฟล์เมนูขนาดกะทัดรัด (<span id="gs-menu-subtitle-size">${menuKb} KB</span>) มี CSS/JS ในตัว ใช้คู่กับการสร้างหน้าย่อยใน Google Sites ได้ทั้งแบบแนวนอนและแนวตั้ง</p>
+            <h2 class="km-h2 mt-0.5">สร้างโค้ดเมนูสำหรับวางบนหัวเว็บหรือแถบข้างของ Google Sites</h2>
+            <p class="km-prose mt-0.5 text-xs">ไฟล์เมนูขนาดกะทัดรัด (<span id="gs-menu-subtitle-size">${menuKb} KB</span>) มี CSS/JS ในตัว ใช้คู่กับการสร้างหน้าย่อยใน Google Sites ได้ทั้งแบบแนวนอนและแนวตั้ง</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button type="button" id="gs-copy-menu-btn" class="inline-flex items-center gap-1.5 rounded-lg bg-[#742B90] px-4 py-2 text-xs font-semibold text-white hover:bg-[#581E6E]">
+            <button type="button" id="gs-copy-menu-btn" class="km-btn-primary">
               ${iconSvg('copy', 'h-3.5 w-3.5')}
               <span>คัดลอกโค้ดเมนู (<span id="gs-copy-menu-size">${menuKb} KB</span>)</span>
             </button>
-            <button type="button" id="gs-download-menu-btn" class="inline-flex items-center gap-1.5 rounded-lg border border-[#742B90] bg-white px-3.5 py-2 text-xs font-semibold text-[#742B90] hover:bg-[#F7F1FA]">
+            <button type="button" id="gs-download-menu-btn" class="km-btn-secondary">
               ${iconSvg('download', 'h-3.5 w-3.5')}
               <span>โหลด km-menu.html</span>
             </button>
           </div>
         </div>
 
-        <div class="grid gap-4 lg:grid-cols-3">
-          <div>
-            <label for="gs-menu-layout" class="block text-xs font-semibold text-black">รูปแบบการแสดงผลเมนู</label>
-            <select id="gs-menu-layout" class="mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-xs font-semibold text-black">
-              <option value="horizontal" ${gsMenuLayout === 'horizontal' ? 'selected' : ''}>แถบเมนูแนวนอนแบบหมวดหมู่ (วางส่วนหัวหน้า)</option>
-              <option value="vertical" ${gsMenuLayout === 'vertical' ? 'selected' : ''}>เมนูแนวตั้งกาง/พับหมวด (วางคอลัมน์ด้านซ้าย)</option>
-            </select>
+        <div class="km-card-body space-y-4">
+          <div class="grid gap-4 lg:grid-cols-3">
+            <div>
+              <label for="gs-menu-layout" class="km-label">รูปแบบการแสดงผลเมนู</label>
+              <select id="gs-menu-layout" class="km-input text-xs font-semibold">
+                <option value="horizontal" ${gsMenuLayout === 'horizontal' ? 'selected' : ''}>แถบเมนูแนวนอนแบบหมวดหมู่ (วางส่วนหัวหน้า)</option>
+                <option value="vertical" ${gsMenuLayout === 'vertical' ? 'selected' : ''}>เมนูแนวตั้งกาง/พับหมวด (วางคอลัมน์ด้านซ้าย)</option>
+              </select>
+            </div>
+            <div class="lg:col-span-2">
+              <label for="gs-sites-base-url" class="km-label">ลิงก์ Google Sites หลักของคุณ (ไม่บังคับ — ใช้ผูกปุ่มเมนูไปแต่ละหน้าอัตโนมัติ)</label>
+              <input
+                id="gs-sites-base-url"
+                type="url"
+                value="${escapeHtml(gsSitesBaseUrl)}"
+                placeholder="เช่น https://sites.google.com/nssc.ac.th/patchara-km (เว้นว่างได้)"
+                class="km-input font-mono text-xs"
+              />
+              <p id="gs-sites-base-url-hint" class="mt-1 text-[11px] text-zinc-500">
+                ${
+                  safeSitesPreviewUrl
+                    ? `ระบบจะเชื่อมลิงก์เมนูแต่ละรายการไปที่ ${escapeHtml(safeSitesPreviewUrl.replace(/\/+$/, ''))}/[ชื่อสลักหน้า]`
+                    : 'หากเว้นว่าง ระบบจะแสดงปุ่มเมนูพร้อมสลักหน้า (/home, /dashboard, ...) ให้คลิกดูโครงสร้างได้ทันที'
+                }
+              </p>
+            </div>
           </div>
-          <div class="lg:col-span-2">
-            <label for="gs-sites-base-url" class="block text-xs font-semibold text-black">ลิงก์ Google Sites หลักของคุณ (ไม่บังคับ — ใช้ผูกปุ่มเมนูไปแต่ละหน้าอัตโนมัติ)</label>
-            <input
-              id="gs-sites-base-url"
-              type="url"
-              value="${escapeHtml(gsSitesBaseUrl)}"
-              placeholder="เช่น https://sites.google.com/nssc.ac.th/patchara-km (เว้นว่างได้)"
-              class="mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 font-mono text-xs text-black"
-            />
-            <p id="gs-sites-base-url-hint" class="mt-1 text-[11px] text-zinc-500">
-              ${
-                safeSitesPreviewUrl
-                  ? `ระบบจะเชื่อมลิงก์เมนูแต่ละรายการไปที่ ${escapeHtml(safeSitesPreviewUrl.replace(/\/+$/, ''))}/[ชื่อสลักหน้า]`
-                  : 'หากเว้นว่าง ระบบจะแสดงปุ่มเมนูพร้อมสลักหน้า (/home, /dashboard, ...) ให้คลิกดูโครงสร้างได้ทันที'
-              }
-            </p>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="gs-toggle-menu-preview-btn" class="km-btn-secondary">
+              ${iconSvg('eye', 'h-3.5 w-3.5')}
+              <span>${gsShowMenuPreview ? 'ซ่อนตัวอย่างเมนูสด' : 'แสดงตัวอย่างเมนูสด'}</span>
+            </button>
+            <button type="button" id="gs-toggle-menu-code-btn" class="km-btn-secondary">
+              ${iconSvg('code', 'h-3.5 w-3.5')}
+              <span>${gsMenuCodeOpen ? 'ซ่อนโค้ด HTML เมนู' : 'ดูโค้ด HTML เมนู'}</span>
+            </button>
           </div>
+
+          ${
+            gsShowMenuPreview
+              ? `<div class="km-subcard bg-white space-y-2">
+                  <div class="text-[11px] font-bold text-[#742B90]">ตัวอย่างการแสดงผลเมนูเมื่อนำไปวางบน Google Sites (${gsMenuLayout === 'vertical' ? 'แนวตั้ง' : 'แนวนอน'})</div>
+                  <iframe
+                    id="gs-menu-preview-iframe"
+                    title="ตัวอย่างเมนูนำทาง Google Sites"
+                    srcdoc="${escapeHtml(menuHtml)}"
+                    class="w-full rounded-lg border border-[#D5B9E1] bg-white ${gsMenuLayout === 'vertical' ? 'h-[420px]' : 'h-[290px]'}"
+                  ></iframe>
+                </div>`
+              : ''
+          }
+
+          ${
+            gsMenuCodeOpen
+              ? `<div class="km-subcard bg-white space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-[#742B90]">โค้ด HTML + CSS + JS เฉพาะส่วนเมนูนำทาง</span>
+                    <span id="gs-menu-code-size" class="font-mono text-[11px] text-zinc-500">${menuKb} KB</span>
+                  </div>
+                  <pre id="gs-menu-code-pre" class="max-h-72 overflow-auto rounded-lg border border-[#E7D8EF] bg-[#FAF6FB] p-3 font-mono text-[11px] leading-relaxed text-zinc-800">${escapeHtml(menuHtml)}</pre>
+                </div>`
+              : ''
+          }
         </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" id="gs-toggle-menu-preview-btn" class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-semibold text-black hover:bg-zinc-50">
-            ${iconSvg('eye', 'h-3.5 w-3.5')}
-            <span>${gsShowMenuPreview ? 'ซ่อนตัวอย่างเมนูสด' : 'แสดงตัวอย่างเมนูสด'}</span>
-          </button>
-          <button type="button" id="gs-toggle-menu-code-btn" class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-semibold text-black hover:bg-zinc-50">
-            ${iconSvg('code', 'h-3.5 w-3.5')}
-            <span>${gsMenuCodeOpen ? 'ซ่อนโค้ด HTML เมนู' : 'ดูโค้ด HTML เมนู'}</span>
-          </button>
-        </div>
-
-        ${
-          gsShowMenuPreview
-            ? `<div class="rounded-xl border border-[#D5B9E1] bg-white p-3 space-y-2">
-                <div class="text-[11px] font-bold text-[#742B90]">ตัวอย่างการแสดงผลเมนูเมื่อนำไปวางบน Google Sites (${gsMenuLayout === 'vertical' ? 'แนวตั้ง' : 'แนวนอน'})</div>
-                <iframe
-                  id="gs-menu-preview-iframe"
-                  title="ตัวอย่างเมนูนำทาง Google Sites"
-                  srcdoc="${escapeHtml(menuHtml)}"
-                  class="w-full rounded-lg border border-zinc-200 bg-white ${gsMenuLayout === 'vertical' ? 'h-[420px]' : 'h-[290px]'}"
-                ></iframe>
-              </div>`
-            : ''
-        }
-
-        ${
-          gsMenuCodeOpen
-            ? `<div class="rounded-xl border border-zinc-200 bg-white p-3 space-y-2">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold text-[#742B90]">โค้ด HTML + CSS + JS เฉพาะส่วนเมนูนำทาง</span>
-                  <span id="gs-menu-code-size" class="font-mono text-[11px] text-zinc-500">${menuKb} KB</span>
-                </div>
-                <pre id="gs-menu-code-pre" class="max-h-72 overflow-auto rounded-lg border border-zinc-200 bg-zinc-50 p-3 font-mono text-[11px] leading-relaxed text-zinc-800">${escapeHtml(menuHtml)}</pre>
-              </div>`
-            : ''
-        }
       </section>
 
       <!-- 3. Part 2: Complete Table of Contents (Menu <-> Content Embed Code) -->
-      <section id="gs-toc-section" class="rounded-2xl border-[1.5px] border-[#B98CCA] bg-white p-5 shadow-[0_4px_20px_-2px_rgba(116,43,144,0.08)] space-y-4">
-        <div class="flex flex-col justify-between gap-3 border-b border-zinc-200 pb-4 lg:flex-row lg:items-end">
+      <section id="gs-toc-section" class="km-card">
+        <div class="km-card-head-soft">
           <div>
             <div class="text-xs font-bold text-[#047857]">ส่วนที่ 2 · สารบัญเมนูกับเนื้อหาที่จะฝังโค้ด (CONTENT EMBED DIRECTORY)</div>
-            <h2 class="mt-0.5 text-lg font-bold text-black">สารบัญแยกหน้าเนื้อหาทั้ง ${catalog.entries.length} หน้า (คัดลอกวางได้เลย ไม่ต้องเขียนพารามิเตอร์)</h2>
-            <p class="mt-0.5 text-xs text-zinc-600">ใน Google Sites ให้สร้างหน้าตามชื่อในตาราง → กด <strong>แทรก (Insert) → ฝัง (Embed) → ฝังโค้ด (Embed code)</strong> แล้ววางโค้ดของหน้านั้นได้ทันที</p>
+            <h2 class="km-h2 mt-0.5">สารบัญแยกหน้าเนื้อหาทั้ง ${catalog.entries.length} หน้า (คัดลอกวางได้เลย ไม่ต้องเขียนพารามิเตอร์)</h2>
+            <p class="km-prose mt-0.5 text-xs">ใน Google Sites ให้สร้างหน้าตามชื่อในตาราง → กด <strong>แทรก (Insert) → ฝัง (Embed) → ฝังโค้ด (Embed code)</strong> แล้ววางโค้ดของหน้านั้นได้ทันที</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <select id="gs-toc-group-filter" aria-label="กรองตามหมวดหมู่" class="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-xs font-semibold text-black">
+            <select id="gs-toc-group-filter" aria-label="กรองตามหมวดหมู่" class="km-input !mt-0 !w-auto !py-1.5 !text-xs font-semibold">
               <option value="all" ${gsTocFilterGroup === 'all' ? 'selected' : ''}>ทุกหมวด (${catalog.entries.length} หน้า)</option>
               ${catalog.groups
                 .map(
@@ -368,24 +350,25 @@ export function mountGoogleSitesExportView(container, actions) {
               value="${escapeHtml(gsTocSearch)}"
               placeholder="ค้นหาชื่อหน้าหรือหัวข้อ..."
               aria-label="ค้นหาหน้าในสารบัญ"
-              class="w-48 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-xs text-black sm:w-56"
+              class="km-input !mt-0 !w-48 sm:!w-56 !py-1.5 !text-xs"
             />
           </div>
         </div>
 
-        <div class="overflow-x-auto rounded-xl border border-zinc-200">
-          <table class="w-full border-collapse text-left text-xs">
-            <caption class="sr-only">สารบัญเมนูและโค้ดฝังเนื้อหาแยกหน้าสำหรับ Google Sites</caption>
-            <thead>
-              <tr class="border-b border-zinc-200 bg-[#FAF6FB] text-[#431853]">
-                <th scope="col" class="px-3 py-2.5 font-bold text-center w-12">ที่</th>
-                <th scope="col" class="px-3 py-2.5 font-bold">หมวด / ระดับเมนู</th>
-                <th scope="col" class="px-3 py-2.5 font-bold">ชื่อเมนู &amp; หน้า Google Sites แนะนำ</th>
-                <th scope="col" class="px-3 py-2.5 font-bold">สลัก URL / ชื่อไฟล์</th>
-                <th scope="col" class="px-3 py-2.5 font-bold text-right">เครื่องมือฝังโค้ด (ไม่ต้องใส่พารามิเตอร์)</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-zinc-200 bg-white">
+        <div class="km-card-body space-y-4">
+          <div class="km-table-wrap">
+            <table class="km-table">
+              <caption class="sr-only">สารบัญเมนูและโค้ดฝังเนื้อหาแยกหน้าสำหรับ Google Sites</caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="text-center w-12">ที่</th>
+                  <th scope="col">หมวด / ระดับเมนู</th>
+                  <th scope="col">ชื่อเมนู &amp; หน้า Google Sites แนะนำ</th>
+                  <th scope="col">สลัก URL / ชื่อไฟล์</th>
+                  <th scope="col" class="text-right">เครื่องมือฝังโค้ด (ไม่ต้องใส่พารามิเตอร์)</th>
+                </tr>
+              </thead>
+              <tbody>
               ${
                 filteredEntries.length === 0
                   ? `<tr><td colspan="5" class="px-4 py-8 text-center text-zinc-500">ไม่พบรายการที่ตรงกับคำค้นหา</td></tr>`
@@ -442,64 +425,65 @@ export function mountGoogleSitesExportView(container, actions) {
               }
             </tbody>
           </table>
+          </div>
+
+          <!-- Selected Entry Inspector -->
+          ${
+            selectedEntry
+              ? `<div id="gs-entry-inspector" class="km-subcard space-y-3">
+                  <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+                    <div>
+                      <div class="text-[11px] font-bold text-[#742B90]">รายการที่เลือกจากโครงสร้าง/สารบัญ (#${selectedEntry.index})</div>
+                      <h3 class="km-h3 mt-0.5">${escapeHtml(selectedEntry.title)}</h3>
+                      <p class="km-prose text-xs">ไฟล์: <span class="font-mono">${escapeHtml(selectedEntry.suggestedFileName)}</span> · ขนาดพร้อมฝัง: <span class="font-mono font-semibold">${selectedEntryKb} KB</span> (ล็อกเนื้อหาเฉพาะหน้านี้ให้แล้วโดยอัตโนมัติ)</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                      <button type="button" id="gs-inspector-copy-btn" class="km-btn-primary">
+                        ${iconSvg('copy', 'h-3.5 w-3.5')}
+                        <span>คัดลอกโค้ดหน้านี้</span>
+                      </button>
+                      <button type="button" id="gs-inspector-toggle-preview-btn" class="km-btn-secondary">
+                        ${iconSvg('eye', 'h-3.5 w-3.5')}
+                        <span>${gsShowSelectedPreview ? 'ซ่อนพรีวิวหน้านี้' : 'พรีวิวหน้านี้'}</span>
+                      </button>
+                      <button type="button" id="gs-inspector-toggle-code-btn" class="km-btn-secondary">
+                        ${iconSvg('code', 'h-3.5 w-3.5')}
+                        <span>${gsShowSelectedCode ? 'ซ่อนโค้ด' : 'ดูโค้ด HTML'}</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  ${
+                    gsShowSelectedPreview
+                      ? `<div class="rounded-xl border border-[#D5B9E1] bg-white p-2">
+                          <iframe
+                            title="ตัวอย่างเนื้อหา ${escapeHtml(selectedEntry.title)}"
+                            srcdoc="${escapeHtml(selectedEntryHtml)}"
+                            class="h-[520px] w-full rounded-lg border border-[#E7D8EF] bg-white"
+                          ></iframe>
+                        </div>`
+                      : ''
+                  }
+
+                  ${
+                    gsShowSelectedCode
+                      ? `<pre class="max-h-80 overflow-auto rounded-lg border border-[#D5B9E1] bg-white p-3 font-mono text-[11px] leading-relaxed text-zinc-800">${escapeHtml(selectedEntryHtml)}</pre>`
+                      : ''
+                  }
+                </div>`
+              : ''
+          }
         </div>
-
-        <!-- Selected Entry Inspector -->
-        ${
-          selectedEntry
-            ? `<div id="gs-entry-inspector" class="rounded-xl border border-[#D5B9E1] bg-[#FAF6FB] p-4 space-y-3">
-                <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-                  <div>
-                    <div class="text-[11px] font-bold text-[#742B90]">รายการที่เลือกจากโครงสร้าง/สารบัญ (#${selectedEntry.index})</div>
-                    <h3 class="mt-0.5 text-base font-bold text-black">${escapeHtml(selectedEntry.title)}</h3>
-                    <p class="text-xs text-zinc-600">ไฟล์: <span class="font-mono">${escapeHtml(selectedEntry.suggestedFileName)}</span> · ขนาดพร้อมฝัง: <span class="font-mono font-semibold">${selectedEntryKb} KB</span> (ล็อกเนื้อหาเฉพาะหน้านี้ให้แล้วโดยอัตโนมัติ)</p>
-                  </div>
-                  <div class="flex flex-wrap items-center gap-2 shrink-0">
-                    <button type="button" id="gs-inspector-copy-btn" class="inline-flex items-center gap-1.5 rounded-lg bg-[#742B90] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#581E6E]">
-                      ${iconSvg('copy', 'h-3.5 w-3.5')}
-                      <span>คัดลอกโค้ดหน้านี้</span>
-                    </button>
-                    <button type="button" id="gs-inspector-toggle-preview-btn" class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-xs font-semibold text-black hover:bg-zinc-50">
-                      ${iconSvg('eye', 'h-3.5 w-3.5')}
-                      <span>${gsShowSelectedPreview ? 'ซ่อนพรีวิวหน้านี้' : 'พรีวิวหน้านี้'}</span>
-                    </button>
-                    <button type="button" id="gs-inspector-toggle-code-btn" class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-xs font-semibold text-black hover:bg-zinc-50">
-                      ${iconSvg('code', 'h-3.5 w-3.5')}
-                      <span>${gsShowSelectedCode ? 'ซ่อนโค้ด' : 'ดูโค้ด HTML'}</span>
-                    </button>
-                  </div>
-                </div>
-
-                ${
-                  gsShowSelectedPreview
-                    ? `<div class="rounded-xl border border-zinc-200 bg-white p-2">
-                        <iframe
-                          title="ตัวอย่างเนื้อหา ${escapeHtml(selectedEntry.title)}"
-                          srcdoc="${escapeHtml(selectedEntryHtml)}"
-                          class="h-[520px] w-full rounded-lg border border-zinc-200 bg-white"
-                        ></iframe>
-                      </div>`
-                    : ''
-                }
-
-                ${
-                  gsShowSelectedCode
-                    ? `<pre class="max-h-80 overflow-auto rounded-lg border border-zinc-200 bg-white p-3 font-mono text-[11px] leading-relaxed text-zinc-800">${escapeHtml(selectedEntryHtml)}</pre>`
-                    : ''
-                }
-              </div>`
-            : ''
-        }
       </section>
 
       <!-- 4. Advanced Settings & Apps Script Deployment (Collapsible) -->
-      <section class="rounded-xl border border-zinc-200 bg-zinc-50/70 p-5 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+      <section class="km-card">
+        <div class="km-card-head-soft">
           <div>
-            <h2 class="text-sm font-bold text-black">ตั้งค่าเพิ่มเติม: Google Drive, รูปแบนเนอร์ และการอัปโหลดผ่าน Apps Script (Code.gs + Index.html)</h2>
-            <p class="text-xs text-zinc-600">ใช้กรณีต้องการเปลี่ยน Folder ID, URL ภาพแบนเนอร์/โปรไฟล์ หรือ Deploy ขึ้น script.google.com</p>
+            <h2 class="km-h2">ตั้งค่าเพิ่มเติม: Google Drive, รูปแบนเนอร์ และการอัปโหลดผ่าน Apps Script (Code.gs + Index.html)</h2>
+            <p class="km-prose mt-0.5 text-xs">ใช้กรณีต้องการเปลี่ยน Folder ID, URL ภาพแบนเนอร์/โปรไฟล์ หรือ Deploy ขึ้น script.google.com</p>
           </div>
-          <button type="button" id="gs-toggle-advanced-btn" class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-xs font-semibold text-black hover:bg-zinc-100">
+          <button type="button" id="gs-toggle-advanced-btn" class="km-btn-secondary">
             ${iconSvg('chevron-down', 'h-3.5 w-3.5')}
             <span>${gsShowAdvancedAppsScript ? 'ซ่อนการตั้งค่าเพิ่มเติม' : 'เปิดตั้งค่า Drive / Apps Script'}</span>
           </button>
@@ -507,43 +491,43 @@ export function mountGoogleSitesExportView(container, actions) {
 
         ${
           gsShowAdvancedAppsScript
-            ? `<div class="space-y-4 border-t border-zinc-200 pt-4">
+            ? `<div class="km-card-body space-y-4">
                 <div class="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label for="gs-drive-folder-input" class="block text-xs font-semibold text-black">Google Drive Folder ID (คลังเอกสารและภาพกิจกรรม)</label>
-                    <input id="gs-drive-folder-input" type="text" value="${escapeHtml(driveFolderIdInput)}" placeholder="เช่น 1NkaasNsllImra6G4wGQfewpKmbolPP1C" class="mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 font-mono text-xs text-black" />
+                    <label for="gs-drive-folder-input" class="km-label">Google Drive Folder ID (คลังเอกสารและภาพกิจกรรม)</label>
+                    <input id="gs-drive-folder-input" type="text" value="${escapeHtml(driveFolderIdInput)}" placeholder="เช่น 1NkaasNsllImra6G4wGQfewpKmbolPP1C" class="km-input font-mono text-xs" />
                   </div>
                   <div>
-                    <label for="gs-script-url-input" class="block text-xs font-semibold text-black">Google Apps Script Web App URL (/exec) (ไม่บังคับ)</label>
-                    <input id="gs-script-url-input" type="url" value="${escapeHtml(scriptUrlInput)}" placeholder="https://script.google.com/macros/s/.../exec" class="mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 font-mono text-xs text-black" />
+                    <label for="gs-script-url-input" class="km-label">Google Apps Script Web App URL (/exec) (ไม่บังคับ)</label>
+                    <input id="gs-script-url-input" type="url" value="${escapeHtml(scriptUrlInput)}" placeholder="https://script.google.com/macros/s/.../exec" class="km-input font-mono text-xs" />
                     <p id="gs-script-url-hint" class="mt-1 text-[11px] ${scriptUrlInput.trim() && !scriptCheck.valid ? 'text-red-600' : 'text-zinc-500'}">
                       ${scriptUrlInput.trim() && !scriptCheck.valid ? escapeHtml(scriptCheck.error ?? '') : 'ใช้สำหรับโหลดอัลบั้มภาพจาก Google Drive หรือฝังหน้าเว็บผ่าน Apps Script'}
                     </p>
                   </div>
                   <div>
-                    <label for="gs-banner-url-input" class="block text-xs font-semibold text-black">ลิงก์ภาพแบนเนอร์หัวเว็บ (HTTPS, ไม่บังคับ)</label>
-                    <input id="gs-banner-url-input" type="url" value="${escapeHtml(gsBannerOverride)}" placeholder="เว้นว่างเพื่อใช้แบนเนอร์ปัจจุบันของระบบ" class="mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 font-mono text-xs text-black" />
+                    <label for="gs-banner-url-input" class="km-label">ลิงก์ภาพแบนเนอร์หัวเว็บ (HTTPS, ไม่บังคับ)</label>
+                    <input id="gs-banner-url-input" type="url" value="${escapeHtml(gsBannerOverride)}" placeholder="เว้นว่างเพื่อใช้แบนเนอร์ปัจจุบันของระบบ" class="km-input font-mono text-xs" />
                   </div>
                   <div>
-                    <label for="gs-avatar-url-input" class="block text-xs font-semibold text-black">ลิงก์รูปโปรไฟล์ครู (HTTPS, ไม่บังคับ)</label>
-                    <input id="gs-avatar-url-input" type="url" value="${escapeHtml(gsAvatarOverride)}" placeholder="เว้นว่างเพื่อใช้รูปโปรไฟล์ปัจจุบันของระบบ" class="mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 font-mono text-xs text-black" />
+                    <label for="gs-avatar-url-input" class="km-label">ลิงก์รูปโปรไฟล์ครู (HTTPS, ไม่บังคับ)</label>
+                    <input id="gs-avatar-url-input" type="url" value="${escapeHtml(gsAvatarOverride)}" placeholder="เว้นว่างเพื่อใช้รูปโปรไฟล์ปัจจุบันของระบบ" class="km-input font-mono text-xs" />
                   </div>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2">
-                  <button type="button" id="gs-save-cfg-btn" class="inline-flex items-center gap-1.5 rounded-lg bg-[#742B90] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#581E6E]">
+                  <button type="button" id="gs-save-cfg-btn" class="km-btn-primary">
                     ${iconSvg('save', 'h-3.5 w-3.5')}
                     <span>บันทึกการตั้งค่า</span>
                   </button>
-                  <button type="button" id="gs-copy-codegs-btn" class="inline-flex items-center gap-1.5 rounded-lg border border-[#742B90] bg-white px-3.5 py-2 text-xs font-semibold text-[#742B90] hover:bg-[#F7F1FA]">
+                  <button type="button" id="gs-copy-codegs-btn" class="km-btn-secondary">
                     ${iconSvg('copy', 'h-3.5 w-3.5')}
                     <span>คัดลอกโค้ด Code.gs</span>
                   </button>
-                  <button type="button" id="gs-copy-indexhtml-btn" class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-xs font-semibold text-black hover:bg-zinc-50">
+                  <button type="button" id="gs-copy-indexhtml-btn" class="km-btn-secondary">
                     ${iconSvg('copy', 'h-3.5 w-3.5')}
                     <span>คัดลอก Index.html (Apps Script)</span>
                   </button>
-                  <button type="button" id="gs-download-indexhtml-btn" class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-xs font-semibold text-black hover:bg-zinc-50">
+                  <button type="button" id="gs-download-indexhtml-btn" class="km-btn-secondary">
                     ${iconSvg('download', 'h-3.5 w-3.5')}
                     <span>โหลด Index.html</span>
                   </button>

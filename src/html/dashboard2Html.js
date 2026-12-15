@@ -7,7 +7,7 @@ import {
   INTEGRATED_FLOW_STEPS,
   PDCA_FOOTER_CYCLES,
 } from '../utils/dashboard2Metrics.js';
-import { escapeHtml, safeUrl, schoolLogoHtml } from './dom.js';
+import { escapeHtml, renderPageHeroHeaderHtml, safeUrl } from './dom.js';
 import { getTopicEmoji, iconSvg } from './icons.js';
 
 const CARD_ACCENT_PALETTES = [
@@ -81,20 +81,20 @@ export function mountDashboard2View(container, actions) {
       .join('');
 
     return `<div class="mb-2 flex items-center justify-end">${headerSummary}</div>
-      <div class="overflow-x-auto rounded-xl border border-[#E7D8EF]">
-        <table class="w-full min-w-[680px] text-left text-xs">
+      <div class="km-table-wrap">
+        <table class="km-table min-w-[680px]">
           <caption class="sr-only">คลังหลักฐานและเอกสารอ้างอิงทั้งหมด</caption>
           <thead>
-            <tr class="bg-[#742B90] text-white">
-              <th scope="col" class="px-3.5 py-2.5">ที่</th>
-              <th scope="col" class="px-3.5 py-2.5">รายการหลักฐาน</th>
-              <th scope="col" class="px-3.5 py-2.5">หมวดแฟ้มงาน</th>
-              <th scope="col" class="px-3.5 py-2.5">ประเภท</th>
-              <th scope="col" class="px-3.5 py-2.5">วันที่</th>
-              <th scope="col" class="px-3.5 py-2.5 text-right">เชื่อมโยง</th>
+            <tr>
+              <th scope="col">ที่</th>
+              <th scope="col">รายการหลักฐาน</th>
+              <th scope="col">หมวดแฟ้มงาน</th>
+              <th scope="col">ประเภท</th>
+              <th scope="col">วันที่</th>
+              <th scope="col" class="text-right">เชื่อมโยง</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-[#E7D8EF] bg-white">${rowsHtml}</tbody>
+          <tbody>${rowsHtml}</tbody>
         </table>
       </div>`;
   };
@@ -113,36 +113,38 @@ export function mountDashboard2View(container, actions) {
       ? `เชื่อมโยงเกณฑ์ PA ว9/2564 (${standingLabel})`
       : 'เชื่อมโยงเกณฑ์ PA ว9/2564';
 
-    const flowBannerHtml = `<section class="rounded-2xl border border-[#D5B9E1] bg-white p-3.5 shadow-xs">
-      <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <h2 class="m-0 inline-flex items-center gap-1.5 rounded-md bg-gradient-to-r from-[#5B2072] to-[#814297] px-3.5 py-1 text-xs font-bold text-white">
-          ${iconSvg('layers', 'h-3.5 w-3.5 text-[#FDE68A]')}
-          <span>กระบวนการพัฒนางานแบบบูรณาการ (Integrated Flow)</span>
-        </h2>
+    const flowBannerHtml = `<section class="km-card">
+      <div class="km-card-head">
+        <div class="flex items-center gap-2">
+          ${iconSvg('layers', 'h-4 w-4 shrink-0 text-[#FDE68A]')}
+          <h2 class="km-h2-white">กระบวนการพัฒนางานแบบบูรณาการ (Integrated Flow)</h2>
+        </div>
         ${
           activeFlowStep > 0
-            ? `<button type="button" data-d2-flow="0" class="cursor-pointer rounded-lg border border-[#D5B9E1] bg-[#FAF6FB] px-2.5 py-1 text-[11px] font-semibold text-[#742B90] hover:bg-[#F4ECF7]">
+            ? `<button type="button" data-d2-flow="0" class="km-btn-hero-ghost">
                 แสดงครบทุกหัวข้อ
               </button>`
-            : `<span class="text-[11px] font-medium text-zinc-500">คลิกขั้นตอนเพื่อกรองหัวข้องานที่เกี่ยวข้อง</span>`
+            : `<span class="text-xs font-medium text-purple-100">คลิกขั้นตอนเพื่อกรองหัวข้องานที่เกี่ยวข้อง</span>`
         }
       </div>
-      <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
-        ${INTEGRATED_FLOW_STEPS.map((st) => {
-          const isAct = activeFlowStep === st.num;
-          return `<button
-            type="button"
-            data-d2-flow="${st.num}"
-            aria-pressed="${isAct}"
-            class="relative flex cursor-pointer flex-col items-center rounded-xl border p-2.5 text-center transition ${st.cardTone} ${
-              isAct ? 'ring-2 ring-[#742B90] shadow-sm' : 'hover:shadow-xs'
-            }"
-          >
-            <span class="flex h-6 w-6 items-center justify-center rounded-md text-xs font-bold text-white tabular-nums ${st.badgeTone}">${st.num}</span>
-            <span class="mt-1.5 block text-xs font-bold leading-snug text-zinc-900">${escapeHtml(st.title)}</span>
-            <span class="mt-0.5 block text-[11px] leading-snug text-zinc-600">${escapeHtml(st.desc)}</span>
-          </button>`;
-        }).join('')}
+      <div class="km-card-body">
+        <div class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+          ${INTEGRATED_FLOW_STEPS.map((st) => {
+            const isAct = activeFlowStep === st.num;
+            return `<button
+              type="button"
+              data-d2-flow="${st.num}"
+              aria-pressed="${isAct}"
+              class="relative flex cursor-pointer flex-col items-center rounded-xl border p-2.5 text-center transition ${st.cardTone} ${
+                isAct ? 'ring-2 ring-[#742B90] shadow-sm' : 'hover:shadow-xs'
+              }"
+            >
+              <span class="flex h-6 w-6 items-center justify-center rounded-md text-xs font-bold text-white tabular-nums ${st.badgeTone}">${st.num}</span>
+              <span class="mt-1.5 block text-xs font-bold leading-snug text-zinc-900">${escapeHtml(st.title)}</span>
+              <span class="mt-0.5 block text-[11px] leading-snug text-zinc-600">${escapeHtml(st.desc)}</span>
+            </button>`;
+          }).join('')}
+        </div>
       </div>
     </section>`;
 
@@ -198,32 +200,34 @@ export function mountDashboard2View(container, actions) {
       })
       .join('');
 
-    const pdfQuickHtml = `<section class="rounded-2xl border border-[#D5B9E1] bg-white p-3.5 shadow-xs">
-      <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-        <h2 class="m-0 inline-flex items-center gap-1.5 text-xs font-bold text-[#742B90]">
-          ${iconSvg('file-text', 'h-4 w-4')}
-          <span>เอกสารต้นฉบับ PDF ประจำภาคเรียนที่ 2/2569 (${REAL_PDF_DOCUMENTS.length} ไฟล์ · ${totalPdfPages} หน้า)</span>
-        </h2>
-        <button type="button" data-open-topic="d3-tsar" class="cursor-pointer text-[11px] font-bold text-[#742B90] hover:underline">
+    const pdfQuickHtml = `<section class="km-card">
+      <div class="km-card-head-soft">
+        <div class="flex items-center gap-2">
+          ${iconSvg('file-text', 'h-4 w-4 text-[#742B90]')}
+          <h2 class="km-h2">เอกสารต้นฉบับ PDF ประจำภาคเรียนที่ 2/2569 (${REAL_PDF_DOCUMENTS.length} ไฟล์ · ${totalPdfPages} หน้า)</h2>
+        </div>
+        <button type="button" data-open-topic="d3-tsar" class="km-btn-secondary">
           เปิดอ่านทั้งหมด →
         </button>
       </div>
-      <div class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-        ${REAL_PDF_DOCUMENTS.map((pd) => {
-          const href = safeUrl(pd.url);
-          return `<a
-            href="${escapeHtml(href)}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="rounded-xl border border-[#E7D8EF] bg-[#FAF6FB]/75 p-3 text-left transition hover:border-[#742B90] hover:bg-white"
-          >
-            <div class="flex items-center justify-between text-[11px] font-bold text-[#742B90]">
-              <span>${escapeHtml(pd.subjectCode)}</span>
-              <span class="tabular-nums">${pd.pageCount} หน้า</span>
-            </div>
-            <div class="mt-1 line-clamp-2 text-xs font-bold text-[#2A0F35]">${escapeHtml(pd.title)}</div>
-          </a>`;
-        }).join('')}
+      <div class="km-card-body">
+        <div class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          ${REAL_PDF_DOCUMENTS.map((pd) => {
+            const href = safeUrl(pd.url);
+            return `<a
+              href="${escapeHtml(href)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="km-subcard block text-left transition hover:border-[#742B90] hover:bg-white"
+            >
+              <div class="flex items-center justify-between text-[11px] font-bold text-[#742B90]">
+                <span>${escapeHtml(pd.subjectCode)}</span>
+                <span class="tabular-nums">${pd.pageCount} หน้า</span>
+              </div>
+              <div class="mt-1 line-clamp-2 text-xs font-bold text-[#2A0F35]">${escapeHtml(pd.title)}</div>
+            </a>`;
+          }).join('')}
+        </div>
       </div>
     </section>`;
 
@@ -237,22 +241,24 @@ export function mountDashboard2View(container, actions) {
       { id: 'd3-tsar', code: '4 PDF', label: 'คลังเอกสารต้นฉบับ', sub: 'รวม 163 หน้า' },
     ];
 
-    return `<div class="space-y-3">
+    return `<div class="space-y-5">
       ${flowBannerHtml}
 
-      <section aria-label="ปัจจัยนำเข้า แฟ้มงานครู และคลังหลักฐาน" class="grid gap-3 xl:grid-cols-12">
-        <div class="min-w-0 rounded-2xl border border-sky-200 bg-white p-3 shadow-xs xl:col-span-3">
-          <h2 class="m-0 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0369A1] to-[#0284C7] px-3 py-2 text-xs font-bold text-white">
-            ${iconSvg('book-open', 'h-4 w-4 shrink-0 text-[#FDE68A]')}
-            <span>INPUT : ปัจจัยนำเข้า</span>
-          </h2>
-          <div class="mt-2.5 space-y-1.5">
+      <section aria-label="ปัจจัยนำเข้า แฟ้มงานครู และคลังหลักฐาน" class="grid gap-4 xl:grid-cols-12">
+        <div class="km-card min-w-0 xl:col-span-3">
+          <div class="km-card-head">
+            <h2 class="km-h2-white flex items-center gap-1.5">
+              ${iconSvg('book-open', 'h-4 w-4 shrink-0 text-[#FDE68A]')}
+              <span>INPUT : ปัจจัยนำเข้า</span>
+            </h2>
+          </div>
+          <div class="km-card-body space-y-1.5">
             ${inputItems
               .map((inIt) => {
                 const attr = inIt.topicId
                   ? `data-open-topic="${escapeHtml(inIt.topicId)}"`
                   : `data-nav="${escapeHtml(inIt.nav ?? 'profile-personal')}"`;
-                return `<button type="button" ${attr} class="flex w-full cursor-pointer items-center gap-2 rounded-lg border border-sky-100 bg-sky-50/50 px-2.5 py-2 text-left text-xs font-medium text-zinc-800 hover:border-sky-300 hover:bg-sky-50">
+                return `<button type="button" ${attr} class="flex w-full cursor-pointer items-center gap-2 rounded-lg border border-[#E7D8EF] bg-[#FAF6FB]/65 px-2.5 py-2 text-left text-xs font-medium text-zinc-800 hover:border-[#742B90] hover:bg-[#FAF6FB]">
                   <span class="shrink-0 text-emerald-600">${iconSvg('check', 'h-3.5 w-3.5')}</span>
                   <span class="truncate">${escapeHtml(inIt.label)}</span>
                 </button>`;
@@ -261,38 +267,40 @@ export function mountDashboard2View(container, actions) {
           </div>
         </div>
 
-        <div class="min-w-0 rounded-2xl border border-[#D5B9E1] bg-white p-3 shadow-xs xl:col-span-6">
-          <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-            <h2 class="m-0 inline-flex items-center gap-1.5 rounded-md bg-gradient-to-r from-[#5B2072] to-[#814297] px-3.5 py-1 text-xs font-bold text-white">
-              ${iconSvg('folder-open', 'h-3.5 w-3.5 text-[#FDE68A]')}
+        <div class="km-card min-w-0 xl:col-span-6">
+          <div class="km-card-head">
+            <h2 class="km-h2-white flex items-center gap-1.5">
+              ${iconSvg('folder-open', 'h-4 w-4 shrink-0 text-[#FDE68A]')}
               <span>แฟ้มงานครู ${allTopics.length} หัวข้อ</span>
             </h2>
-            <button type="button" data-d2-subview="portfolio" class="cursor-pointer text-[11px] font-bold text-[#742B90] hover:underline">
+            <button type="button" data-d2-subview="portfolio" class="km-btn-hero-ghost">
               ดูแบบรายการทั้งหมด →
             </button>
           </div>
-          <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">${cards12Html}</div>
+          <div class="km-card-body">
+            <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">${cards12Html}</div>
+          </div>
         </div>
 
-        <div class="min-w-0 rounded-2xl border border-indigo-200 bg-white p-3 shadow-xs xl:col-span-3">
-          <h2 class="m-0 flex items-center justify-between gap-1 rounded-xl bg-gradient-to-r from-[#4338CA] to-[#6366F1] px-3 py-2 text-xs font-bold text-white">
-            <span class="flex items-center gap-1.5 truncate">
+        <div class="km-card min-w-0 xl:col-span-3">
+          <div class="km-card-head">
+            <h2 class="km-h2-white flex items-center gap-1.5 truncate">
               ${iconSvg('file-text', 'h-4 w-4 shrink-0 text-[#FDE68A]')}
               <span>EVIDENCE : หลักฐาน</span>
-            </span>
-            <span class="rounded-md bg-white/20 px-1.5 py-0.5 text-[10px] tabular-nums">${metrics.totalEvidenceRows}</span>
-          </h2>
-          <div class="mt-2.5 space-y-1.5">
+            </h2>
+            <span class="rounded-md bg-white/20 px-2 py-0.5 text-[11px] font-bold text-[#FDE68A] tabular-nums">${metrics.totalEvidenceRows}</span>
+          </div>
+          <div class="km-card-body space-y-1.5">
             ${evSummaryItems
               .map((evc) => {
-                return `<button type="button" data-open-topic="${escapeHtml(evc.topicId)}" class="flex w-full cursor-pointer items-center gap-2 rounded-lg border border-indigo-100 bg-indigo-50/45 px-2.5 py-1.5 text-left text-xs font-medium text-zinc-800 hover:border-indigo-300 hover:bg-indigo-50">
+                return `<button type="button" data-open-topic="${escapeHtml(evc.topicId)}" class="flex w-full cursor-pointer items-center gap-2 rounded-lg border border-[#E7D8EF] bg-[#FAF6FB]/65 px-2.5 py-1.5 text-left text-xs font-medium text-zinc-800 hover:border-[#742B90] hover:bg-[#FAF6FB]">
                   <span class="shrink-0 text-emerald-600">${iconSvg('check', 'h-3.5 w-3.5')}</span>
                   <span class="flex-1 truncate">${escapeHtml(evc.label)}</span>
                 </button>`;
               })
               .join('')}
-            <button type="button" data-d2-subview="evidence" class="mt-1 flex w-full cursor-pointer items-center justify-center gap-1 rounded-lg bg-[#F4ECF7] px-2.5 py-1.5 text-[11px] font-bold text-[#742B90] hover:bg-[#E7D8EF]">
-              ${iconSvg('search', 'h-3 w-3')}
+            <button type="button" data-d2-subview="evidence" class="km-btn-secondary mt-1.5 w-full">
+              ${iconSvg('search', 'h-3.5 w-3.5')}
               <span>เปิดคลังหลักฐานทั้งหมด (${metrics.totalEvidenceRows})</span>
             </button>
           </div>
@@ -301,53 +309,67 @@ export function mountDashboard2View(container, actions) {
 
       ${pdfQuickHtml}
 
-      <section aria-label="ผลผลิต ผลลัพธ์ และความเชื่อมโยง" class="grid gap-3 md:grid-cols-3">
-        <div class="min-w-0 rounded-2xl border border-blue-200 bg-white p-3 shadow-xs">
-          <h2 class="m-0 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#6D28D9] to-[#7C3AED] px-3 py-2 text-xs font-bold text-white">
-            ${iconSvg('file-text', 'h-4 w-4 shrink-0 text-[#FDE68A]')}
-            <span>OUTPUT : ผลผลิตจริง</span>
-          </h2>
-          <ul class="mt-2.5 space-y-1.5 text-xs text-zinc-800">
-            <li><button type="button" data-open-topic="d1-lesson-plan" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-[#FAF6FB]"><span class="shrink-0 text-emerald-600">${iconSvg('check', 'h-3.5 w-3.5')}</span><span>แผนฯ ส22107 (8 หน่วย) &amp; ส23105 (10 แผนฯ)</span></button></li>
-            <li><button type="button" data-open-topic="d1-media" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-[#FAF6FB]"><span class="shrink-0 text-emerald-600">${iconSvg('check', 'h-3.5 w-3.5')}</span><span>ใบงาน 1.1–5.4 &amp; Co-5STEPs Jigsaw</span></button></li>
-            <li><button type="button" data-open-topic="d2-student-works" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-[#FAF6FB]"><span class="shrink-0 text-emerald-600">${iconSvg('check', 'h-3.5 w-3.5')}</span><span>ภาระงาน ส22107 (4) &amp; ส23105 (3)</span></button></li>
-            <li><button type="button" data-open-topic="d3-tsar" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-[#FAF6FB]"><span class="shrink-0 text-emerald-600">${iconSvg('check', 'h-3.5 w-3.5')}</span><span>คลังเอกสาร PDF ต้นฉบับ (4 ไฟล์ · 163 หน้า)</span></button></li>
-          </ul>
+      <section aria-label="ผลผลิต ผลลัพธ์ และความเชื่อมโยง" class="grid gap-4 md:grid-cols-3">
+        <div class="km-card min-w-0">
+          <div class="km-card-head">
+            <h2 class="km-h2-white flex items-center gap-1.5">
+              ${iconSvg('file-text', 'h-4 w-4 shrink-0 text-[#FDE68A]')}
+              <span>OUTPUT : ผลผลิตจริง</span>
+            </h2>
+          </div>
+          <div class="km-card-body">
+            <ul class="space-y-1.5 text-xs text-zinc-800">
+              <li><button type="button" data-open-topic="d1-lesson-plan" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-[#FAF6FB]"><span class="shrink-0 text-emerald-600">${iconSvg('check', 'h-3.5 w-3.5')}</span><span>แผนฯ ส22107 (8 หน่วย) &amp; ส23105 (10 แผนฯ)</span></button></li>
+              <li><button type="button" data-open-topic="d1-media" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-[#FAF6FB]"><span class="shrink-0 text-emerald-600">${iconSvg('check', 'h-3.5 w-3.5')}</span><span>ใบงาน 1.1–5.4 &amp; Co-5STEPs Jigsaw</span></button></li>
+              <li><button type="button" data-open-topic="d2-student-works" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-[#FAF6FB]"><span class="shrink-0 text-emerald-600">${iconSvg('check', 'h-3.5 w-3.5')}</span><span>ภาระงาน ส22107 (4) &amp; ส23105 (3)</span></button></li>
+              <li><button type="button" data-open-topic="d3-tsar" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-[#FAF6FB]"><span class="shrink-0 text-emerald-600">${iconSvg('check', 'h-3.5 w-3.5')}</span><span>คลังเอกสาร PDF ต้นฉบับ (4 ไฟล์ · 163 หน้า)</span></button></li>
+            </ul>
+          </div>
         </div>
 
-        <div class="min-w-0 rounded-2xl border border-emerald-200 bg-white p-3 shadow-xs">
-          <h2 class="m-0 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#059669] to-[#10B981] px-3 py-2 text-xs font-bold text-white">
-            ${iconSvg('shield-check', 'h-4 w-4 shrink-0 text-[#FDE68A]')}
-            <span>OUTCOME : ผลลัพธ์</span>
-          </h2>
-          <ul class="mt-2.5 space-y-1.5 text-xs text-zinc-800">
-            <li><button type="button" data-open-topic="d1-supervision" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-emerald-50"><span class="shrink-0 text-emerald-600">${iconSvg('check', 'h-3.5 w-3.5')}</span><span>ผลตรวจแผนฯ ส22107 &amp; ส23105: 29/30 (ดีมาก)</span></button></li>
-            <li><button type="button" data-open-topic="d2-competency" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-emerald-50"><span class="shrink-0 text-emerald-600">${iconSvg('check', 'h-3.5 w-3.5')}</span><span>พัฒนาสมรรถนะ 5 ข้อในคาบ 2/2569</span></button></li>
-            <li><button type="button" data-open-topic="d2-character" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-emerald-50"><span class="shrink-0 text-emerald-600">${iconSvg('check', 'h-3.5 w-3.5')}</span><span>คุณลักษณะ 9 ข้อ (เกณฑ์ประเมิน 10 คะแนน)</span></button></li>
-            <li><button type="button" data-open-topic="d1-research" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-emerald-50"><span class="shrink-0 text-emerald-600">${iconSvg('check', 'h-3.5 w-3.5')}</span><span>เตรียมการวิจัยในชั้นเรียน (CAR 2/2569)</span></button></li>
-          </ul>
+        <div class="km-card min-w-0">
+          <div class="km-card-head">
+            <h2 class="km-h2-white flex items-center gap-1.5">
+              ${iconSvg('shield-check', 'h-4 w-4 shrink-0 text-[#FDE68A]')}
+              <span>OUTCOME : ผลลัพธ์</span>
+            </h2>
+          </div>
+          <div class="km-card-body">
+            <ul class="space-y-1.5 text-xs text-zinc-800">
+              <li><button type="button" data-open-topic="d1-supervision" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-[#FAF6FB]"><span class="shrink-0 text-emerald-600">${iconSvg('check', 'h-3.5 w-3.5')}</span><span>ผลตรวจแผนฯ ส22107 &amp; ส23105: 29/30 (ดีมาก)</span></button></li>
+              <li><button type="button" data-open-topic="d2-competency" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-[#FAF6FB]"><span class="shrink-0 text-emerald-600">${iconSvg('check', 'h-3.5 w-3.5')}</span><span>พัฒนาสมรรถนะ 5 ข้อในคาบ 2/2569</span></button></li>
+              <li><button type="button" data-open-topic="d2-character" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-[#FAF6FB]"><span class="shrink-0 text-emerald-600">${iconSvg('check', 'h-3.5 w-3.5')}</span><span>คุณลักษณะ 9 ข้อ (เกณฑ์ประเมิน 10 คะแนน)</span></button></li>
+              <li><button type="button" data-open-topic="d1-research" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-[#FAF6FB]"><span class="shrink-0 text-emerald-600">${iconSvg('check', 'h-3.5 w-3.5')}</span><span>เตรียมการวิจัยในชั้นเรียน (CAR 2/2569)</span></button></li>
+            </ul>
+          </div>
         </div>
 
-        <div class="min-w-0 rounded-2xl border border-purple-200 bg-white p-3 shadow-xs">
-          <h2 class="m-0 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#742B90] to-[#9333EA] px-3 py-2 text-xs font-bold text-white">
-            ${iconSvg('award', 'h-4 w-4 shrink-0 text-[#FDE68A]')}
-            <span>IMPACT : ความเชื่อมโยง</span>
-          </h2>
-          <ul class="mt-2.5 space-y-1.5 text-xs text-zinc-800">
-            <li><button type="button" data-open-topic="syllabus-s22107-s23105" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-[#FAF6FB]"><span class="shrink-0 text-emerald-600">${iconSvg('check', 'h-3.5 w-3.5')}</span><span>วัดผล K:P:A = 60:20:20 ครบ 2 วิชา</span></button></li>
-            <li><button type="button" data-open-topic="d4-curriculum" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-[#FAF6FB]"><span class="shrink-0 text-emerald-600">${iconSvg('check', 'h-3.5 w-3.5')}</span><span>เทียบเคียงหลักสูตรฯ 2551 &amp; สู่สากล</span></button></li>
-            <li><button type="button" data-open-topic="d3-plc" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-[#FAF6FB]"><span class="shrink-0 text-emerald-600">${iconSvg('check', 'h-3.5 w-3.5')}</span><span>PLC กลุ่มสาระฯ วันศุกร์ คาบ 5</span></button></li>
-            <li><button type="button" data-open-topic="d3-pa" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-[#FAF6FB]"><span class="shrink-0 text-emerald-600">${iconSvg('check', 'h-3.5 w-3.5')}</span><span>${escapeHtml(paImpactLabel)}</span></button></li>
-          </ul>
+        <div class="km-card min-w-0">
+          <div class="km-card-head">
+            <h2 class="km-h2-white flex items-center gap-1.5">
+              ${iconSvg('award', 'h-4 w-4 shrink-0 text-[#FDE68A]')}
+              <span>IMPACT : ความเชื่อมโยง</span>
+            </h2>
+          </div>
+          <div class="km-card-body">
+            <ul class="space-y-1.5 text-xs text-zinc-800">
+              <li><button type="button" data-open-topic="syllabus-s22107-s23105" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-[#FAF6FB]"><span class="shrink-0 text-emerald-600">${iconSvg('check', 'h-3.5 w-3.5')}</span><span>วัดผล K:P:A = 60:20:20 ครบ 2 วิชา</span></button></li>
+              <li><button type="button" data-open-topic="d4-curriculum" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-[#FAF6FB]"><span class="shrink-0 text-emerald-600">${iconSvg('check', 'h-3.5 w-3.5')}</span><span>เทียบเคียงหลักสูตรฯ 2551 &amp; สู่สากล</span></button></li>
+              <li><button type="button" data-open-topic="d3-plc" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-[#FAF6FB]"><span class="shrink-0 text-emerald-600">${iconSvg('check', 'h-3.5 w-3.5')}</span><span>PLC กลุ่มสาระฯ วันศุกร์ คาบ 5</span></button></li>
+              <li><button type="button" data-open-topic="d3-pa" class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-[#FAF6FB]"><span class="shrink-0 text-emerald-600">${iconSvg('check', 'h-3.5 w-3.5')}</span><span>${escapeHtml(paImpactLabel)}</span></button></li>
+            </ul>
+          </div>
         </div>
       </section>
 
-      <section class="overflow-hidden rounded-2xl border border-[#D5B9E1] bg-white shadow-xs">
-        <div class="flex items-center justify-center gap-2 bg-gradient-to-r from-[#1E3A8A] via-[#5B2072] to-[#742B90] px-4 py-2.5 text-white">
-          ${iconSvg('layout-dashboard', 'h-4 w-4 text-[#FDE68A]')}
-          <h2 class="font-display text-sm font-bold">Dashboard ผลงานครู</h2>
+      <section class="km-card">
+        <div class="km-card-head">
+          <div class="flex items-center gap-2">
+            ${iconSvg('layout-dashboard', 'h-4 w-4 shrink-0 text-[#FDE68A]')}
+            <h2 class="km-h2-white">Dashboard ผลงานครู</h2>
+          </div>
         </div>
-        <div class="grid gap-4 p-4 lg:grid-cols-2">
+        <div class="km-card-body grid gap-4 lg:grid-cols-2">
           <div class="space-y-4">
             <div class="flex items-center gap-3">
               <div class="relative flex h-24 w-24 shrink-0 items-center justify-center">
@@ -373,9 +395,7 @@ export function mountDashboard2View(container, actions) {
             </div>
 
             <div class="border-t border-[#E7D8EF] pt-3">
-              <h3 class="mb-2 rounded-md bg-gradient-to-r from-[#5B2072] to-[#814297] py-1 text-center text-xs font-bold text-white">
-                สรุปข้อมูลจริง (Verified Metrics)
-              </h3>
+              <h3 class="km-h3 mb-2">สรุปข้อมูลจริง (Verified Metrics)</h3>
               <div class="grid grid-cols-3 gap-2">
                 ${metrics.outcomeCards
                   .map(
@@ -392,9 +412,7 @@ export function mountDashboard2View(container, actions) {
 
           <div class="space-y-4">
             <div>
-              <h3 class="mb-2.5 rounded-md bg-gradient-to-r from-[#5B2072] to-[#814297] py-1 text-center text-xs font-bold text-white">
-                ความครบถ้วนตามกลุ่มงาน
-              </h3>
+              <h3 class="km-h3 mb-2.5">ความครบถ้วนตามกลุ่มงาน</h3>
               <div class="space-y-2.5">
                 ${metrics.paDomains
                   .map(
@@ -413,9 +431,7 @@ export function mountDashboard2View(container, actions) {
             </div>
 
             <div class="border-t border-[#E7D8EF] pt-3">
-              <h3 class="mb-2.5 rounded-md bg-gradient-to-r from-[#5B2072] to-[#814297] py-1 text-center text-xs font-bold text-white">
-                เอกสารสำคัญในภาคเรียน 2/2569
-              </h3>
+              <h3 class="km-h3 mb-2.5">เอกสารสำคัญในภาคเรียน 2/2569</h3>
               <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 ${importantDocs
                   .map(
@@ -432,43 +448,43 @@ export function mountDashboard2View(container, actions) {
         </div>
       </section>
 
-      <section class="rounded-2xl border border-[#D5B9E1] bg-white p-3.5 shadow-xs">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E7D8EF] pb-2.5">
-          <h2 class="m-0 flex items-center gap-2 text-xs font-bold text-[#742B90]">
-            ${iconSvg('calendar', 'h-4 w-4')}
+      <section class="km-card">
+        <div class="km-card-head-soft">
+          <h2 class="km-h2 flex items-center gap-2">
+            ${iconSvg('calendar', 'h-4 w-4 text-[#742B90]')}
             <span>สรุปภาระงานและตารางสอน · ภาคเรียนที่ 2/2569 (${metrics.totalTeachingHours} ชม./สัปดาห์)</span>
           </h2>
           <div class="flex gap-2">
-            <button type="button" data-nav="home-schedule" class="cursor-pointer rounded-lg border border-[#D5B9E1] bg-[#FAF6FB] px-2.5 py-1 text-[11px] font-bold text-[#742B90] hover:bg-[#F4ECF7]">
-              เปิดตารางสอน
-            </button>
-            <button type="button" data-nav="home-workload" class="cursor-pointer rounded-lg border border-[#D5B9E1] bg-[#FAF6FB] px-2.5 py-1 text-[11px] font-bold text-[#742B90] hover:bg-[#F4ECF7]">
-              เปิดภาระงาน
-            </button>
+            <button type="button" data-nav="home-schedule" class="km-btn-secondary">เปิดตารางสอน</button>
+            <button type="button" data-nav="home-workload" class="km-btn-secondary">เปิดภาระงาน</button>
           </div>
         </div>
-        <div class="mt-2.5 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-          ${(state.workload ?? [])
-            .map(
-              (w) => `<button type="button" data-nav="home-workload" class="cursor-pointer rounded-xl border border-[#E7D8EF] bg-[#FAF6FB]/75 p-2.5 text-left transition hover:border-[#814297]">
-                <span class="flex items-center justify-between gap-2">
-                  <span class="truncate text-[11px] font-bold text-[#742B90]">${escapeHtml(w.category)}</span>
-                  <span class="shrink-0 rounded-md bg-white px-1.5 py-0.5 font-mono text-[11px] font-bold text-[#2A0F35] tabular-nums">${w.hoursPerWeek} ชม.</span>
-                </span>
-                <span class="mt-1 line-clamp-2 block text-[11px] font-medium text-zinc-700">${escapeHtml(w.taskTitle)}</span>
-              </button>`
-            )
-            .join('')}
+        <div class="km-card-body">
+          <div class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+            ${(state.workload ?? [])
+              .map(
+                (w) => `<button type="button" data-nav="home-workload" class="km-subcard cursor-pointer text-left transition hover:border-[#814297]">
+                  <span class="flex items-center justify-between gap-2">
+                    <span class="truncate text-[11px] font-bold text-[#742B90]">${escapeHtml(w.category)}</span>
+                    <span class="shrink-0 rounded-md bg-white px-1.5 py-0.5 font-mono text-[11px] font-bold text-[#2A0F35] tabular-nums">${w.hoursPerWeek} ชม.</span>
+                  </span>
+                  <span class="mt-1 line-clamp-2 block text-[11px] font-medium text-zinc-700">${escapeHtml(w.taskTitle)}</span>
+                </button>`
+              )
+              .join('')}
+          </div>
         </div>
       </section>
 
-      <section class="rounded-2xl border border-[#D5B9E1] bg-white p-3 shadow-xs">
-        <div class="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
-          <h2 class="m-0 inline-flex shrink-0 items-center gap-2 rounded-xl bg-gradient-to-r from-[#5B2072] to-[#814297] px-4 py-2 text-white">
-            ${iconSvg('refresh-cw', 'h-4 w-4 text-[#FDE68A]')}
-            <span class="font-display text-xs font-bold sm:text-sm">วงจรพัฒนาต่อเนื่อง (Integrated PDCA)</span>
-          </h2>
-          <div class="grid flex-1 grid-cols-2 gap-2 sm:grid-cols-4">
+      <section class="km-card">
+        <div class="km-card-head">
+          <div class="flex items-center gap-2">
+            ${iconSvg('refresh-cw', 'h-4 w-4 shrink-0 text-[#FDE68A]')}
+            <h2 class="km-h2-white">วงจรพัฒนาต่อเนื่อง (Integrated PDCA)</h2>
+          </div>
+        </div>
+        <div class="km-card-body">
+          <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             ${PDCA_FOOTER_CYCLES.map((cy) => {
               const isAct = activeFlowStep === cy.step;
               return `<button
@@ -502,64 +518,64 @@ export function mountDashboard2View(container, actions) {
 
     const filterStatuses = ['all', 'ครบถ้วน', 'กำลังดำเนินการ', 'รอตรวจสอบ'];
 
-    return `<div class="space-y-4 rounded-2xl border border-[#D5B9E1] bg-white p-4 shadow-xs sm:p-6">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E7D8EF] pb-4">
+    return `<section class="km-card">
+      <div class="km-card-head-soft">
         <div>
           <div class="text-xs font-bold text-[#742B90]">${escapeHtml(portfolioKicker)}</div>
-          <h2 class="mt-0.5 text-xl font-bold text-[#2A0F35]">หัวข้องานทั้งหมด (${topics.length} รายการ)</h2>
+          <h2 class="km-h2 mt-0.5">หัวข้องานทั้งหมด (${topics.length} รายการ)</h2>
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
           ${filterStatuses
             .map((st) => {
               const lbl = st === 'all' ? 'ทั้งหมด' : st;
               const isSel = portfolioFilterStatus === st;
-              return `<button type="button" data-d2-portfolio-status="${escapeHtml(st)}" class="cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold ${
-                isSel
-                  ? 'bg-[#742B90] text-white'
-                  : 'border border-[#D5B9E1] bg-[#FAF6FB] text-[#2A0F35] hover:bg-[#F4ECF7]'
+              return `<button type="button" data-d2-portfolio-status="${escapeHtml(st)}" class="${
+                isSel ? 'km-btn-primary' : 'km-btn-secondary'
               }">${escapeHtml(lbl)}</button>`;
             })
             .join('')}
-          <button type="button" data-d2-subview="overview" class="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#D5B9E1] bg-white px-3 py-1.5 text-xs font-semibold text-[#742B90] hover:bg-[#FAF6FB]">
+          <button type="button" data-d2-subview="overview" class="km-btn-secondary">
             ${iconSvg('arrow-left', 'h-3.5 w-3.5')}
             <span>กลับภาพรวม</span>
           </button>
         </div>
       </div>
 
-      ${
-        topics.length === 0
-          ? `<div class="py-12 text-center text-sm text-zinc-500">ไม่พบหมวดงานในสถานะที่เลือก</div>`
-          : `<div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              ${topics
-                .map((t) => {
-                  const stBadge =
-                    t.status === 'ครบถ้วน'
-                      ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-                      : t.status === 'กำลังดำเนินการ'
-                        ? 'border-amber-200 bg-amber-50 text-amber-700'
-                        : 'border-zinc-200 bg-zinc-100 text-zinc-700';
-                  return `<article class="h-full">
-                    <button type="button" data-open-topic="${escapeHtml(t.id)}" class="flex h-full w-full cursor-pointer flex-col justify-between rounded-xl border border-[#D5B9E1] bg-[#FAF6FB]/60 p-4 text-left transition hover:border-[#742B90] hover:bg-white hover:shadow-xs">
-                      <span class="block w-full">
-                        <span class="flex items-center justify-between gap-2">
-                          <span class="text-xl leading-none" aria-hidden="true">${escapeHtml(topicEmoji(t))}</span>
-                          <span class="rounded-md border px-2 py-0.5 text-[11px] font-bold ${stBadge}">${escapeHtml(t.status)}</span>
+      <div class="km-card-body">
+        ${
+          topics.length === 0
+            ? `<div class="py-12 text-center text-sm text-zinc-500">ไม่พบหมวดงานในสถานะที่เลือก</div>`
+            : `<div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                ${topics
+                  .map((t) => {
+                    const stBadge =
+                      t.status === 'ครบถ้วน'
+                        ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                        : t.status === 'กำลังดำเนินการ'
+                          ? 'border-amber-200 bg-amber-50 text-amber-700'
+                          : 'border-zinc-200 bg-zinc-100 text-zinc-700';
+                    return `<article class="h-full">
+                      <button type="button" data-open-topic="${escapeHtml(t.id)}" class="flex h-full w-full cursor-pointer flex-col justify-between rounded-xl border border-[#D5B9E1] bg-[#FAF6FB]/60 p-4 text-left transition hover:border-[#742B90] hover:bg-white hover:shadow-xs">
+                        <span class="block w-full">
+                          <span class="flex items-center justify-between gap-2">
+                            <span class="text-xl leading-none" aria-hidden="true">${escapeHtml(topicEmoji(t))}</span>
+                            <span class="rounded-md border px-2 py-0.5 text-[11px] font-bold ${stBadge}">${escapeHtml(t.status)}</span>
+                          </span>
+                          <span class="mt-2.5 block text-sm font-bold text-[#2A0F35]">${escapeHtml(t.menuTitle)}</span>
+                          <span class="mt-1 line-clamp-2 block text-xs text-zinc-600">${escapeHtml(t.description)}</span>
                         </span>
-                        <span class="mt-2.5 block text-sm font-bold text-[#2A0F35]">${escapeHtml(t.menuTitle)}</span>
-                        <span class="mt-1 line-clamp-2 block text-xs text-zinc-600">${escapeHtml(t.description)}</span>
-                      </span>
-                      <span class="mt-3 flex w-full items-center justify-between border-t border-[#E7D8EF] pt-2.5 text-[11px] font-semibold text-[#742B90]">
-                        <span class="truncate tabular-nums">${t.evidenceRows?.length ?? 0} หลักฐาน · ${escapeHtml(t.indicatorCode)}</span>
-                        <span class="shrink-0">เปิดดู →</span>
-                      </span>
-                    </button>
-                  </article>`;
-                })
-                .join('')}
-            </div>`
-      }
-    </div>`;
+                        <span class="mt-3 flex w-full items-center justify-between border-t border-[#E7D8EF] pt-2.5 text-[11px] font-semibold text-[#742B90]">
+                          <span class="truncate tabular-nums">${t.evidenceRows?.length ?? 0} หลักฐาน · ${escapeHtml(t.indicatorCode)}</span>
+                          <span class="shrink-0">เปิดดู →</span>
+                        </span>
+                      </button>
+                    </article>`;
+                  })
+                  .join('')}
+              </div>`
+        }
+      </div>
+    </section>`;
   };
 
   const renderEvidenceSubView = () => {
@@ -572,11 +588,11 @@ export function mountDashboard2View(container, actions) {
       }
     }
 
-    return `<div class="space-y-4 rounded-2xl border border-[#D5B9E1] bg-white p-4 shadow-xs sm:p-6">
-      <div class="flex flex-col justify-between gap-3 border-b border-[#E7D8EF] pb-4 sm:flex-row sm:items-end">
+    return `<section class="km-card">
+      <div class="km-card-head-soft">
         <div>
           <div class="text-xs font-bold text-[#742B90]">EVIDENCE BANK · หลักฐานเชิงประจักษ์</div>
-          <h2 class="mt-0.5 text-xl font-bold text-[#2A0F35]">คลังหลักฐานและเอกสารอ้างอิง (${allRows.length} รายการ)</h2>
+          <h2 class="km-h2 mt-0.5">คลังหลักฐานและเอกสารอ้างอิง (${allRows.length} รายการ)</h2>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <input
@@ -585,12 +601,12 @@ export function mountDashboard2View(container, actions) {
             aria-label="ค้นหาชื่อเอกสารหรือหมวดหมู่ในคลังหลักฐาน"
             value="${escapeHtml(evidenceSearch)}"
             placeholder="ค้นหาชื่อเอกสาร หรือหมวด..."
-            class="rounded-lg border border-[#D5B9E1] bg-[#FAF6FB] px-3 py-1.5 text-xs text-zinc-900 focus:border-[#742B90] focus:outline-none"
+            class="km-input !mt-0 !w-auto min-w-[190px] !py-1.5 !text-xs"
           />
           <select
             id="d2-ev-type-select"
             aria-label="กรองตามประเภทไฟล์"
-            class="rounded-lg border border-[#D5B9E1] bg-white px-2.5 py-1.5 text-xs text-zinc-900 focus:border-[#742B90] focus:outline-none"
+            class="km-input !mt-0 !w-auto !py-1.5 !text-xs"
           >
             ${fileTypes
               .map(
@@ -601,79 +617,38 @@ export function mountDashboard2View(container, actions) {
               )
               .join('')}
           </select>
-          <button type="button" data-d2-subview="overview" class="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#D5B9E1] bg-white px-3 py-1.5 text-xs font-semibold text-[#742B90] hover:bg-[#FAF6FB]">
+          <button type="button" data-d2-subview="overview" class="km-btn-secondary">
             ${iconSvg('arrow-left', 'h-3.5 w-3.5')}
             <span>กลับภาพรวม</span>
           </button>
         </div>
       </div>
 
-      <div id="d2-ev-results-host">${renderEvidenceTableMarkup()}</div>
-    </div>`;
+      <div id="d2-ev-results-host" class="km-card-body">${renderEvidenceTableMarkup()}</div>
+    </section>`;
   };
 
   const render = () => {
     const state = actions.getState();
     const metrics = computeDashboard2Metrics(state);
 
-    const bannerHtml = `<section class="overflow-hidden rounded-2xl border border-[#D5B9E1] bg-gradient-to-r from-[#FDFBFE] via-[#FAF5FC] to-[#F3E9FA] px-4 py-3.5 shadow-xs space-y-3">
-      <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div class="flex items-center gap-3">
-          ${schoolLogoHtml('h-11 w-11 rounded-xl p-1 ring-1 ring-[#D5B9E1]')}
-          <div class="min-w-0">
-            <div class="font-display text-sm font-bold text-[#2A0F35] sm:text-base">
-              ${escapeHtml(state.profile.schoolName)}
-            </div>
-            <div class="truncate text-[11px] font-medium text-[#742B90]">
-              ${escapeHtml(state.profile.affiliation)}
-            </div>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-start gap-1.5 lg:justify-end shrink-0">
-          <button
-            type="button"
-            data-d2-subview="overview"
-            class="cursor-pointer rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
-              subView === 'overview'
-                ? 'bg-[#742B90] text-white shadow-xs'
-                : 'border border-[#D5B9E1] bg-white text-[#2A0F35] hover:bg-[#F4ECF7]'
-            }"
-          >ภาพรวม (Integrated Flow)</button>
-          <button
-            type="button"
-            data-d2-subview="portfolio"
-            class="cursor-pointer rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
-              subView === 'portfolio'
-                ? 'bg-[#742B90] text-white shadow-xs'
-                : 'border border-[#D5B9E1] bg-white text-[#2A0F35] hover:bg-[#F4ECF7]'
-            }"
-          >แฟ้มงานทั้งหมด (${metrics.totalMenus})</button>
-          <button
-            type="button"
-            data-d2-subview="evidence"
-            class="cursor-pointer rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
-              subView === 'evidence'
-                ? 'bg-[#742B90] text-white shadow-xs'
-                : 'border border-[#D5B9E1] bg-white text-[#2A0F35] hover:bg-[#F4ECF7]'
-            }"
-          >คลังหลักฐาน (${metrics.totalEvidenceRows})</button>
-        </div>
-      </div>
-
-      <div class="border-t border-[#E7D8EF] pt-3 text-center">
-        <div class="inline-block rounded-2xl bg-gradient-to-r from-[#5B2072] via-[#742B90] to-[#9333EA] px-5 py-1.5 text-white shadow-sm sm:px-7">
-          <h1 class="font-display text-sm font-bold tracking-tight sm:text-lg">
-            แผนผังระบบแฟ้มงานครูและ Dashboard ผลงานรายบุคคล
-          </h1>
-        </div>
-        <div class="mt-2">
-          <span class="inline-block rounded-md border border-[#D5B9E1] bg-white/95 px-3.5 py-0.5 text-[11px] font-semibold text-[#431853]">
-            Integrated Teacher Portfolio System · ส22107 เศรษฐศาสตร์ 2 · ส23105 ศาสนาฯ 6 · ภาคเรียนที่ 2/2569
-          </span>
-        </div>
-      </div>
-    </section>`;
+    const bannerHtml = renderPageHeroHeaderHtml({
+      tag: 'section',
+      bannerUrl: state.profile.bannerUrl,
+      eyebrowHtml: `${escapeHtml(state.profile.schoolName)} · ${escapeHtml(state.profile.affiliation)}`,
+      titleHtml: 'แผนผังระบบแฟ้มงานครูและ Dashboard ผลงานรายบุคคล',
+      subtitleHtml:
+        'Integrated Teacher Portfolio System · ส22107 เศรษฐศาสตร์ 2 · ส23105 ศาสนาฯ 6 · ภาคเรียนที่ 2/2569',
+      actionsHtml: `<button type="button" data-d2-subview="overview" class="${
+        subView === 'overview' ? 'km-btn-hero-gold' : 'km-btn-hero-ghost'
+      }">ภาพรวม (Integrated Flow)</button>
+        <button type="button" data-d2-subview="portfolio" class="${
+          subView === 'portfolio' ? 'km-btn-hero-gold' : 'km-btn-hero-ghost'
+        }">แฟ้มงานทั้งหมด (${metrics.totalMenus})</button>
+        <button type="button" data-d2-subview="evidence" class="${
+          subView === 'evidence' ? 'km-btn-hero-gold' : 'km-btn-hero-ghost'
+        }">คลังหลักฐาน (${metrics.totalEvidenceRows})</button>`,
+    });
 
     let bodyHtml = '';
     if (subView === 'portfolio') {
@@ -684,7 +659,7 @@ export function mountDashboard2View(container, actions) {
       bodyHtml = renderOverviewSubView();
     }
 
-    container.innerHTML = `<div class="space-y-3 pb-2">${bannerHtml}${bodyHtml}</div>`;
+    container.innerHTML = `<div class="km-page pb-2">${bannerHtml}${bodyHtml}</div>`;
 
     container.querySelectorAll('[data-d2-subview]').forEach((btn) => {
       btn.addEventListener('click', () => {

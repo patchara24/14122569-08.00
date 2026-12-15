@@ -48,23 +48,23 @@ export function renderPageHeroHeaderHtml(opts = {}) {
   const subtitleHtml = opts.subtitleHtml || '';
   const actionsHtml = opts.actionsHtml || '';
   const footerStripHtml = opts.footerStripHtml || '';
-  const bodyPadding = opts.paddingClass || 'px-5 py-4 sm:px-6 sm:py-5';
+  const bodyPadding = opts.paddingClass ? ` ${opts.paddingClass}` : '';
 
-  return `<${tag} class="overflow-hidden rounded-2xl border-[1.5px] border-[#B98CCA] bg-white shadow-[0_4px_20px_-2px_rgba(116,43,144,0.08)]">
-    <div class="relative overflow-hidden bg-[#5B2072] ${bodyPadding} text-white">
+  return `<${tag} class="km-hero">
+    <div class="km-hero-head${bodyPadding}">
       ${
         bannerSrc
           ? `<img src="${escapeHtml(bannerSrc)}" alt="" aria-hidden="true" referrerpolicy="no-referrer" class="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover object-center opacity-35 blur-[2px]" />`
           : ''
       }
-      <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#431853]/92 via-[#672482]/84 to-[#814297]/80"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#431853]/92 via-[#672482]/85 to-[#814297]/82"></div>
       <div class="relative z-10 flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
         <div class="flex min-w-0 flex-1 items-start gap-3.5 sm:items-center">
           ${mediaHtml}
           <div class="min-w-0 flex-1">
-            ${eyebrowHtml ? `<div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-[#FDE68A]">${eyebrowHtml}</div>` : ''}
-            <h1${titleAttrs} class="mt-0.5 font-display text-lg font-bold leading-snug tracking-tight text-white sm:text-2xl">${titleHtml}</h1>
-            ${subtitleHtml ? `<div class="mt-1">${subtitleHtml}</div>` : ''}
+            ${eyebrowHtml ? `<div class="km-hero-eyebrow">${eyebrowHtml}</div>` : ''}
+            <h1${titleAttrs} class="km-hero-title">${titleHtml}</h1>
+            ${subtitleHtml ? `<div class="km-hero-sub">${subtitleHtml}</div>` : ''}
           </div>
         </div>
         ${actionsHtml ? `<div class="flex flex-wrap items-center gap-2 shrink-0">${actionsHtml}</div>` : ''}
@@ -78,7 +78,7 @@ export function renderSectionBannerBarHtml(opts = {}) {
   const bannerSrc = safeUrl(opts.bannerUrl || HOME_BANNER_URL, HOME_BANNER_URL);
   const leftHtml = opts.leftHtml || '';
   const rightHtml = opts.rightHtml || '';
-  const paddingClass = opts.paddingClass || 'px-4 py-3';
+  const paddingClass = opts.paddingClass || 'px-5 py-3';
   const extraClass = opts.extraClass ? ` ${opts.extraClass}` : '';
 
   return `<div class="relative overflow-hidden bg-[#5B2072] ${paddingClass} text-white${extraClass}">
@@ -125,24 +125,24 @@ export function renderConfirmModalHtml(opts) {
   const cancelLabel = opts.cancelLabel ?? 'ยกเลิก';
   return `<div
     id="confirm-dialog-overlay"
-    class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+    class="fixed inset-0 z-50 flex items-center justify-center bg-[#2A0F35]/60 backdrop-blur-xs p-4"
     role="dialog"
     aria-modal="true"
     aria-labelledby="confirm-dialog-title"
   >
-    <div class="w-full max-w-md rounded-xl border border-zinc-200 bg-white p-6 shadow-xl">
+    <div class="w-full max-w-md rounded-2xl border border-[#B98CCA] bg-white p-6 shadow-xl">
       <div class="flex items-start justify-between gap-4">
         <div class="flex items-start gap-3">
           <div class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
-            danger ? 'bg-red-50 text-red-700' : 'bg-[#F7F1FA] text-[#742B90]'
+            danger ? 'bg-red-50 text-red-700' : 'bg-[#FAF6FB] text-[#742B90]'
           }">
             ${iconSvg('alert-triangle', 'h-5 w-5')}
           </div>
           <div>
-            <h2 id="confirm-dialog-title" class="text-base font-bold text-black">
+            <h2 id="confirm-dialog-title" class="km-h2">
               ${escapeHtml(opts.title)}
             </h2>
-            <p class="mt-1.5 text-sm leading-relaxed text-zinc-700">
+            <p class="km-prose mt-1.5">
               ${escapeHtml(opts.description)}
             </p>
           </div>
@@ -151,7 +151,7 @@ export function renderConfirmModalHtml(opts) {
           type="button"
           data-confirm-cancel="true"
           aria-label="ปิดหน้าต่างยืนยัน"
-          class="rounded-lg p-1.5 text-zinc-500 hover:bg-zinc-100 hover:text-black"
+          class="rounded-lg p-1.5 text-zinc-500 hover:bg-[#FAF6FB] hover:text-[#431853]"
         >
           ${iconSvg('x', 'h-4 w-4')}
         </button>
@@ -160,15 +160,15 @@ export function renderConfirmModalHtml(opts) {
         <button
           type="button"
           data-confirm-cancel="true"
-          class="rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-black hover:bg-zinc-50"
+          class="km-btn-secondary"
         >
           ${escapeHtml(cancelLabel)}
         </button>
         <button
           type="button"
           data-confirm-ok="true"
-          class="rounded-lg px-4 py-2 text-sm font-semibold text-white transition-colors ${
-            danger ? 'bg-red-600 hover:bg-red-700' : 'bg-[#742B90] hover:bg-[#581E6E]'
+          class="rounded-lg px-4 py-2 text-xs font-semibold text-white transition-colors cursor-pointer ${
+            danger ? 'bg-red-600 hover:bg-red-700' : 'bg-[#742B90] hover:bg-[#531D69]'
           }"
         >
           ${escapeHtml(confirmLabel)}
@@ -184,14 +184,14 @@ export function renderLightboxModalHtml(att) {
   const safeEmbed = safeUrl(att.embedUrl || att.url);
   return `<div
     id="lightbox-overlay"
-    class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4"
+    class="fixed inset-0 z-50 flex items-center justify-center bg-[#2A0F35]/85 backdrop-blur-xs p-4"
     role="dialog"
     aria-modal="true"
     aria-labelledby="lightbox-dialog-title"
   >
-    <div class="relative max-h-[90vh] w-full max-w-4xl overflow-hidden rounded-xl bg-white">
-      <div class="flex items-center justify-between border-b border-zinc-200 px-4 py-3">
-        <h2 id="lightbox-dialog-title" class="m-0 flex items-center gap-2 text-sm font-bold text-black">
+    <div class="relative max-h-[90vh] w-full max-w-4xl overflow-hidden rounded-2xl border border-[#B98CCA] bg-white shadow-2xl">
+      <div class="km-card-head-soft">
+        <h2 id="lightbox-dialog-title" class="km-h2 flex items-center gap-2">
           ${
             isCanva
               ? iconSvg('palette', 'h-4 w-4 text-[#00C4CC]')
@@ -202,7 +202,7 @@ export function renderLightboxModalHtml(att) {
         <div class="flex items-center gap-2">
           ${
             isCanva && safeHref
-              ? `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg border border-[#742B90] px-2.5 py-1 text-xs font-semibold text-[#742B90] hover:bg-[#F7F1FA]">
+              ? `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" class="km-btn-secondary">
                   <span>เปิดใน Canva</span>
                   ${iconSvg('external-link', 'h-3.5 w-3.5')}
                 </a>`
@@ -212,7 +212,7 @@ export function renderLightboxModalHtml(att) {
             type="button"
             data-lightbox-close="true"
             aria-label="ปิดภาพขยาย"
-            class="rounded-lg p-1.5 text-zinc-500 hover:bg-zinc-100 hover:text-black"
+            class="rounded-lg p-1.5 text-zinc-500 hover:bg-[#E7D8EF] hover:text-[#431853]"
           >
             ${iconSvg('x', 'h-5 w-5')}
           </button>
@@ -220,12 +220,12 @@ export function renderLightboxModalHtml(att) {
       </div>
       ${
         isCanva
-          ? `<iframe src="${escapeHtml(safeEmbed)}" title="${escapeHtml(att.name)}" allowfullscreen class="h-[70vh] w-full border-0 bg-zinc-50"></iframe>`
+          ? `<iframe src="${escapeHtml(safeEmbed)}" title="${escapeHtml(att.name)}" allowfullscreen class="h-[70vh] w-full border-0 bg-[#FAF6FB]"></iframe>`
           : `<img src="${escapeHtml(safeHref)}" alt="${escapeHtml(att.name)}" class="max-h-[75vh] w-full object-contain bg-zinc-950" />`
       }
       ${
         att.caption
-          ? `<div class="px-4 py-3 text-xs text-zinc-700">${escapeHtml(att.caption)}</div>`
+          ? `<div class="border-t border-[#E7D8EF] bg-[#FAF6FB] px-5 py-3 text-xs leading-relaxed text-[#431853]">${escapeHtml(att.caption)}</div>`
           : ''
       }
     </div>
